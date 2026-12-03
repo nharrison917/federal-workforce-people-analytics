@@ -1,0 +1,20 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Data (raw API downloads and the DuckDB warehouse are rebuilt by the pipeline)
+data/raw/
+data/interim/
+*.duckdb
+*.duckdb.wal
+
+# Power BI local / cache files (PBIP)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
