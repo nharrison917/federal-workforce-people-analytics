@@ -1,0 +1,10 @@
+separation_category_code,sep_group,is_voluntary,is_transfer_out,sort_order
+SC,Quit,true,false,1
+SD,Retirement - voluntary,true,false,2
+SE,Retirement - early out / other,false,false,3
+SG,Retirement - early out / other,false,false,3
+SA,Transfer out,false,true,4
+SB,Transfer out,false,true,4
+SH,Reduction in force,false,false,5
+SJ,Termination / other,false,false,6
+SL,Termination / other,false,false,6
