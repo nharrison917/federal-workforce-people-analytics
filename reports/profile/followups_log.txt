@@ -1,0 +1,128 @@
+--- zero/near-zero pay by pay_basis
+              pay_basis     n
+0             PER ANNUM  9581
+1  WITHOUT COMPENSATION  9253
+2               INVALID  2192
+3              PER HOUR   527
+4            PIECE WORK    29
+5              PER DIEM    14
+6      NO DATA REPORTED     4
+7              BIWEEKLY     1
+--- counts above ceilings, and by pay plan above 400k
+      gt300k   gt400k  gt450k  gt500k  gt1m          n
+0  1096426.0  58476.0   333.0    62.0  29.0  123446220
+  pay_plan_code      n           mn           mx
+0            VM  37976     400004.0    2178800.0
+1            AD  19214     400008.0    1220381.0
+2            RF    855     400252.0     547285.0
+3            SR    370     400322.0     432594.0
+4            GP     37     400159.0     521750.0
+5            WS     16  165428142.0  327147685.0
+6            WG      6  136541975.0  139561864.0
+7            KX      2    6398742.0    6624138.0
+--- yearly salary redaction for agencies 2-20% (stability check)
+file_year    2017  2018  2019  2020  2021  2022  2023  2024  2025  2026
+agency_code                                                            
+CT            6.4   6.1   5.6   5.6   5.4   5.6   5.3   4.9   4.5   4.5
+DL            9.1   9.1   9.0   9.0   9.0   8.7   8.6   9.9  10.6   9.0
+DN           15.0  18.7  19.4  19.5  19.7  18.6  16.5  15.2  15.3  17.4
+ED            2.2   2.2   2.3   2.2   2.4   2.6   2.5   2.3   2.6   3.2
+EE            4.2   4.1   4.3   4.2   4.1   4.7   5.4   6.0   6.2   6.0
+FT            4.0   3.9   3.8   3.7   3.5   3.8   3.4   3.3   3.4   3.5
+FW            5.5   5.6   4.4   3.3   3.5   3.1   1.6   1.6   1.5   0.8
+HB           11.3  11.6   9.5   9.2   9.6  11.8  10.7  10.6   7.1   3.4
+HF            6.3   6.4   6.0   6.0   5.6   5.3   5.3   5.1   6.0   6.8
+HU            2.6   2.6   2.6   2.3   2.0   2.1   1.9   1.8   1.9   2.4
+IG            0.0   0.0   0.0   0.0   2.7   3.8   5.3   6.8   6.7   8.6
+IN            3.8   3.7   3.7   3.8   3.7   3.7   3.6   3.5   3.6   4.3
+LP            2.8   3.0   3.5   3.5   3.8   3.6   3.5   3.5   3.6   3.6
+MC            1.7   1.6   1.8   1.8   1.7   1.3   3.9   6.9   6.7   6.1
+NU           12.7  12.7  12.7  12.4  12.1  11.5  11.0  11.0  11.7  11.9
+OM           43.0  43.6  35.9   1.4   1.4   1.5   1.3   1.2   1.2   1.1
+QQ            4.5   4.5   6.0   5.8   5.7   6.2   4.7   3.3   3.0   2.2
+RR            3.2   3.3   3.1   2.9   3.0   3.0   3.0   2.9   3.0   3.0
+ST            3.0   3.1   3.5   3.7   4.0   4.4   4.3   4.2   4.5   4.8
+TR           20.6  18.6  18.3  17.3  17.2  17.1  15.8  16.8  17.5  17.4
+VD            5.9   6.3   3.8   3.2   3.1   3.6   3.4   3.0   3.0   4.0
+thr 5%: residual redaction inside kept agencies = 1.49%
+thr 10%: residual redaction inside kept agencies = 1.61%
+--- separations: occupational_category missing by year
+file_year      n  pct_null  pct_code_blank
+     2017  60275       0.0             0.0
+     2018 235674       0.0             0.0
+     2019 242546       0.0             0.0
+     2020 224695       0.0             0.0
+     2021 269287       0.0             0.0
+     2022 275328       0.0             0.0
+     2023 233473       0.0             0.0
+     2024 224893      50.2            52.1
+     2025 353479      11.0            80.4
+     2026 153234       0.0            85.4
+  occupational_category occupational_category_code       n
+0      NO DATA REPORTED                             380889
+1                   NaN                        NaN  151633
+--- employment occupational_category values
+  occupational_category occupational_category_code       n
+0        ADMINISTRATIVE                          A  765414
+1          PROFESSIONAL                          P  581890
+2              CLERICAL                          C  226263
+3             TECHNICAL                          T  203767
+4           BLUE COLLAR                          B  167292
+5    OTHER WHITE COLLAR                          O   78933
+6               INVALID                          *    1273
+--- late reporting: share of an effective month's separations reported k months later (eff months 2018-2024)
+separations cumulative % reported by lag: {0: 95.88, 1: 97.82, 2: 98.44, 3: 98.8, 4: 99.02, 5: 99.2, 6: 99.33}  negative lags: 0
+accessions cumulative % reported by lag: {0: 98.16, 1: 99.23, 2: 99.31, 3: 99.37, 4: 99.43, 5: 99.48, 6: 99.53}  negative lags: 0
+--- separations occ category missing: first months
+file_ym     n  pct_missing
+ 202403 15232          0.0
+ 202404 17813          0.0
+ 202405 18403          0.0
+ 202406 21097         86.3
+ 202407 17724         87.4
+ 202408 21044         84.3
+ 202409 20311         81.7
+ 202410 18598         78.4
+ 202411 17965         81.5
+ 202412 23916         83.3
+--- accessions occ category missing by year
+file_year    2017  2018  2019  2020  2021  2022  2023  2024  2025  2026
+pct_missing   0.0   0.0   0.0   0.0   0.0   0.0   0.0  0.05  0.03  0.01
+--- is series -> category deterministic in employment? (series with >1 category)
+series: 695, ambiguous series: 28, rows in ambiguous series: 23,696,934 of 233,841,469
+rows that a majority-category map would mislabel: 8,530,709
+   s c       n
+0025 A  379508
+0025 T  112719
+0072 T    8289
+0072 C    1715
+0203 T  591394
+0203 C  372927
+0303 C 2779761
+0303 T 2621107
+0326 T  137591
+0326 C   65297
+0335 T  127479
+0335 C   21102
+--- coverage: separations with missing category whose series is in the map
+   n_missing  recovered
+0     532522     517458
+--- top-end pay: histogram 400k-1M+ (non-null)
+       b     n          plans
+400-450k 63787 AD,VM,GP,RF,SR
+450-500k   284    GP,VM,RF,AD
+500-550k    33          GP,RF
+     >1M    29 VM,WS,WG,KX,AD
+--- low-end pay, PER ANNUM < 15k
+      b    n
+      0 1027
+  1-999  304
+10k-15k 4897
+ 1k-10k 3353
+--- D21: (series, pay plan, grade) -> occupational category lookup
+keys 20,435; ambiguous keys 899
+   n_missing  recovered
+0     532522     515708
+backtest on separations with a known category:
+         n      agree
+0  1739074  1729200.0
