@@ -1,7 +1,7 @@
 # PLAN.md — Federal Workforce People Analytics (OPM)
 
 Working title: **Federal Workforce People Analytics** (rename freely)
-Owner: Nick Harrison · Created: 2026-12-03 · Status: Stage 02 complete; Stage 03 next
+Owner: Nick Harrison · Created: 2026-12-03 · Status: Stage 03 complete; Stage 04 next
 
 ## 1. Purpose
 
@@ -82,7 +82,7 @@ Aon Compensation, EquipmentShare People Data Analyst):
 | # | Decision | Outcome | Evidence |
 |---|---|---|---|
 | D15 (P1) | Salary bounds (resolves D12) | Null `annualized_adjusted_basic_pay` when < $15,000 or > $600,000. About 21.6K of 123.4M non-redacted employee-months (0.02%). Nulled counts are logged in `validation_log.md`. | Section D: no GS pay below ~$20k. Values under $15k are mostly `WITHOUT COMPENSATION`, $0, and `INVALID` pay basis. No values between $550k and $1M. The 29 values above $1M (up to $327M) are errors. |
-| D16 (P2) | Pay-analysis population | Agencies with < 5% salary redaction (all-years average): 123 of 143 agencies, 43.9% of employee-months. Residual redaction inside them is 1.49%; those rows are excluded from salary measures. | Sections B/E: a 10% threshold adds only 0.7 points of coverage. Redaction rates are stable by year except OPM (dropped from ~43% to ~1% in 2020). |
+| D16 (P2) | Pay-analysis population | Agencies with < 5% salary redaction (all-years average): 117 of 137 agency codes, 43.9% of employee-months (corrected from "123 of 143" in Stage 03: the profile counted code-name pairs, and some agencies were renamed). Residual redaction inside them is 1.49%; those rows are excluded from salary measures. | Sections B/E: a 10% threshold adds only 0.7 points of coverage. Redaction rates are stable by year except OPM (dropped from ~43% to ~1% in 2020). |
 | D17 (P3) | Rate-model scope (revises D1) | Stage 06 rate model is **government-wide**, Defense included. Only salary analyses use the D16 population. | Section B/E: redaction covers pay, geography, bargaining unit, and personnel office only. Grade, occupation, length of service, and age are unredacted (Energy grade 15% is the one exception). |
 | D18 (P4) | Event-month attribution | Separations and accessions are counted by **effective month** (`personnel_action_effective_date_yyyymm`), not file month. **Jun–Aug 2026 are labeled provisional.** Stage 04 compares effective-month and file-month bases. | Section F: 93.7% of separations are effective in their file month; 98.4% are reported within 2 months. Section H: revisions remove 2–29% of 2025–26 records, so unrevised months may move in both directions. |
 | D19 (P5) | Period boundaries (refines D3) | **Baseline** Oct 2017 – Dec 2024. **Reshaping** Jan 2025 – Apr 2026. **After** May – Aug 2026 (provisional). | Section F: the first `drp_indicator = Y` appears in Jan 2025. DRP stays above 1% of separations through Apr 2026 and falls below 1% from May 2026. |

@@ -149,3 +149,24 @@ Recorded in `PLAN.md` section 3. Each maps to its evidence above:
 | D19 periods: Baseline Oct 2017–Dec 2024, Reshaping Jan 2025–Apr 2026, After May–Aug 2026 | F. DRP flag |
 | D20 fiscal-year fixed effects in the rate model | Baseline spans COVID and the 2022–23 quit wave |
 | D21 separations occupational category recovered via lookup | Separations: occupational category missing |
+
+## Stage 03: warehouse (2026-12-07)
+
+Build: `python src/03_build_warehouse.py` runs `sql/03_01` to `03_04` into `data/interim/fwd.duckdb` (3.8 GB, about 160 s). Summary: `reports/warehouse/build_summary.txt`. Rule tests: `pytest` (81 tests, < 1 s).
+
+**Design choices**
+- **Materialized tables, not views.** The raw Parquet is all-string and 7.6 GB, so `emp`, `sep`, and `acc` are built once as typed, slim tables (18–27 columns) for the repeated queries in Stages 04–06.
+- **Rules as SQL macros** (`03_02_bands_and_mappings.sql`: `los_band`, `grade_band`, `age_band`, `salary_clean`, `period_of`, ...). That file has no data dependency, so `tests/` loads it into an empty in-memory database and tests every edge case against the exact SQL the warehouse uses.
+- **Mappings as seed CSVs** in `sql/seeds/`: separation code to group, voluntary, and transfer flags; accession code to group and new-hire flag.
+- **Data-derived lookups** in `03_03_lookups.sql`: the D21 occupational-category lookup, the D16 pay-population agency list, and `ref_agency` (latest name per agency and sub-agency code).
+- **Two dimensions added beyond the plan:** `tenure_group` (career, career-conditional, term, temporary) and `schedule_group` (full-time, part-time, seasonal, intermittent). Expired-appointment terminations are concentrated in temporary and seasonal staff, so attrition comparisons need to be able to separate them.
+
+**Build results**
+- Row counts match the manifest exactly for all three tables (Employment 233,990,186; Separations 2,272,884; Accessions 2,293,233).
+- Unknown shares in Employment are all under 0.1% (occupational category 0.064%, tenure 0.019%, grade band 0.015%).
+- **Grade bands (Aug 2026):** GS 09-12 29.5%, Other pay plan 25.8%, GS 13-15 21.5%, GS 01-08 15.5%, Federal Wage System 7.3%, Senior 0.4%. "Other pay plan" (nursing, TSA, FAA, demonstration projects, ...) is large because those grades aren't comparable with GS.
+- **Salary statuses (D15):** OK 123.4M, Redacted 110.0M, Missing 0.5M, Below floor 21,601, Above ceiling 29, matching Stage 02 exactly.
+- **Pay population (D16):** 117 of 137 agency codes, 43.9% of employee-months, 1.49% residual redaction. The excluded 20 agencies are 82.7% redacted.
+- **D21 imputation:** separations with an imputed occupational category are 115K (2024), 303K (2025), and 97K (2026). Unknown remains 1–3% per year.
+- **Events effective before Oct 2017** (late-reported in window files): 2,709 separations and 573 accessions, kept in the tables with `in_window = false` and excluded from facts.
+- **DRP exits are coded as ordinary separation categories:** 67,904 quits, 53,230 voluntary retirements, and 18,253 early-out or other retirements carry `drp_indicator = Y`. **Voluntary attrition (D5) therefore includes DRP exits during Reshaping.** A "voluntary excluding DRP" measure is planned so the underlying quit and retirement rate stays visible.
