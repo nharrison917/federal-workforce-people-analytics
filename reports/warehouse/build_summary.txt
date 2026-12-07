@@ -1,0 +1,72 @@
+
+--- row counts vs manifest
+    dataset  table_rows  manifest_rows
+ accessions     2293233      2293233.0
+separations     2272884      2272884.0
+ employment   233990186    233990186.0
+
+--- employment: grade band (Aug 2026)
+           grade_band      n  pct
+             GS 09-12 598321 29.5
+       Other pay plan 521981 25.8
+             GS 13-15 435921 21.5
+             GS 01-08 312950 15.5
+  Federal Wage System 147322  7.3
+Senior (SES/SL/ST/EX)   8251  0.4
+              Unknown     86  0.0
+
+--- employment: Unknown shares by field (all months)
+ occ_cat  grade_band  los_band  age_band  tenure  schedule
+   0.064       0.015     0.001       0.0   0.019     0.001
+
+--- employment: salary status (D15)
+salary_status         n
+           OK 123424590
+     Redacted 110047470
+      Missing    496496
+  Below floor     21601
+Above ceiling        29
+
+--- employment: pay population (D16)
+ in_pay_population  agencies  employee_months  pct  pct_salary_redacted
+             False        20        131238716 56.1                82.69
+              True       117        102751470 43.9                 1.49
+
+--- separations: occupational category source (D21), by year
+  yr occ_cat_source      n
+2024  Imputed (D21) 115033
+2024       Reported 103752
+2024        Unknown   2238
+2025  Imputed (D21) 303078
+2025       Reported  73264
+2025        Unknown  12757
+2026  Imputed (D21)  97297
+2026       Reported  17187
+2026        Unknown   1676
+
+--- separations: group mapping (in window)
+                     sep_group  is_voluntary  is_transfer_out      n     drp
+                          Quit          True            False 854492 67904.0
+        Retirement - voluntary          True            False 587411 53230.0
+           Termination / other         False            False 472644   532.0
+                  Transfer out         False             True 272851    40.0
+Retirement - early out / other         False            False  71159 18253.0
+            Reduction in force         False            False  11618     1.0
+
+--- accessions: group mapping (in window)
+             acc_group  is_new_hire       n  pathways
+New hire - competitive         True 1122706   13615.0
+   New hire - excepted         True  997229   79153.0
+           Transfer in        False  168490       3.0
+        New hire - SES         True    4235       0.0
+
+--- events outside the analysis window (effective before Oct 2017)
+         ds  n_outside  n_null_month
+separations     2709.0           0.0
+ accessions      573.0           0.0
+
+--- periods (separations in window)
+   period      first       last       n  provisional
+ Baseline 2017-10-01 2024-12-01 1764916          0.0
+Reshaping 2025-01-01 2026-04-01  447498          0.0
+    After 2026-05-01 2026-08-01   57761      40022.0

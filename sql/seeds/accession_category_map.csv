@@ -1,0 +1,6 @@
+accession_category_code,acc_group,is_new_hire,sort_order
+AC,New hire - competitive,true,1
+AD,New hire - excepted,true,2
+AE,New hire - SES,true,3
+AA,Transfer in,false,4
+AB,Transfer in,false,4
