@@ -60,3 +60,19 @@ Resolved: the actual schema is listed above. It's not the legacy FedScope names 
 
 - Whether schema, categories, and redaction are stable back to 2005/2011.
 - Constraint 3 (admin-leave timing during 2025) and constraint 4 (Sep 2026 DoW processing change, Oct 2026 USDA payroll gap) in the data itself.
+
+## Stage 01: download results (2026-12-03)
+
+Manifest: `data/raw/manifest.csv` (gitignored with the data; regenerate with `python src/01_download.py`).
+
+| Dataset | Files | Window | Size | Rows per month | Total rows |
+|---|---|---|---|---|---|
+| Employment | 108 | 2017-09 to 2026-08 | 7.59 GB | 2.02M – 2.31M | 234.0M |
+| Accessions | 107 | 2017-10 to 2026-08 | 0.08 GB | 4,862 – 45,000 | 2.29M |
+| Separations | 107 | 2017-10 to 2026-08 | 0.09 GB | 12,270 – 120,540 | 2.27M |
+
+First sanity read (row counts only, to be confirmed in Stage 02/04):
+- Sep-snapshot headcount rises from 2.09M (2017) to a peak of 2.31M (2024), then falls to 2.19M (Sep 2025) and 2.02M (Aug 2026).
+- Separations peak at **120,540 in Sep 2025**, about 3.5x the next-highest month. That's consistent with Deferred Resignation Program exits taking effect on Sep 30, 2025 (constraint 3). `drp_indicator` will confirm.
+- Accessions bottom out at **4,862 in Mar 2025**, consistent with the 2025 hiring freeze. Summer peaks (Jul 2022: 45,000) reflect seasonal hiring.
+- **Possible recent-month undercount:** Aug 2026 has the fewest separations in the window (12,270). Recent months are revised upward in later versions (versions up to 5 exist) as late personnel actions are processed. Stage 02 should compare first and current versions of revised months to measure how much recent months grow, and decide whether to flag the last 2–3 months as provisional.
