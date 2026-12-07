@@ -1,0 +1,5706 @@
+[
+ {
+  "filename": "employment_200503_1",
+  "publishDate": "2025-12-05T22:55:31.168Z",
+  "version": 1,
+  "current": true,
+  "month": "03",
+  "year": "2005"
+ },
+ {
+  "filename": "employment_200506_1",
+  "publishDate": "2025-12-05T23:01:27.189Z",
+  "version": 1,
+  "current": true,
+  "month": "06",
+  "year": "2005"
+ },
+ {
+  "filename": "employment_200509_1",
+  "publishDate": "2025-12-05T23:07:13.951Z",
+  "version": 1,
+  "current": true,
+  "month": "09",
+  "year": "2005"
+ },
+ {
+  "filename": "employment_200512_1",
+  "publishDate": "2025-12-05T23:13:09.186Z",
+  "version": 1,
+  "current": true,
+  "month": "12",
+  "year": "2005"
+ },
+ {
+  "filename": "employment_200603_1",
+  "publishDate": "2025-12-05T23:19:05.974Z",
+  "version": 1,
+  "current": true,
+  "month": "03",
+  "year": "2006"
+ },
+ {
+  "filename": "employment_200606_1",
+  "publishDate": "2025-12-05T23:24:52.370Z",
+  "version": 1,
+  "current": true,
+  "month": "06",
+  "year": "2006"
+ },
+ {
+  "filename": "employment_200609_1",
+  "publishDate": "2025-12-05T23:31:21.286Z",
+  "version": 1,
+  "current": true,
+  "month": "09",
+  "year": "2006"
+ },
+ {
+  "filename": "employment_200612_1",
+  "publishDate": "2025-12-05T23:37:07.549Z",
+  "version": 1,
+  "current": true,
+  "month": "12",
+  "year": "2006"
+ },
+ {
+  "filename": "employment_200703_1",
+  "publishDate": "2025-12-05T23:42:54.670Z",
+  "version": 1,
+  "current": true,
+  "month": "03",
+  "year": "2007"
+ },
+ {
+  "filename": "employment_200706_1",
+  "publishDate": "2025-12-05T23:48:42.683Z",
+  "version": 1,
+  "current": true,
+  "month": "06",
+  "year": "2007"
+ },
+ {
+  "filename": "employment_200709_1",
+  "publishDate": "2025-12-05T23:54:29.065Z",
+  "version": 1,
+  "current": true,
+  "month": "09",
+  "year": "2007"
+ },
+ {
+  "filename": "employment_200712_1",
+  "publishDate": "2025-12-06T00:00:50.195Z",
+  "version": 1,
+  "current": true,
+  "month": "12",
+  "year": "2007"
+ },
+ {
+  "filename": "employment_200803_1",
+  "publishDate": "2025-12-06T00:06:57.380Z",
+  "version": 1,
+  "current": true,
+  "month": "03",
+  "year": "2008"
+ },
+ {
+  "filename": "employment_200806_1",
+  "publishDate": "2025-12-06T00:13:14.552Z",
+  "version": 1,
+  "current": true,
+  "month": "06",
+  "year": "2008"
+ },
+ {
+  "filename": "employment_200809_1",
+  "publishDate": "2025-12-06T00:19:41.506Z",
+  "version": 1,
+  "current": true,
+  "month": "09",
+  "year": "2008"
+ },
+ {
+  "filename": "employment_200812_1",
+  "publishDate": "2025-12-06T00:25:59.897Z",
+  "version": 1,
+  "current": true,
+  "month": "12",
+  "year": "2008"
+ },
+ {
+  "filename": "employment_200903_1",
+  "publishDate": "2025-12-06T00:32:07.368Z",
+  "version": 1,
+  "current": true,
+  "month": "03",
+  "year": "2009"
+ },
+ {
+  "filename": "employment_200906_1",
+  "publishDate": "2025-12-06T00:38:04.792Z",
+  "version": 1,
+  "current": true,
+  "month": "06",
+  "year": "2009"
+ },
+ {
+  "filename": "employment_200909_1",
+  "publishDate": "2025-12-06T00:44:10.538Z",
+  "version": 1,
+  "current": true,
+  "month": "09",
+  "year": "2009"
+ },
+ {
+  "filename": "employment_200912_1",
+  "publishDate": "2025-12-10T22:26:12.565Z",
+  "version": 1,
+  "current": true,
+  "month": "12",
+  "year": "2009"
+ },
+ {
+  "filename": "employment_201003_1",
+  "publishDate": "2025-12-10T22:30:37.994Z",
+  "version": 1,
+  "current": false,
+  "month": "03",
+  "year": "2010"
+ },
+ {
+  "filename": "employment_201003_2",
+  "publishDate": "2026-03-05T10:45:18.257Z",
+  "version": 2,
+  "current": false,
+  "month": "03",
+  "year": "2010"
+ },
+ {
+  "filename": "employment_201003_3",
+  "publishDate": "2026-10-01T12:52:03.070Z",
+  "version": 3,
+  "current": true,
+  "month": "03",
+  "year": "2010"
+ },
+ {
+  "filename": "employment_201006_1",
+  "publishDate": "2025-12-10T22:34:33.816Z",
+  "version": 1,
+  "current": false,
+  "month": "06",
+  "year": "2010"
+ },
+ {
+  "filename": "employment_201006_2",
+  "publishDate": "2026-03-05T10:39:42.975Z",
+  "version": 2,
+  "current": false,
+  "month": "06",
+  "year": "2010"
+ },
+ {
+  "filename": "employment_201006_3",
+  "publishDate": "2026-10-01T13:16:33.434Z",
+  "version": 3,
+  "current": true,
+  "month": "06",
+  "year": "2010"
+ },
+ {
+  "filename": "employment_201009_1",
+  "publishDate": "2025-12-10T22:38:28.644Z",
+  "version": 1,
+  "current": false,
+  "month": "09",
+  "year": "2010"
+ },
+ {
+  "filename": "employment_201009_2",
+  "publishDate": "2026-03-05T10:34:17.161Z",
+  "version": 2,
+  "current": false,
+  "month": "09",
+  "year": "2010"
+ },
+ {
+  "filename": "employment_201009_3",
+  "publishDate": "2026-10-01T13:35:13.948Z",
+  "version": 3,
+  "current": true,
+  "month": "09",
+  "year": "2010"
+ },
+ {
+  "filename": "employment_201012_1",
+  "publishDate": "2025-12-10T22:42:24.528Z",
+  "version": 1,
+  "current": false,
+  "month": "12",
+  "year": "2010"
+ },
+ {
+  "filename": "employment_201012_2",
+  "publishDate": "2026-03-05T10:28:41.291Z",
+  "version": 2,
+  "current": false,
+  "month": "12",
+  "year": "2010"
+ },
+ {
+  "filename": "employment_201012_3",
+  "publishDate": "2026-10-01T13:52:57.091Z",
+  "version": 3,
+  "current": true,
+  "month": "12",
+  "year": "2010"
+ },
+ {
+  "filename": "employment_201103_1",
+  "publishDate": "2025-12-10T22:46:19.428Z",
+  "version": 1,
+  "current": false,
+  "month": "03",
+  "year": "2011"
+ },
+ {
+  "filename": "employment_201103_2",
+  "publishDate": "2026-03-05T10:23:26.004Z",
+  "version": 2,
+  "current": false,
+  "month": "03",
+  "year": "2011"
+ },
+ {
+  "filename": "employment_201103_3",
+  "publishDate": "2026-10-01T14:10:21.575Z",
+  "version": 3,
+  "current": true,
+  "month": "03",
+  "year": "2011"
+ },
+ {
+  "filename": "employment_201106_1",
+  "publishDate": "2025-12-10T22:50:03.898Z",
+  "version": 1,
+  "current": false,
+  "month": "06",
+  "year": "2011"
+ },
+ {
+  "filename": "employment_201106_2",
+  "publishDate": "2026-03-05T10:17:40.577Z",
+  "version": 2,
+  "current": false,
+  "month": "06",
+  "year": "2011"
+ },
+ {
+  "filename": "employment_201106_3",
+  "publishDate": "2026-10-01T14:35:37.524Z",
+  "version": 3,
+  "current": true,
+  "month": "06",
+  "year": "2011"
+ },
+ {
+  "filename": "employment_201107_1",
+  "publishDate": "2025-12-10T22:53:59.186Z",
+  "version": 1,
+  "current": false,
+  "month": "07",
+  "year": "2011"
+ },
+ {
+  "filename": "employment_201107_2",
+  "publishDate": "2026-03-05T10:11:55.224Z",
+  "version": 2,
+  "current": false,
+  "month": "07",
+  "year": "2011"
+ },
+ {
+  "filename": "employment_201107_3",
+  "publishDate": "2026-10-01T15:00:45.744Z",
+  "version": 3,
+  "current": true,
+  "month": "07",
+  "year": "2011"
+ },
+ {
+  "filename": "employment_201108_1",
+  "publishDate": "2025-12-10T22:57:54.526Z",
+  "version": 1,
+  "current": false,
+  "month": "08",
+  "year": "2011"
+ },
+ {
+  "filename": "employment_201108_2",
+  "publishDate": "2026-03-05T10:06:08.829Z",
+  "version": 2,
+  "current": false,
+  "month": "08",
+  "year": "2011"
+ },
+ {
+  "filename": "employment_201108_3",
+  "publishDate": "2026-10-01T15:27:50.842Z",
+  "version": 3,
+  "current": true,
+  "month": "08",
+  "year": "2011"
+ },
+ {
+  "filename": "employment_201109_1",
+  "publishDate": "2025-12-10T23:03:20.010Z",
+  "version": 1,
+  "current": false,
+  "month": "09",
+  "year": "2011"
+ },
+ {
+  "filename": "employment_201109_2",
+  "publishDate": "2026-03-05T10:00:26.101Z",
+  "version": 2,
+  "current": false,
+  "month": "09",
+  "year": "2011"
+ },
+ {
+  "filename": "employment_201109_3",
+  "publishDate": "2026-10-01T15:54:08.265Z",
+  "version": 3,
+  "current": true,
+  "month": "09",
+  "year": "2011"
+ },
+ {
+  "filename": "employment_201110_1",
+  "publishDate": "2025-12-10T23:07:55.985Z",
+  "version": 1,
+  "current": false,
+  "month": "10",
+  "year": "2011"
+ },
+ {
+  "filename": "employment_201110_2",
+  "publishDate": "2026-03-05T09:54:47.558Z",
+  "version": 2,
+  "current": false,
+  "month": "10",
+  "year": "2011"
+ },
+ {
+  "filename": "employment_201110_3",
+  "publishDate": "2026-10-01T16:20:56.659Z",
+  "version": 3,
+  "current": true,
+  "month": "10",
+  "year": "2011"
+ },
+ {
+  "filename": "employment_201111_1",
+  "publishDate": "2025-12-10T23:12:01.754Z",
+  "version": 1,
+  "current": false,
+  "month": "11",
+  "year": "2011"
+ },
+ {
+  "filename": "employment_201111_2",
+  "publishDate": "2026-03-05T09:49:10.167Z",
+  "version": 2,
+  "current": false,
+  "month": "11",
+  "year": "2011"
+ },
+ {
+  "filename": "employment_201111_3",
+  "publishDate": "2026-10-01T16:47:02.136Z",
+  "version": 3,
+  "current": true,
+  "month": "11",
+  "year": "2011"
+ },
+ {
+  "filename": "employment_201112_1",
+  "publishDate": "2025-12-10T23:16:08.109Z",
+  "version": 1,
+  "current": false,
+  "month": "12",
+  "year": "2011"
+ },
+ {
+  "filename": "employment_201112_2",
+  "publishDate": "2026-03-05T09:43:35.395Z",
+  "version": 2,
+  "current": false,
+  "month": "12",
+  "year": "2011"
+ },
+ {
+  "filename": "employment_201112_3",
+  "publishDate": "2026-10-01T17:12:39.572Z",
+  "version": 3,
+  "current": true,
+  "month": "12",
+  "year": "2011"
+ },
+ {
+  "filename": "employment_201201_1",
+  "publishDate": "2025-12-10T23:20:03.179Z",
+  "version": 1,
+  "current": false,
+  "month": "01",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201201_2",
+  "publishDate": "2026-03-05T09:38:10.261Z",
+  "version": 2,
+  "current": false,
+  "month": "01",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201201_3",
+  "publishDate": "2026-10-01T17:37:15.332Z",
+  "version": 3,
+  "current": true,
+  "month": "01",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201202_1",
+  "publishDate": "2025-12-10T23:23:58.238Z",
+  "version": 1,
+  "current": false,
+  "month": "02",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201202_2",
+  "publishDate": "2026-03-05T09:32:44.609Z",
+  "version": 2,
+  "current": false,
+  "month": "02",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201202_3",
+  "publishDate": "2026-10-01T18:02:42.744Z",
+  "version": 3,
+  "current": true,
+  "month": "02",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201203_1",
+  "publishDate": "2025-12-10T23:27:54.537Z",
+  "version": 1,
+  "current": false,
+  "month": "03",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201203_2",
+  "publishDate": "2026-03-05T09:27:06.082Z",
+  "version": 2,
+  "current": false,
+  "month": "03",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201203_3",
+  "publishDate": "2026-10-01T18:25:39.869Z",
+  "version": 3,
+  "current": true,
+  "month": "03",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201204_1",
+  "publishDate": "2025-12-10T23:31:49.278Z",
+  "version": 1,
+  "current": false,
+  "month": "04",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201204_2",
+  "publishDate": "2026-03-05T09:21:40.671Z",
+  "version": 2,
+  "current": false,
+  "month": "04",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201204_3",
+  "publishDate": "2026-10-01T18:50:27.073Z",
+  "version": 3,
+  "current": true,
+  "month": "04",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201205_3",
+  "publishDate": "2026-10-01T19:16:42.408Z",
+  "version": 3,
+  "current": true,
+  "month": "05",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201205_1",
+  "publishDate": "2025-12-10T23:36:04.522Z",
+  "version": 1,
+  "current": false,
+  "month": "05",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201205_2",
+  "publishDate": "2026-03-05T09:16:03.887Z",
+  "version": 2,
+  "current": false,
+  "month": "05",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201206_1",
+  "publishDate": "2025-12-10T23:40:01.936Z",
+  "version": 1,
+  "current": false,
+  "month": "06",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201206_2",
+  "publishDate": "2026-03-05T09:10:28.217Z",
+  "version": 2,
+  "current": false,
+  "month": "06",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201206_3",
+  "publishDate": "2026-10-01T19:43:07.385Z",
+  "version": 3,
+  "current": true,
+  "month": "06",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201207_3",
+  "publishDate": "2026-10-01T20:09:57.745Z",
+  "version": 3,
+  "current": true,
+  "month": "07",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201207_1",
+  "publishDate": "2025-12-10T23:43:56.785Z",
+  "version": 1,
+  "current": false,
+  "month": "07",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201207_2",
+  "publishDate": "2026-03-05T09:04:53.196Z",
+  "version": 2,
+  "current": false,
+  "month": "07",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201208_1",
+  "publishDate": "2025-12-10T23:47:51.778Z",
+  "version": 1,
+  "current": false,
+  "month": "08",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201208_2",
+  "publishDate": "2026-03-05T08:59:17.670Z",
+  "version": 2,
+  "current": false,
+  "month": "08",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201208_3",
+  "publishDate": "2026-10-01T20:36:34.093Z",
+  "version": 3,
+  "current": true,
+  "month": "08",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201209_1",
+  "publishDate": "2025-12-10T23:51:36.944Z",
+  "version": 1,
+  "current": false,
+  "month": "09",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201209_2",
+  "publishDate": "2026-03-05T08:53:53.500Z",
+  "version": 2,
+  "current": false,
+  "month": "09",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201209_3",
+  "publishDate": "2026-10-01T21:02:02.600Z",
+  "version": 3,
+  "current": true,
+  "month": "09",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201210_1",
+  "publishDate": "2025-12-10T23:55:32.456Z",
+  "version": 1,
+  "current": false,
+  "month": "10",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201210_2",
+  "publishDate": "2026-03-05T08:48:28.689Z",
+  "version": 2,
+  "current": false,
+  "month": "10",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201210_3",
+  "publishDate": "2026-10-01T21:27:40.473Z",
+  "version": 3,
+  "current": true,
+  "month": "10",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201211_1",
+  "publishDate": "2025-12-10T23:59:28.565Z",
+  "version": 1,
+  "current": false,
+  "month": "11",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201211_2",
+  "publishDate": "2026-03-05T08:42:53.564Z",
+  "version": 2,
+  "current": false,
+  "month": "11",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201211_3",
+  "publishDate": "2026-10-01T21:53:25.430Z",
+  "version": 3,
+  "current": true,
+  "month": "11",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201212_1",
+  "publishDate": "2025-12-11T00:03:24.089Z",
+  "version": 1,
+  "current": false,
+  "month": "12",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201212_2",
+  "publishDate": "2026-03-05T08:37:19.141Z",
+  "version": 2,
+  "current": false,
+  "month": "12",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201212_3",
+  "publishDate": "2026-10-01T22:19:22.035Z",
+  "version": 3,
+  "current": true,
+  "month": "12",
+  "year": "2012"
+ },
+ {
+  "filename": "employment_201301_1",
+  "publishDate": "2025-12-11T00:08:09.245Z",
+  "version": 1,
+  "current": false,
+  "month": "01",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201301_2",
+  "publishDate": "2026-03-05T08:31:54.754Z",
+  "version": 2,
+  "current": false,
+  "month": "01",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201301_3",
+  "publishDate": "2026-10-01T22:44:47.939Z",
+  "version": 3,
+  "current": true,
+  "month": "01",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201302_1",
+  "publishDate": "2025-12-11T00:12:04.776Z",
+  "version": 1,
+  "current": false,
+  "month": "02",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201302_2",
+  "publishDate": "2026-03-05T08:26:19.270Z",
+  "version": 2,
+  "current": false,
+  "month": "02",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201302_3",
+  "publishDate": "2026-10-01T23:09:54.047Z",
+  "version": 3,
+  "current": true,
+  "month": "02",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201303_1",
+  "publishDate": "2025-12-11T00:16:10.047Z",
+  "version": 1,
+  "current": false,
+  "month": "03",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201303_2",
+  "publishDate": "2026-03-05T08:20:45.303Z",
+  "version": 2,
+  "current": false,
+  "month": "03",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201303_3",
+  "publishDate": "2026-10-01T23:35:49.970Z",
+  "version": 3,
+  "current": true,
+  "month": "03",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201304_1",
+  "publishDate": "2025-12-11T00:20:19.534Z",
+  "version": 1,
+  "current": false,
+  "month": "04",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201304_2",
+  "publishDate": "2026-03-05T08:15:10.420Z",
+  "version": 2,
+  "current": false,
+  "month": "04",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201304_3",
+  "publishDate": "2026-10-02T00:01:37.347Z",
+  "version": 3,
+  "current": true,
+  "month": "04",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201305_1",
+  "publishDate": "2025-12-11T00:24:23.643Z",
+  "version": 1,
+  "current": false,
+  "month": "05",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201305_2",
+  "publishDate": "2026-03-05T08:09:35.787Z",
+  "version": 2,
+  "current": false,
+  "month": "05",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201305_3",
+  "publishDate": "2026-10-02T00:31:28.281Z",
+  "version": 3,
+  "current": true,
+  "month": "05",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201306_1",
+  "publishDate": "2025-12-11T00:28:29.898Z",
+  "version": 1,
+  "current": false,
+  "month": "06",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201306_2",
+  "publishDate": "2026-03-05T08:04:01.462Z",
+  "version": 2,
+  "current": false,
+  "month": "06",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201306_3",
+  "publishDate": "2026-10-02T00:56:04.270Z",
+  "version": 3,
+  "current": true,
+  "month": "06",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201307_1",
+  "publishDate": "2025-12-11T00:32:36.413Z",
+  "version": 1,
+  "current": false,
+  "month": "07",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201307_2",
+  "publishDate": "2026-03-05T07:58:16.509Z",
+  "version": 2,
+  "current": false,
+  "month": "07",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201307_3",
+  "publishDate": "2026-10-02T01:15:02.285Z",
+  "version": 3,
+  "current": true,
+  "month": "07",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201308_1",
+  "publishDate": "2025-12-11T00:36:40.656Z",
+  "version": 1,
+  "current": false,
+  "month": "08",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201308_2",
+  "publishDate": "2026-03-05T07:52:41.164Z",
+  "version": 2,
+  "current": false,
+  "month": "08",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201308_3",
+  "publishDate": "2026-10-02T01:32:56.043Z",
+  "version": 3,
+  "current": true,
+  "month": "08",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201309_1",
+  "publishDate": "2025-12-11T00:40:45.913Z",
+  "version": 1,
+  "current": false,
+  "month": "09",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201309_2",
+  "publishDate": "2026-03-05T07:47:16.053Z",
+  "version": 2,
+  "current": false,
+  "month": "09",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201309_3",
+  "publishDate": "2026-10-02T01:51:09.989Z",
+  "version": 3,
+  "current": true,
+  "month": "09",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201310_1",
+  "publishDate": "2025-12-11T00:44:40.723Z",
+  "version": 1,
+  "current": false,
+  "month": "10",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201310_2",
+  "publishDate": "2026-03-05T07:41:51.514Z",
+  "version": 2,
+  "current": false,
+  "month": "10",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201310_3",
+  "publishDate": "2026-10-02T02:08:44.040Z",
+  "version": 3,
+  "current": true,
+  "month": "10",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201311_1",
+  "publishDate": "2025-12-11T00:48:35.928Z",
+  "version": 1,
+  "current": false,
+  "month": "11",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201311_2",
+  "publishDate": "2026-03-05T07:36:16.903Z",
+  "version": 2,
+  "current": false,
+  "month": "11",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201311_3",
+  "publishDate": "2026-10-02T02:26:59.461Z",
+  "version": 3,
+  "current": true,
+  "month": "11",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201312_1",
+  "publishDate": "2025-12-11T00:52:31.911Z",
+  "version": 1,
+  "current": false,
+  "month": "12",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201312_2",
+  "publishDate": "2026-03-05T07:30:51.850Z",
+  "version": 2,
+  "current": false,
+  "month": "12",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201312_3",
+  "publishDate": "2026-10-02T02:44:51.982Z",
+  "version": 3,
+  "current": true,
+  "month": "12",
+  "year": "2013"
+ },
+ {
+  "filename": "employment_201401_1",
+  "publishDate": "2025-12-11T00:56:26.508Z",
+  "version": 1,
+  "current": false,
+  "month": "01",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201401_2",
+  "publishDate": "2026-03-05T07:25:16.647Z",
+  "version": 2,
+  "current": false,
+  "month": "01",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201401_3",
+  "publishDate": "2026-10-02T03:03:14.368Z",
+  "version": 3,
+  "current": true,
+  "month": "01",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201402_1",
+  "publishDate": "2025-12-11T01:00:25.935Z",
+  "version": 1,
+  "current": false,
+  "month": "02",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201402_2",
+  "publishDate": "2026-03-05T07:19:51.674Z",
+  "version": 2,
+  "current": false,
+  "month": "02",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201402_3",
+  "publishDate": "2026-10-02T03:22:29.699Z",
+  "version": 3,
+  "current": true,
+  "month": "02",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201403_1",
+  "publishDate": "2025-12-11T01:04:18.546Z",
+  "version": 1,
+  "current": false,
+  "month": "03",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201403_2",
+  "publishDate": "2026-03-05T07:14:16.743Z",
+  "version": 2,
+  "current": false,
+  "month": "03",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201403_3",
+  "publishDate": "2026-10-02T03:40:34.186Z",
+  "version": 3,
+  "current": true,
+  "month": "03",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201404_1",
+  "publishDate": "2025-12-11T01:08:14.593Z",
+  "version": 1,
+  "current": false,
+  "month": "04",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201404_2",
+  "publishDate": "2026-03-05T07:08:51.071Z",
+  "version": 2,
+  "current": false,
+  "month": "04",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201404_3",
+  "publishDate": "2026-10-02T03:57:57.785Z",
+  "version": 3,
+  "current": true,
+  "month": "04",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201405_1",
+  "publishDate": "2025-12-11T01:12:10.669Z",
+  "version": 1,
+  "current": false,
+  "month": "05",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201405_2",
+  "publishDate": "2026-03-05T07:03:25.866Z",
+  "version": 2,
+  "current": false,
+  "month": "05",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201405_3",
+  "publishDate": "2026-10-02T04:15:32.641Z",
+  "version": 3,
+  "current": true,
+  "month": "05",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201406_1",
+  "publishDate": "2025-12-11T01:16:06.098Z",
+  "version": 1,
+  "current": false,
+  "month": "06",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201406_2",
+  "publishDate": "2026-03-05T06:57:40.786Z",
+  "version": 2,
+  "current": false,
+  "month": "06",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201406_3",
+  "publishDate": "2026-10-02T04:32:56.435Z",
+  "version": 3,
+  "current": true,
+  "month": "06",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201407_1",
+  "publishDate": "2025-12-11T01:20:01.959Z",
+  "version": 1,
+  "current": false,
+  "month": "07",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201407_2",
+  "publishDate": "2026-03-05T06:52:05.523Z",
+  "version": 2,
+  "current": false,
+  "month": "07",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201407_3",
+  "publishDate": "2026-10-02T04:50:29.218Z",
+  "version": 3,
+  "current": true,
+  "month": "07",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201408_1",
+  "publishDate": "2025-12-11T01:24:07.708Z",
+  "version": 1,
+  "current": false,
+  "month": "08",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201408_2",
+  "publishDate": "2026-03-05T06:46:30.534Z",
+  "version": 2,
+  "current": false,
+  "month": "08",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201408_3",
+  "publishDate": "2026-10-02T05:08:35.132Z",
+  "version": 3,
+  "current": true,
+  "month": "08",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201409_1",
+  "publishDate": "2025-12-11T01:28:03.470Z",
+  "version": 1,
+  "current": false,
+  "month": "09",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201409_2",
+  "publishDate": "2026-03-05T06:41:06.486Z",
+  "version": 2,
+  "current": false,
+  "month": "09",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201409_3",
+  "publishDate": "2026-10-02T05:26:56.211Z",
+  "version": 3,
+  "current": true,
+  "month": "09",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201410_1",
+  "publishDate": "2025-12-11T01:31:59.528Z",
+  "version": 1,
+  "current": false,
+  "month": "10",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201410_2",
+  "publishDate": "2026-03-05T06:35:19.716Z",
+  "version": 2,
+  "current": false,
+  "month": "10",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201410_3",
+  "publishDate": "2026-10-02T05:44:38.170Z",
+  "version": 3,
+  "current": true,
+  "month": "10",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201411_1",
+  "publishDate": "2025-12-11T01:35:55.755Z",
+  "version": 1,
+  "current": false,
+  "month": "11",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201411_2",
+  "publishDate": "2026-03-05T06:29:54.375Z",
+  "version": 2,
+  "current": false,
+  "month": "11",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201411_3",
+  "publishDate": "2026-10-02T06:02:21.062Z",
+  "version": 3,
+  "current": true,
+  "month": "11",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201412_1",
+  "publishDate": "2025-12-11T01:39:50.810Z",
+  "version": 1,
+  "current": false,
+  "month": "12",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201412_2",
+  "publishDate": "2026-03-05T06:24:29.592Z",
+  "version": 2,
+  "current": false,
+  "month": "12",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201412_3",
+  "publishDate": "2026-10-02T06:19:34.568Z",
+  "version": 3,
+  "current": true,
+  "month": "12",
+  "year": "2014"
+ },
+ {
+  "filename": "employment_201501_1",
+  "publishDate": "2025-12-11T01:43:46.061Z",
+  "version": 1,
+  "current": false,
+  "month": "01",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201501_2",
+  "publishDate": "2026-03-05T06:19:04.946Z",
+  "version": 2,
+  "current": false,
+  "month": "01",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201501_3",
+  "publishDate": "2026-05-01T21:09:10.453Z",
+  "version": 3,
+  "current": false,
+  "month": "01",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201501_4",
+  "publishDate": "2026-10-02T06:36:56.763Z",
+  "version": 4,
+  "current": true,
+  "month": "01",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201502_1",
+  "publishDate": "2025-12-11T01:47:41.215Z",
+  "version": 1,
+  "current": false,
+  "month": "02",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201502_2",
+  "publishDate": "2026-03-05T06:13:39.809Z",
+  "version": 2,
+  "current": false,
+  "month": "02",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201502_3",
+  "publishDate": "2026-05-01T20:58:25.291Z",
+  "version": 3,
+  "current": false,
+  "month": "02",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201502_4",
+  "publishDate": "2026-10-02T06:54:20.017Z",
+  "version": 4,
+  "current": true,
+  "month": "02",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201503_1",
+  "publishDate": "2025-12-11T01:51:35.914Z",
+  "version": 1,
+  "current": false,
+  "month": "03",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201503_2",
+  "publishDate": "2026-03-05T06:08:04.592Z",
+  "version": 2,
+  "current": false,
+  "month": "03",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201503_3",
+  "publishDate": "2026-05-01T20:47:45.961Z",
+  "version": 3,
+  "current": false,
+  "month": "03",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201503_4",
+  "publishDate": "2026-10-02T07:11:51.579Z",
+  "version": 4,
+  "current": true,
+  "month": "03",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201504_1",
+  "publishDate": "2025-12-11T01:55:30.793Z",
+  "version": 1,
+  "current": false,
+  "month": "04",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201504_2",
+  "publishDate": "2026-03-05T06:02:40.573Z",
+  "version": 2,
+  "current": false,
+  "month": "04",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201504_3",
+  "publishDate": "2026-05-01T20:37:28.471Z",
+  "version": 3,
+  "current": false,
+  "month": "04",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201504_4",
+  "publishDate": "2026-10-02T07:29:14.161Z",
+  "version": 4,
+  "current": true,
+  "month": "04",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201505_1",
+  "publishDate": "2025-12-11T01:59:25.220Z",
+  "version": 1,
+  "current": false,
+  "month": "05",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201505_2",
+  "publishDate": "2026-03-05T05:57:04.450Z",
+  "version": 2,
+  "current": false,
+  "month": "05",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201505_3",
+  "publishDate": "2026-05-01T20:26:51.782Z",
+  "version": 3,
+  "current": false,
+  "month": "05",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201505_4",
+  "publishDate": "2026-10-02T07:47:06.048Z",
+  "version": 4,
+  "current": true,
+  "month": "05",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201506_1",
+  "publishDate": "2025-12-11T02:03:20.592Z",
+  "version": 1,
+  "current": false,
+  "month": "06",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201506_2",
+  "publishDate": "2026-03-05T05:51:39.301Z",
+  "version": 2,
+  "current": false,
+  "month": "06",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201506_3",
+  "publishDate": "2026-05-01T20:16:36.710Z",
+  "version": 3,
+  "current": false,
+  "month": "06",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201506_4",
+  "publishDate": "2026-10-02T08:05:17.082Z",
+  "version": 4,
+  "current": true,
+  "month": "06",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201507_1",
+  "publishDate": "2025-12-11T02:07:14.825Z",
+  "version": 1,
+  "current": false,
+  "month": "07",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201507_2",
+  "publishDate": "2026-03-05T05:46:13.720Z",
+  "version": 2,
+  "current": false,
+  "month": "07",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201507_3",
+  "publishDate": "2026-05-01T20:06:20.532Z",
+  "version": 3,
+  "current": false,
+  "month": "07",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201507_4",
+  "publishDate": "2026-10-02T08:23:20.369Z",
+  "version": 4,
+  "current": true,
+  "month": "07",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201508_3",
+  "publishDate": "2026-05-01T19:56:03.765Z",
+  "version": 3,
+  "current": false,
+  "month": "08",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201508_1",
+  "publishDate": "2025-12-11T02:11:10.270Z",
+  "version": 1,
+  "current": false,
+  "month": "08",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201508_2",
+  "publishDate": "2026-03-05T05:40:38.753Z",
+  "version": 2,
+  "current": false,
+  "month": "08",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201508_4",
+  "publishDate": "2026-10-02T08:41:22.613Z",
+  "version": 4,
+  "current": true,
+  "month": "08",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201509_3",
+  "publishDate": "2026-05-01T19:45:47.788Z",
+  "version": 3,
+  "current": false,
+  "month": "09",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201509_2",
+  "publishDate": "2026-03-05T05:35:03.379Z",
+  "version": 2,
+  "current": false,
+  "month": "09",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201509_1",
+  "publishDate": "2025-12-11T02:15:05.411Z",
+  "version": 1,
+  "current": false,
+  "month": "09",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201509_4",
+  "publishDate": "2026-10-02T08:59:55.514Z",
+  "version": 4,
+  "current": true,
+  "month": "09",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201510_1",
+  "publishDate": "2025-12-11T02:19:16.875Z",
+  "version": 1,
+  "current": false,
+  "month": "10",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201510_2",
+  "publishDate": "2026-03-05T05:29:38.057Z",
+  "version": 2,
+  "current": false,
+  "month": "10",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201510_3",
+  "publishDate": "2026-05-01T19:35:31.870Z",
+  "version": 3,
+  "current": false,
+  "month": "10",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201510_4",
+  "publishDate": "2026-10-02T09:17:39.750Z",
+  "version": 4,
+  "current": true,
+  "month": "10",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201511_1",
+  "publishDate": "2025-12-11T02:23:11.788Z",
+  "version": 1,
+  "current": false,
+  "month": "11",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201511_2",
+  "publishDate": "2026-03-05T05:24:12.519Z",
+  "version": 2,
+  "current": false,
+  "month": "11",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201511_3",
+  "publishDate": "2026-05-01T19:24:45.419Z",
+  "version": 3,
+  "current": false,
+  "month": "11",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201511_4",
+  "publishDate": "2026-10-02T09:35:23.109Z",
+  "version": 4,
+  "current": true,
+  "month": "11",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201512_1",
+  "publishDate": "2025-12-11T02:27:06.741Z",
+  "version": 1,
+  "current": false,
+  "month": "12",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201512_2",
+  "publishDate": "2026-03-05T05:18:47.515Z",
+  "version": 2,
+  "current": false,
+  "month": "12",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201512_3",
+  "publishDate": "2026-05-01T19:14:49.479Z",
+  "version": 3,
+  "current": false,
+  "month": "12",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201512_4",
+  "publishDate": "2026-10-02T09:53:16.646Z",
+  "version": 4,
+  "current": true,
+  "month": "12",
+  "year": "2015"
+ },
+ {
+  "filename": "employment_201601_1",
+  "publishDate": "2025-12-11T02:31:01.148Z",
+  "version": 1,
+  "current": false,
+  "month": "01",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201601_2",
+  "publishDate": "2026-03-05T05:13:13.091Z",
+  "version": 2,
+  "current": false,
+  "month": "01",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201601_3",
+  "publishDate": "2026-05-01T19:04:33.945Z",
+  "version": 3,
+  "current": false,
+  "month": "01",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201601_4",
+  "publishDate": "2026-10-02T10:11:52.472Z",
+  "version": 4,
+  "current": true,
+  "month": "01",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201602_1",
+  "publishDate": "2025-12-11T02:35:07.120Z",
+  "version": 1,
+  "current": false,
+  "month": "02",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201602_2",
+  "publishDate": "2026-03-05T05:07:37.588Z",
+  "version": 2,
+  "current": false,
+  "month": "02",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201602_3",
+  "publishDate": "2026-05-01T18:54:07.909Z",
+  "version": 3,
+  "current": false,
+  "month": "02",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201602_4",
+  "publishDate": "2026-10-02T10:29:46.534Z",
+  "version": 4,
+  "current": true,
+  "month": "02",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201603_3",
+  "publishDate": "2026-05-01T18:44:12.358Z",
+  "version": 3,
+  "current": false,
+  "month": "03",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201603_1",
+  "publishDate": "2025-12-11T02:39:02.134Z",
+  "version": 1,
+  "current": false,
+  "month": "03",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201603_2",
+  "publishDate": "2026-03-05T05:02:00.080Z",
+  "version": 2,
+  "current": false,
+  "month": "03",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201603_4",
+  "publishDate": "2026-10-02T10:47:08.862Z",
+  "version": 4,
+  "current": true,
+  "month": "03",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201604_3",
+  "publishDate": "2026-05-01T18:33:56.635Z",
+  "version": 3,
+  "current": false,
+  "month": "04",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201604_1",
+  "publishDate": "2025-12-11T02:42:56.707Z",
+  "version": 1,
+  "current": false,
+  "month": "04",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201604_2",
+  "publishDate": "2026-03-05T04:56:24.039Z",
+  "version": 2,
+  "current": false,
+  "month": "04",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201604_4",
+  "publishDate": "2026-10-02T11:04:46.799Z",
+  "version": 4,
+  "current": true,
+  "month": "04",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201605_1",
+  "publishDate": "2025-12-11T02:46:51.284Z",
+  "version": 1,
+  "current": false,
+  "month": "05",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201605_2",
+  "publishDate": "2026-03-05T04:50:48.713Z",
+  "version": 2,
+  "current": false,
+  "month": "05",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201605_3",
+  "publishDate": "2026-05-01T18:23:59.997Z",
+  "version": 3,
+  "current": false,
+  "month": "05",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201605_4",
+  "publishDate": "2026-10-02T11:22:30.227Z",
+  "version": 4,
+  "current": true,
+  "month": "05",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201606_1",
+  "publishDate": "2025-12-11T02:50:45.437Z",
+  "version": 1,
+  "current": false,
+  "month": "06",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201606_2",
+  "publishDate": "2026-03-05T04:45:14.570Z",
+  "version": 2,
+  "current": false,
+  "month": "06",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201606_3",
+  "publishDate": "2026-05-01T18:12:33.088Z",
+  "version": 3,
+  "current": false,
+  "month": "06",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201606_4",
+  "publishDate": "2026-10-02T11:40:04.488Z",
+  "version": 4,
+  "current": true,
+  "month": "06",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201607_1",
+  "publishDate": "2025-12-11T02:54:40.246Z",
+  "version": 1,
+  "current": false,
+  "month": "07",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201607_2",
+  "publishDate": "2026-03-05T04:39:48.124Z",
+  "version": 2,
+  "current": false,
+  "month": "07",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201607_3",
+  "publishDate": "2026-05-01T18:01:35.710Z",
+  "version": 3,
+  "current": false,
+  "month": "07",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201607_4",
+  "publishDate": "2026-10-02T11:57:37.177Z",
+  "version": 4,
+  "current": true,
+  "month": "07",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201608_2",
+  "publishDate": "2026-03-05T04:34:13.388Z",
+  "version": 2,
+  "current": false,
+  "month": "08",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201608_1",
+  "publishDate": "2025-12-11T02:58:45.347Z",
+  "version": 1,
+  "current": false,
+  "month": "08",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201608_3",
+  "publishDate": "2026-05-01T17:51:29.216Z",
+  "version": 3,
+  "current": false,
+  "month": "08",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201608_4",
+  "publishDate": "2026-10-02T12:15:25.534Z",
+  "version": 4,
+  "current": true,
+  "month": "08",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201609_1",
+  "publishDate": "2025-12-11T03:02:40.462Z",
+  "version": 1,
+  "current": false,
+  "month": "09",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201609_2",
+  "publishDate": "2026-03-05T04:28:38.494Z",
+  "version": 2,
+  "current": false,
+  "month": "09",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201609_3",
+  "publishDate": "2026-05-01T17:41:14.454Z",
+  "version": 3,
+  "current": false,
+  "month": "09",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201609_4",
+  "publishDate": "2026-10-02T12:33:10.647Z",
+  "version": 4,
+  "current": true,
+  "month": "09",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201610_1",
+  "publishDate": "2025-12-11T03:06:35.780Z",
+  "version": 1,
+  "current": false,
+  "month": "10",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201610_2",
+  "publishDate": "2026-03-05T04:23:03.951Z",
+  "version": 2,
+  "current": false,
+  "month": "10",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201610_3",
+  "publishDate": "2026-05-01T17:31:16.192Z",
+  "version": 3,
+  "current": false,
+  "month": "10",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201610_4",
+  "publishDate": "2026-10-02T12:53:56.830Z",
+  "version": 4,
+  "current": true,
+  "month": "10",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201611_1",
+  "publishDate": "2025-12-11T03:10:30.414Z",
+  "version": 1,
+  "current": false,
+  "month": "11",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201611_2",
+  "publishDate": "2026-03-05T04:17:38.689Z",
+  "version": 2,
+  "current": false,
+  "month": "11",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201611_3",
+  "publishDate": "2026-05-01T17:19:38.401Z",
+  "version": 3,
+  "current": false,
+  "month": "11",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201611_4",
+  "publishDate": "2026-10-02T14:07:47.795Z",
+  "version": 4,
+  "current": true,
+  "month": "11",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201612_1",
+  "publishDate": "2025-12-11T03:14:25.476Z",
+  "version": 1,
+  "current": false,
+  "month": "12",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201612_2",
+  "publishDate": "2026-03-05T04:12:13.899Z",
+  "version": 2,
+  "current": false,
+  "month": "12",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201612_3",
+  "publishDate": "2026-05-01T17:08:00.567Z",
+  "version": 3,
+  "current": false,
+  "month": "12",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201612_4",
+  "publishDate": "2026-10-02T14:32:21.087Z",
+  "version": 4,
+  "current": true,
+  "month": "12",
+  "year": "2016"
+ },
+ {
+  "filename": "employment_201701_1",
+  "publishDate": "2025-12-11T03:18:20.335Z",
+  "version": 1,
+  "current": false,
+  "month": "01",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201701_2",
+  "publishDate": "2026-03-05T04:06:49.356Z",
+  "version": 2,
+  "current": false,
+  "month": "01",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201701_3",
+  "publishDate": "2026-05-01T16:56:23.474Z",
+  "version": 3,
+  "current": false,
+  "month": "01",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201701_4",
+  "publishDate": "2026-10-02T14:51:53.895Z",
+  "version": 4,
+  "current": true,
+  "month": "01",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201702_1",
+  "publishDate": "2025-12-11T03:22:14.726Z",
+  "version": 1,
+  "current": false,
+  "month": "02",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201702_2",
+  "publishDate": "2026-03-05T04:01:03.086Z",
+  "version": 2,
+  "current": false,
+  "month": "02",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201702_3",
+  "publishDate": "2026-05-01T16:43:56.090Z",
+  "version": 3,
+  "current": false,
+  "month": "02",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201702_4",
+  "publishDate": "2026-10-02T15:10:19.921Z",
+  "version": 4,
+  "current": true,
+  "month": "02",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201703_1",
+  "publishDate": "2025-12-11T03:26:09.823Z",
+  "version": 1,
+  "current": false,
+  "month": "03",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201703_2",
+  "publishDate": "2026-03-05T03:55:38.017Z",
+  "version": 2,
+  "current": false,
+  "month": "03",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201703_3",
+  "publishDate": "2026-05-01T16:31:38.449Z",
+  "version": 3,
+  "current": false,
+  "month": "03",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201703_4",
+  "publishDate": "2026-10-02T15:29:11.061Z",
+  "version": 4,
+  "current": true,
+  "month": "03",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201704_1",
+  "publishDate": "2025-12-11T03:30:04.477Z",
+  "version": 1,
+  "current": false,
+  "month": "04",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201704_2",
+  "publishDate": "2026-03-05T03:50:02.787Z",
+  "version": 2,
+  "current": false,
+  "month": "04",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201704_3",
+  "publishDate": "2026-05-01T16:19:30.951Z",
+  "version": 3,
+  "current": false,
+  "month": "04",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201704_4",
+  "publishDate": "2026-10-02T15:47:44.579Z",
+  "version": 4,
+  "current": true,
+  "month": "04",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201705_3",
+  "publishDate": "2026-05-01T16:06:53.342Z",
+  "version": 3,
+  "current": false,
+  "month": "05",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201705_1",
+  "publishDate": "2025-12-11T03:33:59.649Z",
+  "version": 1,
+  "current": false,
+  "month": "05",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201705_2",
+  "publishDate": "2026-03-05T03:44:28.039Z",
+  "version": 2,
+  "current": false,
+  "month": "05",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201705_4",
+  "publishDate": "2026-10-02T16:05:48.728Z",
+  "version": 4,
+  "current": true,
+  "month": "05",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201706_2",
+  "publishDate": "2026-03-05T03:38:52.861Z",
+  "version": 2,
+  "current": false,
+  "month": "06",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201706_1",
+  "publishDate": "2025-12-11T03:37:54.580Z",
+  "version": 1,
+  "current": false,
+  "month": "06",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201706_3",
+  "publishDate": "2026-05-01T15:54:45.507Z",
+  "version": 3,
+  "current": false,
+  "month": "06",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201706_4",
+  "publishDate": "2026-10-02T16:24:15.157Z",
+  "version": 4,
+  "current": true,
+  "month": "06",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201707_1",
+  "publishDate": "2025-12-11T03:41:59.532Z",
+  "version": 1,
+  "current": false,
+  "month": "07",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201707_2",
+  "publishDate": "2026-03-05T03:33:27.218Z",
+  "version": 2,
+  "current": false,
+  "month": "07",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201707_3",
+  "publishDate": "2026-05-01T15:42:47.921Z",
+  "version": 3,
+  "current": false,
+  "month": "07",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201707_4",
+  "publishDate": "2026-10-02T16:42:39.444Z",
+  "version": 4,
+  "current": true,
+  "month": "07",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201708_1",
+  "publishDate": "2025-12-11T03:45:54.785Z",
+  "version": 1,
+  "current": false,
+  "month": "08",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201708_2",
+  "publishDate": "2026-03-05T03:27:51.076Z",
+  "version": 2,
+  "current": false,
+  "month": "08",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201708_3",
+  "publishDate": "2026-05-01T15:30:31.275Z",
+  "version": 3,
+  "current": false,
+  "month": "08",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201708_4",
+  "publishDate": "2026-10-02T17:01:05.116Z",
+  "version": 4,
+  "current": true,
+  "month": "08",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201709_1",
+  "publishDate": "2025-12-11T03:49:49.805Z",
+  "version": 1,
+  "current": false,
+  "month": "09",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201709_2",
+  "publishDate": "2026-03-05T03:22:15.587Z",
+  "version": 2,
+  "current": false,
+  "month": "09",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201709_3",
+  "publishDate": "2026-05-01T15:18:15.227Z",
+  "version": 3,
+  "current": false,
+  "month": "09",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201709_4",
+  "publishDate": "2026-10-02T17:19:09.594Z",
+  "version": 4,
+  "current": true,
+  "month": "09",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201710_1",
+  "publishDate": "2025-12-11T03:53:44.284Z",
+  "version": 1,
+  "current": false,
+  "month": "10",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201710_2",
+  "publishDate": "2026-03-05T03:16:40.215Z",
+  "version": 2,
+  "current": false,
+  "month": "10",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201710_3",
+  "publishDate": "2026-05-01T15:05:48.002Z",
+  "version": 3,
+  "current": false,
+  "month": "10",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201710_4",
+  "publishDate": "2026-10-02T17:37:02.925Z",
+  "version": 4,
+  "current": true,
+  "month": "10",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201711_1",
+  "publishDate": "2025-12-11T03:57:38.612Z",
+  "version": 1,
+  "current": false,
+  "month": "11",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201711_2",
+  "publishDate": "2026-03-05T03:11:15.424Z",
+  "version": 2,
+  "current": false,
+  "month": "11",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201711_3",
+  "publishDate": "2026-05-01T14:53:51.416Z",
+  "version": 3,
+  "current": false,
+  "month": "11",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201711_4",
+  "publishDate": "2026-10-02T17:54:46.650Z",
+  "version": 4,
+  "current": true,
+  "month": "11",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201712_1",
+  "publishDate": "2025-12-11T04:01:33.477Z",
+  "version": 1,
+  "current": false,
+  "month": "12",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201712_2",
+  "publishDate": "2026-03-05T03:05:29.683Z",
+  "version": 2,
+  "current": false,
+  "month": "12",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201712_3",
+  "publishDate": "2026-05-01T14:41:42.925Z",
+  "version": 3,
+  "current": false,
+  "month": "12",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201712_4",
+  "publishDate": "2026-10-02T18:12:20.674Z",
+  "version": 4,
+  "current": true,
+  "month": "12",
+  "year": "2017"
+ },
+ {
+  "filename": "employment_201801_1",
+  "publishDate": "2025-12-11T04:05:28.013Z",
+  "version": 1,
+  "current": false,
+  "month": "01",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201801_2",
+  "publishDate": "2026-03-05T02:59:54.855Z",
+  "version": 2,
+  "current": false,
+  "month": "01",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201801_3",
+  "publishDate": "2026-05-01T14:29:36.063Z",
+  "version": 3,
+  "current": false,
+  "month": "01",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201801_4",
+  "publishDate": "2026-10-02T18:30:25.330Z",
+  "version": 4,
+  "current": true,
+  "month": "01",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201802_1",
+  "publishDate": "2025-12-11T04:09:32.898Z",
+  "version": 1,
+  "current": false,
+  "month": "02",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201802_2",
+  "publishDate": "2026-03-05T02:54:18.751Z",
+  "version": 2,
+  "current": false,
+  "month": "02",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201802_3",
+  "publishDate": "2026-05-01T14:17:39.640Z",
+  "version": 3,
+  "current": false,
+  "month": "02",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201802_4",
+  "publishDate": "2026-10-02T18:48:24.056Z",
+  "version": 4,
+  "current": true,
+  "month": "02",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201803_1",
+  "publishDate": "2025-12-11T04:13:27.266Z",
+  "version": 1,
+  "current": false,
+  "month": "03",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201803_2",
+  "publishDate": "2026-03-05T02:48:44.162Z",
+  "version": 2,
+  "current": false,
+  "month": "03",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201803_3",
+  "publishDate": "2026-05-01T14:05:02.331Z",
+  "version": 3,
+  "current": false,
+  "month": "03",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201803_4",
+  "publishDate": "2026-10-02T19:06:26.523Z",
+  "version": 4,
+  "current": true,
+  "month": "03",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201804_1",
+  "publishDate": "2025-12-11T04:17:32.350Z",
+  "version": 1,
+  "current": false,
+  "month": "04",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201804_2",
+  "publishDate": "2026-03-05T02:43:19.505Z",
+  "version": 2,
+  "current": false,
+  "month": "04",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201804_3",
+  "publishDate": "2026-05-01T13:52:55.104Z",
+  "version": 3,
+  "current": false,
+  "month": "04",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201804_4",
+  "publishDate": "2026-10-02T19:24:39.385Z",
+  "version": 4,
+  "current": true,
+  "month": "04",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201805_1",
+  "publishDate": "2025-12-11T04:21:27.372Z",
+  "version": 1,
+  "current": false,
+  "month": "05",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201805_2",
+  "publishDate": "2026-03-05T02:38:05.301Z",
+  "version": 2,
+  "current": false,
+  "month": "05",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201805_3",
+  "publishDate": "2026-05-01T13:40:48.100Z",
+  "version": 3,
+  "current": false,
+  "month": "05",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201805_4",
+  "publishDate": "2026-10-02T19:42:51.541Z",
+  "version": 4,
+  "current": true,
+  "month": "05",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201806_1",
+  "publishDate": "2025-12-11T04:25:21.768Z",
+  "version": 1,
+  "current": false,
+  "month": "06",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201806_2",
+  "publishDate": "2026-03-05T02:32:40.772Z",
+  "version": 2,
+  "current": false,
+  "month": "06",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201806_3",
+  "publishDate": "2026-05-01T13:28:30.030Z",
+  "version": 3,
+  "current": false,
+  "month": "06",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201806_4",
+  "publishDate": "2026-10-02T20:00:58.091Z",
+  "version": 4,
+  "current": true,
+  "month": "06",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201807_1",
+  "publishDate": "2025-12-11T04:29:15.980Z",
+  "version": 1,
+  "current": false,
+  "month": "07",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201807_2",
+  "publishDate": "2026-03-05T02:27:04.935Z",
+  "version": 2,
+  "current": false,
+  "month": "07",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201807_3",
+  "publishDate": "2026-05-01T13:16:23.860Z",
+  "version": 3,
+  "current": false,
+  "month": "07",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201807_4",
+  "publishDate": "2026-10-02T20:19:13.614Z",
+  "version": 4,
+  "current": true,
+  "month": "07",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201808_1",
+  "publishDate": "2025-12-11T04:33:22.777Z",
+  "version": 1,
+  "current": false,
+  "month": "08",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201808_2",
+  "publishDate": "2026-03-05T02:21:40.004Z",
+  "version": 2,
+  "current": false,
+  "month": "08",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201808_3",
+  "publishDate": "2026-05-01T13:04:16.878Z",
+  "version": 3,
+  "current": false,
+  "month": "08",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201808_4",
+  "publishDate": "2026-10-02T20:37:05.739Z",
+  "version": 4,
+  "current": true,
+  "month": "08",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201809_1",
+  "publishDate": "2025-12-11T04:37:25.247Z",
+  "version": 1,
+  "current": false,
+  "month": "09",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201809_2",
+  "publishDate": "2026-03-05T02:16:05.582Z",
+  "version": 2,
+  "current": false,
+  "month": "09",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201809_3",
+  "publishDate": "2026-05-01T12:52:18.220Z",
+  "version": 3,
+  "current": false,
+  "month": "09",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201809_4",
+  "publishDate": "2026-10-02T20:54:38.881Z",
+  "version": 4,
+  "current": true,
+  "month": "09",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201810_1",
+  "publishDate": "2025-12-11T04:41:19.725Z",
+  "version": 1,
+  "current": false,
+  "month": "10",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201810_2",
+  "publishDate": "2026-03-05T02:10:30.230Z",
+  "version": 2,
+  "current": false,
+  "month": "10",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201810_3",
+  "publishDate": "2026-05-01T12:40:21.351Z",
+  "version": 3,
+  "current": false,
+  "month": "10",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201810_4",
+  "publishDate": "2026-10-02T21:12:33.799Z",
+  "version": 4,
+  "current": true,
+  "month": "10",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201811_1",
+  "publishDate": "2025-12-11T04:45:14.832Z",
+  "version": 1,
+  "current": false,
+  "month": "11",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201811_2",
+  "publishDate": "2026-03-05T02:04:44.733Z",
+  "version": 2,
+  "current": false,
+  "month": "11",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201811_3",
+  "publishDate": "2026-05-01T12:28:13.925Z",
+  "version": 3,
+  "current": false,
+  "month": "11",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201811_4",
+  "publishDate": "2026-10-02T21:30:39.448Z",
+  "version": 4,
+  "current": true,
+  "month": "11",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201812_1",
+  "publishDate": "2025-12-11T04:49:20.241Z",
+  "version": 1,
+  "current": false,
+  "month": "12",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201812_2",
+  "publishDate": "2026-03-05T01:59:09.320Z",
+  "version": 2,
+  "current": false,
+  "month": "12",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201812_3",
+  "publishDate": "2026-05-01T12:16:17.071Z",
+  "version": 3,
+  "current": false,
+  "month": "12",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201812_4",
+  "publishDate": "2026-10-02T21:48:23.095Z",
+  "version": 4,
+  "current": true,
+  "month": "12",
+  "year": "2018"
+ },
+ {
+  "filename": "employment_201901_1",
+  "publishDate": "2025-12-11T04:53:14.644Z",
+  "version": 1,
+  "current": false,
+  "month": "01",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201901_2",
+  "publishDate": "2026-03-05T01:53:33.922Z",
+  "version": 2,
+  "current": false,
+  "month": "01",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201901_3",
+  "publishDate": "2026-05-01T12:04:09.027Z",
+  "version": 3,
+  "current": false,
+  "month": "01",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201901_4",
+  "publishDate": "2026-10-02T22:06:25.706Z",
+  "version": 4,
+  "current": true,
+  "month": "01",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201902_1",
+  "publishDate": "2025-12-11T04:57:09.454Z",
+  "version": 1,
+  "current": false,
+  "month": "02",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201902_2",
+  "publishDate": "2026-03-05T01:48:08.682Z",
+  "version": 2,
+  "current": false,
+  "month": "02",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201902_3",
+  "publishDate": "2026-05-01T11:52:12.714Z",
+  "version": 3,
+  "current": false,
+  "month": "02",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201902_4",
+  "publishDate": "2026-10-02T22:24:08.837Z",
+  "version": 4,
+  "current": true,
+  "month": "02",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201903_1",
+  "publishDate": "2025-12-11T05:01:05.164Z",
+  "version": 1,
+  "current": false,
+  "month": "03",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201903_2",
+  "publishDate": "2026-03-05T01:42:44.305Z",
+  "version": 2,
+  "current": false,
+  "month": "03",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201903_3",
+  "publishDate": "2026-05-01T11:40:17.756Z",
+  "version": 3,
+  "current": false,
+  "month": "03",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201903_4",
+  "publishDate": "2026-10-02T22:41:36.093Z",
+  "version": 4,
+  "current": true,
+  "month": "03",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201904_3",
+  "publishDate": "2026-05-01T11:28:09.153Z",
+  "version": 3,
+  "current": false,
+  "month": "04",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201904_1",
+  "publishDate": "2025-12-11T05:05:09.827Z",
+  "version": 1,
+  "current": false,
+  "month": "04",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201904_2",
+  "publishDate": "2026-03-05T01:37:09.642Z",
+  "version": 2,
+  "current": false,
+  "month": "04",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201904_4",
+  "publishDate": "2026-10-02T22:59:29.564Z",
+  "version": 4,
+  "current": true,
+  "month": "04",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201905_1",
+  "publishDate": "2025-12-11T05:09:04.680Z",
+  "version": 1,
+  "current": false,
+  "month": "05",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201905_2",
+  "publishDate": "2026-03-05T01:31:35.943Z",
+  "version": 2,
+  "current": false,
+  "month": "05",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201905_3",
+  "publishDate": "2026-05-01T11:16:02.479Z",
+  "version": 3,
+  "current": false,
+  "month": "05",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201905_4",
+  "publishDate": "2026-10-02T23:17:04.079Z",
+  "version": 4,
+  "current": true,
+  "month": "05",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201906_1",
+  "publishDate": "2025-12-11T05:12:59.713Z",
+  "version": 1,
+  "current": false,
+  "month": "06",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201906_2",
+  "publishDate": "2026-03-05T01:25:39.584Z",
+  "version": 2,
+  "current": false,
+  "month": "06",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201906_3",
+  "publishDate": "2026-05-01T11:03:54.917Z",
+  "version": 3,
+  "current": false,
+  "month": "06",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201906_4",
+  "publishDate": "2026-10-02T23:34:58.546Z",
+  "version": 4,
+  "current": true,
+  "month": "06",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201907_1",
+  "publishDate": "2025-12-11T05:17:04.155Z",
+  "version": 1,
+  "current": false,
+  "month": "07",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201907_2",
+  "publishDate": "2026-03-05T01:20:04.478Z",
+  "version": 2,
+  "current": false,
+  "month": "07",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201907_3",
+  "publishDate": "2026-05-01T10:51:58.172Z",
+  "version": 3,
+  "current": false,
+  "month": "07",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201907_4",
+  "publishDate": "2026-10-02T23:52:42.598Z",
+  "version": 4,
+  "current": true,
+  "month": "07",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201908_1",
+  "publishDate": "2025-12-11T05:21:09.616Z",
+  "version": 1,
+  "current": false,
+  "month": "08",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201908_2",
+  "publishDate": "2026-03-05T01:14:29.530Z",
+  "version": 2,
+  "current": false,
+  "month": "08",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201908_3",
+  "publishDate": "2026-05-01T10:39:51.947Z",
+  "version": 3,
+  "current": false,
+  "month": "08",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201908_4",
+  "publishDate": "2026-10-03T00:10:45.948Z",
+  "version": 4,
+  "current": true,
+  "month": "08",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201909_1",
+  "publishDate": "2025-12-11T05:25:04.469Z",
+  "version": 1,
+  "current": false,
+  "month": "09",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201909_2",
+  "publishDate": "2026-03-05T01:08:55.361Z",
+  "version": 2,
+  "current": false,
+  "month": "09",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201909_3",
+  "publishDate": "2026-05-01T10:27:24.371Z",
+  "version": 3,
+  "current": false,
+  "month": "09",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201909_4",
+  "publishDate": "2026-10-03T00:29:10.801Z",
+  "version": 4,
+  "current": true,
+  "month": "09",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201910_1",
+  "publishDate": "2025-12-11T05:29:09.203Z",
+  "version": 1,
+  "current": false,
+  "month": "10",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201910_2",
+  "publishDate": "2026-03-05T01:03:20.152Z",
+  "version": 2,
+  "current": false,
+  "month": "10",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201910_3",
+  "publishDate": "2026-05-01T10:15:37.561Z",
+  "version": 3,
+  "current": false,
+  "month": "10",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201910_4",
+  "publishDate": "2026-10-03T00:47:26.163Z",
+  "version": 4,
+  "current": true,
+  "month": "10",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201911_1",
+  "publishDate": "2025-12-11T05:33:14.284Z",
+  "version": 1,
+  "current": false,
+  "month": "11",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201911_2",
+  "publishDate": "2026-03-05T00:57:34.456Z",
+  "version": 2,
+  "current": false,
+  "month": "11",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201911_3",
+  "publishDate": "2026-05-01T10:03:39.879Z",
+  "version": 3,
+  "current": false,
+  "month": "11",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201911_4",
+  "publishDate": "2026-10-03T01:05:30.563Z",
+  "version": 4,
+  "current": true,
+  "month": "11",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201912_1",
+  "publishDate": "2025-12-11T05:37:18.973Z",
+  "version": 1,
+  "current": false,
+  "month": "12",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201912_2",
+  "publishDate": "2026-03-05T00:51:48.902Z",
+  "version": 2,
+  "current": false,
+  "month": "12",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201912_3",
+  "publishDate": "2026-05-01T09:51:42.955Z",
+  "version": 3,
+  "current": false,
+  "month": "12",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_201912_4",
+  "publishDate": "2026-10-03T01:23:14.424Z",
+  "version": 4,
+  "current": true,
+  "month": "12",
+  "year": "2019"
+ },
+ {
+  "filename": "employment_202001_1",
+  "publishDate": "2025-12-11T05:41:24.254Z",
+  "version": 1,
+  "current": false,
+  "month": "01",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202001_2",
+  "publishDate": "2026-03-05T00:46:14.612Z",
+  "version": 2,
+  "current": false,
+  "month": "01",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202001_3",
+  "publishDate": "2026-05-01T09:39:45.445Z",
+  "version": 3,
+  "current": false,
+  "month": "01",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202001_4",
+  "publishDate": "2026-10-03T01:41:09.164Z",
+  "version": 4,
+  "current": true,
+  "month": "01",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202002_1",
+  "publishDate": "2025-12-11T05:45:28.915Z",
+  "version": 1,
+  "current": false,
+  "month": "02",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202002_2",
+  "publishDate": "2026-03-05T00:40:39.256Z",
+  "version": 2,
+  "current": false,
+  "month": "02",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202002_3",
+  "publishDate": "2026-05-01T09:27:48.742Z",
+  "version": 3,
+  "current": false,
+  "month": "02",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202002_4",
+  "publishDate": "2026-10-03T01:59:02.851Z",
+  "version": 4,
+  "current": true,
+  "month": "02",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202003_1",
+  "publishDate": "2025-12-11T05:49:33.426Z",
+  "version": 1,
+  "current": false,
+  "month": "03",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202003_2",
+  "publishDate": "2026-03-05T00:34:54.187Z",
+  "version": 2,
+  "current": false,
+  "month": "03",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202003_3",
+  "publishDate": "2026-05-01T09:15:52.170Z",
+  "version": 3,
+  "current": false,
+  "month": "03",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202003_4",
+  "publishDate": "2026-10-03T02:16:56.791Z",
+  "version": 4,
+  "current": true,
+  "month": "03",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202004_1",
+  "publishDate": "2025-12-11T05:53:28.589Z",
+  "version": 1,
+  "current": false,
+  "month": "04",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202004_2",
+  "publishDate": "2026-03-05T00:29:09.340Z",
+  "version": 2,
+  "current": false,
+  "month": "04",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202004_3",
+  "publishDate": "2026-05-01T09:03:54.609Z",
+  "version": 3,
+  "current": false,
+  "month": "04",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202004_4",
+  "publishDate": "2026-10-03T02:34:50.424Z",
+  "version": 4,
+  "current": true,
+  "month": "04",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202005_1",
+  "publishDate": "2025-12-11T05:57:23.303Z",
+  "version": 1,
+  "current": false,
+  "month": "05",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202005_2",
+  "publishDate": "2026-03-05T00:23:24.270Z",
+  "version": 2,
+  "current": false,
+  "month": "05",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202005_3",
+  "publishDate": "2026-05-01T08:51:48.204Z",
+  "version": 3,
+  "current": false,
+  "month": "05",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202005_4",
+  "publishDate": "2026-10-03T02:52:34.935Z",
+  "version": 4,
+  "current": true,
+  "month": "05",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202006_3",
+  "publishDate": "2026-05-01T08:39:41.248Z",
+  "version": 3,
+  "current": false,
+  "month": "06",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202006_1",
+  "publishDate": "2025-12-11T06:01:28.689Z",
+  "version": 1,
+  "current": false,
+  "month": "06",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202006_2",
+  "publishDate": "2026-03-05T00:17:27.376Z",
+  "version": 2,
+  "current": false,
+  "month": "06",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202006_4",
+  "publishDate": "2026-10-03T03:10:38.737Z",
+  "version": 4,
+  "current": true,
+  "month": "06",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202007_3",
+  "publishDate": "2026-05-01T08:27:24.465Z",
+  "version": 3,
+  "current": false,
+  "month": "07",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202007_1",
+  "publishDate": "2025-12-11T06:05:33.363Z",
+  "version": 1,
+  "current": false,
+  "month": "07",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202007_2",
+  "publishDate": "2026-03-05T00:11:41.653Z",
+  "version": 2,
+  "current": false,
+  "month": "07",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202007_4",
+  "publishDate": "2026-10-03T03:28:43.827Z",
+  "version": 4,
+  "current": true,
+  "month": "07",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202008_1",
+  "publishDate": "2025-12-11T06:09:38.684Z",
+  "version": 1,
+  "current": false,
+  "month": "08",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202008_2",
+  "publishDate": "2026-03-05T00:05:57.638Z",
+  "version": 2,
+  "current": false,
+  "month": "08",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202008_3",
+  "publishDate": "2026-05-01T08:15:17.566Z",
+  "version": 3,
+  "current": false,
+  "month": "08",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202008_4",
+  "publishDate": "2026-10-03T03:46:37.610Z",
+  "version": 4,
+  "current": true,
+  "month": "08",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202009_1",
+  "publishDate": "2025-12-11T06:13:43.297Z",
+  "version": 1,
+  "current": false,
+  "month": "09",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202009_2",
+  "publishDate": "2026-03-05T00:00:11.060Z",
+  "version": 2,
+  "current": false,
+  "month": "09",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202009_3",
+  "publishDate": "2026-05-01T08:03:00.320Z",
+  "version": 3,
+  "current": false,
+  "month": "09",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202009_4",
+  "publishDate": "2026-10-03T04:04:42.311Z",
+  "version": 4,
+  "current": true,
+  "month": "09",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202010_1",
+  "publishDate": "2025-12-11T06:17:48.189Z",
+  "version": 1,
+  "current": false,
+  "month": "10",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202010_2",
+  "publishDate": "2026-03-04T23:54:35.916Z",
+  "version": 2,
+  "current": false,
+  "month": "10",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202010_3",
+  "publishDate": "2026-05-01T07:51:00.510Z",
+  "version": 3,
+  "current": false,
+  "month": "10",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202010_4",
+  "publishDate": "2026-10-03T04:23:06.809Z",
+  "version": 4,
+  "current": true,
+  "month": "10",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202011_1",
+  "publishDate": "2025-12-11T06:21:53.478Z",
+  "version": 1,
+  "current": false,
+  "month": "11",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202011_2",
+  "publishDate": "2026-03-04T23:49:02.269Z",
+  "version": 2,
+  "current": false,
+  "month": "11",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202011_3",
+  "publishDate": "2026-05-01T07:38:53.720Z",
+  "version": 3,
+  "current": false,
+  "month": "11",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202011_4",
+  "publishDate": "2026-10-03T04:41:10.397Z",
+  "version": 4,
+  "current": true,
+  "month": "11",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202012_3",
+  "publishDate": "2026-05-01T07:26:47.395Z",
+  "version": 3,
+  "current": false,
+  "month": "12",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202012_1",
+  "publishDate": "2025-12-11T06:25:59.382Z",
+  "version": 1,
+  "current": false,
+  "month": "12",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202012_2",
+  "publishDate": "2026-03-04T23:43:16.794Z",
+  "version": 2,
+  "current": false,
+  "month": "12",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202012_4",
+  "publishDate": "2026-10-03T04:59:03.509Z",
+  "version": 4,
+  "current": true,
+  "month": "12",
+  "year": "2020"
+ },
+ {
+  "filename": "employment_202101_2",
+  "publishDate": "2026-03-04T23:37:31.892Z",
+  "version": 2,
+  "current": false,
+  "month": "01",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202101_1",
+  "publishDate": "2025-12-11T06:30:04.701Z",
+  "version": 1,
+  "current": false,
+  "month": "01",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202101_3",
+  "publishDate": "2026-05-01T07:14:41.299Z",
+  "version": 3,
+  "current": false,
+  "month": "01",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202101_4",
+  "publishDate": "2026-10-03T05:17:16.180Z",
+  "version": 4,
+  "current": true,
+  "month": "01",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202102_1",
+  "publishDate": "2025-12-11T06:34:09.407Z",
+  "version": 1,
+  "current": false,
+  "month": "02",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202102_2",
+  "publishDate": "2026-03-04T23:31:46.878Z",
+  "version": 2,
+  "current": false,
+  "month": "02",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202102_3",
+  "publishDate": "2026-05-01T07:02:24.879Z",
+  "version": 3,
+  "current": false,
+  "month": "02",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202102_4",
+  "publishDate": "2026-10-03T05:35:18.347Z",
+  "version": 4,
+  "current": true,
+  "month": "02",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202103_3",
+  "publishDate": "2026-05-01T06:50:18.975Z",
+  "version": 3,
+  "current": false,
+  "month": "03",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202103_1",
+  "publishDate": "2025-12-11T06:38:14.069Z",
+  "version": 1,
+  "current": false,
+  "month": "03",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202103_2",
+  "publishDate": "2026-03-04T23:25:52.633Z",
+  "version": 2,
+  "current": false,
+  "month": "03",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202103_4",
+  "publishDate": "2026-10-03T05:53:21.719Z",
+  "version": 4,
+  "current": true,
+  "month": "03",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202104_1",
+  "publishDate": "2025-12-11T06:42:19.464Z",
+  "version": 1,
+  "current": false,
+  "month": "04",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202104_2",
+  "publishDate": "2026-03-04T23:20:07.993Z",
+  "version": 2,
+  "current": false,
+  "month": "04",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202104_3",
+  "publishDate": "2026-05-01T06:38:02.256Z",
+  "version": 3,
+  "current": false,
+  "month": "04",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202104_4",
+  "publishDate": "2026-10-03T06:11:13.595Z",
+  "version": 4,
+  "current": true,
+  "month": "04",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202105_1",
+  "publishDate": "2025-12-11T06:46:23.745Z",
+  "version": 1,
+  "current": false,
+  "month": "05",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202105_2",
+  "publishDate": "2026-03-04T23:14:22.916Z",
+  "version": 2,
+  "current": false,
+  "month": "05",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202105_3",
+  "publishDate": "2026-05-01T06:25:45.649Z",
+  "version": 3,
+  "current": false,
+  "month": "05",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202105_4",
+  "publishDate": "2026-10-03T06:29:16.772Z",
+  "version": 4,
+  "current": true,
+  "month": "05",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202106_1",
+  "publishDate": "2025-12-11T06:50:28.572Z",
+  "version": 1,
+  "current": false,
+  "month": "06",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202106_2",
+  "publishDate": "2026-03-04T23:08:38.442Z",
+  "version": 2,
+  "current": false,
+  "month": "06",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202106_3",
+  "publishDate": "2026-05-01T06:13:19.441Z",
+  "version": 3,
+  "current": false,
+  "month": "06",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202106_4",
+  "publishDate": "2026-10-03T06:47:19.633Z",
+  "version": 4,
+  "current": true,
+  "month": "06",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202107_1",
+  "publishDate": "2025-12-11T06:54:33.237Z",
+  "version": 1,
+  "current": false,
+  "month": "07",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202107_2",
+  "publishDate": "2026-03-04T23:02:44.010Z",
+  "version": 2,
+  "current": false,
+  "month": "07",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202107_3",
+  "publishDate": "2026-05-01T06:00:24.473Z",
+  "version": 3,
+  "current": false,
+  "month": "07",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202107_4",
+  "publishDate": "2026-10-03T07:05:20.748Z",
+  "version": 4,
+  "current": true,
+  "month": "07",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202108_1",
+  "publishDate": "2025-12-11T06:58:47.943Z",
+  "version": 1,
+  "current": false,
+  "month": "08",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202108_2",
+  "publishDate": "2026-03-04T22:56:48.962Z",
+  "version": 2,
+  "current": false,
+  "month": "08",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202108_3",
+  "publishDate": "2026-05-01T05:48:14.989Z",
+  "version": 3,
+  "current": false,
+  "month": "08",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202108_4",
+  "publishDate": "2026-10-03T07:23:33.650Z",
+  "version": 4,
+  "current": true,
+  "month": "08",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202109_2",
+  "publishDate": "2026-03-04T22:50:54.664Z",
+  "version": 2,
+  "current": false,
+  "month": "09",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202109_1",
+  "publishDate": "2025-12-11T07:03:03.879Z",
+  "version": 1,
+  "current": false,
+  "month": "09",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202109_3",
+  "publishDate": "2026-05-01T05:36:08.560Z",
+  "version": 3,
+  "current": false,
+  "month": "09",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202109_4",
+  "publishDate": "2026-10-03T07:41:34.725Z",
+  "version": 4,
+  "current": true,
+  "month": "09",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202110_1",
+  "publishDate": "2025-12-11T07:07:20.008Z",
+  "version": 1,
+  "current": false,
+  "month": "10",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202110_2",
+  "publishDate": "2026-03-04T22:45:10.771Z",
+  "version": 2,
+  "current": false,
+  "month": "10",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202110_3",
+  "publishDate": "2026-05-01T05:24:02.403Z",
+  "version": 3,
+  "current": false,
+  "month": "10",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202110_4",
+  "publishDate": "2026-10-03T07:59:36.736Z",
+  "version": 4,
+  "current": true,
+  "month": "10",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202111_1",
+  "publishDate": "2025-12-11T07:11:25.434Z",
+  "version": 1,
+  "current": false,
+  "month": "11",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202111_2",
+  "publishDate": "2026-03-04T22:39:25.768Z",
+  "version": 2,
+  "current": false,
+  "month": "11",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202111_3",
+  "publishDate": "2026-05-01T05:12:05.402Z",
+  "version": 3,
+  "current": false,
+  "month": "11",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202111_4",
+  "publishDate": "2026-10-03T08:17:50.216Z",
+  "version": 4,
+  "current": true,
+  "month": "11",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202112_1",
+  "publishDate": "2025-12-11T07:15:30.060Z",
+  "version": 1,
+  "current": false,
+  "month": "12",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202112_2",
+  "publishDate": "2026-03-04T22:33:41.551Z",
+  "version": 2,
+  "current": false,
+  "month": "12",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202112_3",
+  "publishDate": "2026-05-01T04:59:58.902Z",
+  "version": 3,
+  "current": false,
+  "month": "12",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202112_4",
+  "publishDate": "2026-10-03T08:35:52.806Z",
+  "version": 4,
+  "current": true,
+  "month": "12",
+  "year": "2021"
+ },
+ {
+  "filename": "employment_202201_2",
+  "publishDate": "2026-03-04T22:27:57.312Z",
+  "version": 2,
+  "current": false,
+  "month": "01",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202201_1",
+  "publishDate": "2025-12-11T07:19:34.745Z",
+  "version": 1,
+  "current": false,
+  "month": "01",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202201_3",
+  "publishDate": "2026-05-01T04:47:52.346Z",
+  "version": 3,
+  "current": false,
+  "month": "01",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202201_4",
+  "publishDate": "2026-10-03T08:53:49.592Z",
+  "version": 4,
+  "current": true,
+  "month": "01",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202202_1",
+  "publishDate": "2025-12-11T07:23:39.440Z",
+  "version": 1,
+  "current": false,
+  "month": "02",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202202_2",
+  "publishDate": "2026-03-04T22:22:13.212Z",
+  "version": 2,
+  "current": false,
+  "month": "02",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202202_3",
+  "publishDate": "2026-05-01T04:36:26.027Z",
+  "version": 3,
+  "current": false,
+  "month": "02",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202202_4",
+  "publishDate": "2026-10-03T09:13:04.751Z",
+  "version": 4,
+  "current": true,
+  "month": "02",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202203_3",
+  "publishDate": "2026-05-01T04:24:48.158Z",
+  "version": 3,
+  "current": false,
+  "month": "03",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202203_1",
+  "publishDate": "2025-12-11T07:27:43.939Z",
+  "version": 1,
+  "current": false,
+  "month": "03",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202203_2",
+  "publishDate": "2026-03-04T22:16:29.441Z",
+  "version": 2,
+  "current": false,
+  "month": "03",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202203_4",
+  "publishDate": "2026-10-03T09:34:19.691Z",
+  "version": 4,
+  "current": true,
+  "month": "03",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202204_1",
+  "publishDate": "2025-12-11T07:31:49.706Z",
+  "version": 1,
+  "current": false,
+  "month": "04",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202204_2",
+  "publishDate": "2026-03-04T22:10:44.505Z",
+  "version": 2,
+  "current": false,
+  "month": "04",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202204_3",
+  "publishDate": "2026-05-01T04:13:10.580Z",
+  "version": 3,
+  "current": false,
+  "month": "04",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202204_4",
+  "publishDate": "2026-10-03T09:54:24.462Z",
+  "version": 4,
+  "current": true,
+  "month": "04",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202205_1",
+  "publishDate": "2025-12-11T07:35:55.135Z",
+  "version": 1,
+  "current": false,
+  "month": "05",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202205_2",
+  "publishDate": "2026-03-04T22:05:00.168Z",
+  "version": 2,
+  "current": false,
+  "month": "05",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202205_3",
+  "publishDate": "2026-05-01T04:01:32.703Z",
+  "version": 3,
+  "current": false,
+  "month": "05",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202205_4",
+  "publishDate": "2026-10-03T10:12:48.041Z",
+  "version": 4,
+  "current": true,
+  "month": "05",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202206_1",
+  "publishDate": "2025-12-11T07:39:59.531Z",
+  "version": 1,
+  "current": false,
+  "month": "06",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202206_2",
+  "publishDate": "2026-03-04T21:59:14.710Z",
+  "version": 2,
+  "current": false,
+  "month": "06",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202206_3",
+  "publishDate": "2026-05-01T03:49:55.233Z",
+  "version": 3,
+  "current": false,
+  "month": "06",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202206_4",
+  "publishDate": "2026-10-03T10:30:51.708Z",
+  "version": 4,
+  "current": true,
+  "month": "06",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202207_1",
+  "publishDate": "2025-12-11T07:44:05.300Z",
+  "version": 1,
+  "current": false,
+  "month": "07",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202207_2",
+  "publishDate": "2026-03-04T21:53:40.659Z",
+  "version": 2,
+  "current": false,
+  "month": "07",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202207_3",
+  "publishDate": "2026-05-01T03:38:07.383Z",
+  "version": 3,
+  "current": false,
+  "month": "07",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202207_4",
+  "publishDate": "2026-10-03T10:49:04.211Z",
+  "version": 4,
+  "current": true,
+  "month": "07",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202208_3",
+  "publishDate": "2026-05-01T03:26:00.115Z",
+  "version": 3,
+  "current": false,
+  "month": "08",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202208_1",
+  "publishDate": "2025-12-11T07:48:10.187Z",
+  "version": 1,
+  "current": false,
+  "month": "08",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202208_2",
+  "publishDate": "2026-03-04T21:47:56.761Z",
+  "version": 2,
+  "current": false,
+  "month": "08",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202208_4",
+  "publishDate": "2026-10-03T11:07:07.049Z",
+  "version": 4,
+  "current": true,
+  "month": "08",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202209_1",
+  "publishDate": "2025-12-11T07:52:15.426Z",
+  "version": 1,
+  "current": false,
+  "month": "09",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202209_2",
+  "publishDate": "2026-03-04T21:42:12.643Z",
+  "version": 2,
+  "current": false,
+  "month": "09",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202209_3",
+  "publishDate": "2026-05-01T03:14:12.928Z",
+  "version": 3,
+  "current": false,
+  "month": "09",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202209_4",
+  "publishDate": "2026-10-03T11:25:30.455Z",
+  "version": 4,
+  "current": true,
+  "month": "09",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202210_1",
+  "publishDate": "2025-12-11T07:56:30.542Z",
+  "version": 1,
+  "current": false,
+  "month": "10",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202210_2",
+  "publishDate": "2026-03-04T21:36:28.200Z",
+  "version": 2,
+  "current": false,
+  "month": "10",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202210_3",
+  "publishDate": "2026-05-01T03:02:14.445Z",
+  "version": 3,
+  "current": false,
+  "month": "10",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202210_4",
+  "publishDate": "2026-10-03T11:43:51.935Z",
+  "version": 4,
+  "current": true,
+  "month": "10",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202211_1",
+  "publishDate": "2025-12-11T08:00:47.398Z",
+  "version": 1,
+  "current": false,
+  "month": "11",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202211_2",
+  "publishDate": "2026-03-04T21:30:42.706Z",
+  "version": 2,
+  "current": false,
+  "month": "11",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202211_3",
+  "publishDate": "2026-05-01T02:50:19.830Z",
+  "version": 3,
+  "current": false,
+  "month": "11",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202211_4",
+  "publishDate": "2026-10-03T12:02:07.670Z",
+  "version": 4,
+  "current": true,
+  "month": "11",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202212_2",
+  "publishDate": "2026-03-04T21:24:58.115Z",
+  "version": 2,
+  "current": false,
+  "month": "12",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202212_1",
+  "publishDate": "2025-12-11T08:04:52.141Z",
+  "version": 1,
+  "current": false,
+  "month": "12",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202212_3",
+  "publishDate": "2026-05-01T02:38:29.226Z",
+  "version": 3,
+  "current": false,
+  "month": "12",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202212_4",
+  "publishDate": "2026-10-03T12:20:31.034Z",
+  "version": 4,
+  "current": true,
+  "month": "12",
+  "year": "2022"
+ },
+ {
+  "filename": "employment_202301_1",
+  "publishDate": "2025-12-11T08:09:48.390Z",
+  "version": 1,
+  "current": false,
+  "month": "01",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202301_2",
+  "publishDate": "2026-03-04T21:19:13.445Z",
+  "version": 2,
+  "current": false,
+  "month": "01",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202301_3",
+  "publishDate": "2026-05-01T02:26:41.591Z",
+  "version": 3,
+  "current": false,
+  "month": "01",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202301_4",
+  "publishDate": "2026-10-03T12:39:22.286Z",
+  "version": 4,
+  "current": true,
+  "month": "01",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202302_1",
+  "publishDate": "2025-12-11T08:13:53.890Z",
+  "version": 1,
+  "current": false,
+  "month": "02",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202302_2",
+  "publishDate": "2026-03-04T21:13:27.929Z",
+  "version": 2,
+  "current": false,
+  "month": "02",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202302_3",
+  "publishDate": "2026-05-01T02:14:53.972Z",
+  "version": 3,
+  "current": false,
+  "month": "02",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202302_4",
+  "publishDate": "2026-10-03T13:04:24.218Z",
+  "version": 4,
+  "current": true,
+  "month": "02",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202303_1",
+  "publishDate": "2025-12-11T08:17:48.802Z",
+  "version": 1,
+  "current": false,
+  "month": "03",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202303_2",
+  "publishDate": "2026-03-04T21:07:33.350Z",
+  "version": 2,
+  "current": false,
+  "month": "03",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202303_3",
+  "publishDate": "2026-05-01T02:03:06.952Z",
+  "version": 3,
+  "current": false,
+  "month": "03",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202303_4",
+  "publishDate": "2026-10-03T13:26:10.731Z",
+  "version": 4,
+  "current": true,
+  "month": "03",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202304_1",
+  "publishDate": "2025-12-11T08:21:43.532Z",
+  "version": 1,
+  "current": false,
+  "month": "04",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202304_2",
+  "publishDate": "2026-03-04T21:01:37.043Z",
+  "version": 2,
+  "current": false,
+  "month": "04",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202304_3",
+  "publishDate": "2026-05-01T01:51:19.625Z",
+  "version": 3,
+  "current": false,
+  "month": "04",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202304_4",
+  "publishDate": "2026-10-03T13:44:56.653Z",
+  "version": 4,
+  "current": true,
+  "month": "04",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202305_1",
+  "publishDate": "2025-12-11T08:25:38.354Z",
+  "version": 1,
+  "current": false,
+  "month": "05",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202305_2",
+  "publishDate": "2026-03-04T20:55:42.224Z",
+  "version": 2,
+  "current": false,
+  "month": "05",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202305_3",
+  "publishDate": "2026-05-01T01:39:22.879Z",
+  "version": 3,
+  "current": false,
+  "month": "05",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202305_4",
+  "publishDate": "2026-10-03T14:03:10.106Z",
+  "version": 4,
+  "current": true,
+  "month": "05",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202306_1",
+  "publishDate": "2025-12-11T08:29:32.650Z",
+  "version": 1,
+  "current": false,
+  "month": "06",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202306_2",
+  "publishDate": "2026-03-04T20:49:37.049Z",
+  "version": 2,
+  "current": false,
+  "month": "06",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202306_3",
+  "publishDate": "2026-05-01T01:27:24.922Z",
+  "version": 3,
+  "current": false,
+  "month": "06",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202306_4",
+  "publishDate": "2026-10-03T14:21:55.126Z",
+  "version": 4,
+  "current": true,
+  "month": "06",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202307_1",
+  "publishDate": "2025-12-11T08:33:27.465Z",
+  "version": 1,
+  "current": false,
+  "month": "07",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202307_2",
+  "publishDate": "2026-03-04T20:43:42.016Z",
+  "version": 2,
+  "current": false,
+  "month": "07",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202307_3",
+  "publishDate": "2026-05-01T01:15:27.577Z",
+  "version": 3,
+  "current": false,
+  "month": "07",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202307_4",
+  "publishDate": "2026-10-03T14:40:50.729Z",
+  "version": 4,
+  "current": true,
+  "month": "07",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202308_2",
+  "publishDate": "2026-03-04T20:37:58.286Z",
+  "version": 2,
+  "current": false,
+  "month": "08",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202308_1",
+  "publishDate": "2025-12-11T08:37:22.492Z",
+  "version": 1,
+  "current": false,
+  "month": "08",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202308_3",
+  "publishDate": "2026-05-01T01:03:17.108Z",
+  "version": 3,
+  "current": false,
+  "month": "08",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202308_4",
+  "publishDate": "2026-10-03T14:59:44.865Z",
+  "version": 4,
+  "current": true,
+  "month": "08",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202309_1",
+  "publishDate": "2025-12-11T08:41:17.592Z",
+  "version": 1,
+  "current": false,
+  "month": "09",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202309_2",
+  "publishDate": "2026-03-04T20:32:13.200Z",
+  "version": 2,
+  "current": false,
+  "month": "09",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202309_3",
+  "publishDate": "2026-05-01T00:51:09.544Z",
+  "version": 3,
+  "current": false,
+  "month": "09",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202309_4",
+  "publishDate": "2026-10-03T15:18:16.865Z",
+  "version": 4,
+  "current": true,
+  "month": "09",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202310_1",
+  "publishDate": "2025-12-11T08:45:11.820Z",
+  "version": 1,
+  "current": false,
+  "month": "10",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202310_2",
+  "publishDate": "2026-03-04T20:26:18.404Z",
+  "version": 2,
+  "current": false,
+  "month": "10",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202310_3",
+  "publishDate": "2026-05-01T00:39:13.082Z",
+  "version": 3,
+  "current": false,
+  "month": "10",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202310_4",
+  "publishDate": "2026-10-03T15:36:32.308Z",
+  "version": 4,
+  "current": true,
+  "month": "10",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202311_1",
+  "publishDate": "2025-12-11T08:49:06.478Z",
+  "version": 1,
+  "current": false,
+  "month": "11",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202311_2",
+  "publishDate": "2026-03-04T20:20:24.696Z",
+  "version": 2,
+  "current": false,
+  "month": "11",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202311_3",
+  "publishDate": "2026-05-01T00:27:09.451Z",
+  "version": 3,
+  "current": false,
+  "month": "11",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202311_4",
+  "publishDate": "2026-10-03T15:54:56.285Z",
+  "version": 4,
+  "current": true,
+  "month": "11",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202312_1",
+  "publishDate": "2025-12-11T08:53:11.625Z",
+  "version": 1,
+  "current": false,
+  "month": "12",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202312_2",
+  "publishDate": "2026-03-04T20:14:19.238Z",
+  "version": 2,
+  "current": false,
+  "month": "12",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202312_3",
+  "publishDate": "2026-05-01T00:15:07.576Z",
+  "version": 3,
+  "current": false,
+  "month": "12",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202312_4",
+  "publishDate": "2026-10-03T16:14:02.684Z",
+  "version": 4,
+  "current": true,
+  "month": "12",
+  "year": "2023"
+ },
+ {
+  "filename": "employment_202401_1",
+  "publishDate": "2025-12-11T08:57:16.514Z",
+  "version": 1,
+  "current": false,
+  "month": "01",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202401_2",
+  "publishDate": "2026-03-04T20:08:34.955Z",
+  "version": 2,
+  "current": false,
+  "month": "01",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202401_3",
+  "publishDate": "2026-05-01T00:02:49.853Z",
+  "version": 3,
+  "current": false,
+  "month": "01",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202401_4",
+  "publishDate": "2026-10-03T16:33:28.153Z",
+  "version": 4,
+  "current": true,
+  "month": "01",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202402_1",
+  "publishDate": "2025-12-11T09:01:12.279Z",
+  "version": 1,
+  "current": false,
+  "month": "02",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202402_2",
+  "publishDate": "2026-03-04T20:02:50.725Z",
+  "version": 2,
+  "current": false,
+  "month": "02",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202402_3",
+  "publishDate": "2026-04-30T23:50:41.541Z",
+  "version": 3,
+  "current": false,
+  "month": "02",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202402_4",
+  "publishDate": "2026-10-03T16:53:22.263Z",
+  "version": 4,
+  "current": false,
+  "month": "02",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202402_5",
+  "publishDate": "2026-10-03T18:13:20.980Z",
+  "version": 5,
+  "current": true,
+  "month": "02",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202403_1",
+  "publishDate": "2025-12-11T09:05:07.072Z",
+  "version": 1,
+  "current": false,
+  "month": "03",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202403_2",
+  "publishDate": "2026-03-04T19:56:55.716Z",
+  "version": 2,
+  "current": false,
+  "month": "03",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202403_3",
+  "publishDate": "2026-04-30T23:38:33.965Z",
+  "version": 3,
+  "current": false,
+  "month": "03",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202403_4",
+  "publishDate": "2026-10-03T18:39:43.807Z",
+  "version": 4,
+  "current": true,
+  "month": "03",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202404_1",
+  "publishDate": "2025-12-11T09:09:11.990Z",
+  "version": 1,
+  "current": false,
+  "month": "04",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202404_2",
+  "publishDate": "2026-03-04T19:51:00.951Z",
+  "version": 2,
+  "current": false,
+  "month": "04",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202404_3",
+  "publishDate": "2026-04-30T23:26:26.664Z",
+  "version": 3,
+  "current": false,
+  "month": "04",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202404_4",
+  "publishDate": "2026-10-03T19:04:01.563Z",
+  "version": 4,
+  "current": true,
+  "month": "04",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202405_2",
+  "publishDate": "2026-03-04T19:44:56.177Z",
+  "version": 2,
+  "current": false,
+  "month": "05",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202405_1",
+  "publishDate": "2025-12-11T09:13:06.759Z",
+  "version": 1,
+  "current": false,
+  "month": "05",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202405_3",
+  "publishDate": "2026-04-30T23:14:10.179Z",
+  "version": 3,
+  "current": false,
+  "month": "05",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202405_4",
+  "publishDate": "2026-10-03T19:24:15.793Z",
+  "version": 4,
+  "current": true,
+  "month": "05",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202406_1",
+  "publishDate": "2025-12-11T09:17:11.625Z",
+  "version": 1,
+  "current": false,
+  "month": "06",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202406_2",
+  "publishDate": "2026-03-04T19:39:01.742Z",
+  "version": 2,
+  "current": false,
+  "month": "06",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202406_3",
+  "publishDate": "2026-04-30T23:01:53.630Z",
+  "version": 3,
+  "current": false,
+  "month": "06",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202406_4",
+  "publishDate": "2026-10-03T19:43:21.011Z",
+  "version": 4,
+  "current": true,
+  "month": "06",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202407_1",
+  "publishDate": "2025-12-11T09:21:16.896Z",
+  "version": 1,
+  "current": false,
+  "month": "07",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202407_2",
+  "publishDate": "2026-03-04T19:32:57.514Z",
+  "version": 2,
+  "current": false,
+  "month": "07",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202407_3",
+  "publishDate": "2026-04-30T22:49:16.736Z",
+  "version": 3,
+  "current": false,
+  "month": "07",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202407_4",
+  "publishDate": "2026-10-03T20:02:46.045Z",
+  "version": 4,
+  "current": true,
+  "month": "07",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202408_1",
+  "publishDate": "2025-12-11T09:25:22.427Z",
+  "version": 1,
+  "current": false,
+  "month": "08",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202408_2",
+  "publishDate": "2026-03-04T19:26:53.778Z",
+  "version": 2,
+  "current": false,
+  "month": "08",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202408_3",
+  "publishDate": "2026-04-30T22:36:29.292Z",
+  "version": 3,
+  "current": false,
+  "month": "08",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202408_4",
+  "publishDate": "2026-10-03T20:22:35.256Z",
+  "version": 4,
+  "current": true,
+  "month": "08",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202409_3",
+  "publishDate": "2026-04-30T22:23:52.052Z",
+  "version": 3,
+  "current": false,
+  "month": "09",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202409_1",
+  "publishDate": "2025-12-11T09:50:46.569Z",
+  "version": 1,
+  "current": false,
+  "month": "09",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202409_2",
+  "publishDate": "2026-03-04T19:20:37.613Z",
+  "version": 2,
+  "current": false,
+  "month": "09",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202409_4",
+  "publishDate": "2026-10-03T20:41:51.604Z",
+  "version": 4,
+  "current": true,
+  "month": "09",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202410_1",
+  "publishDate": "2025-12-11T09:56:17.755Z",
+  "version": 1,
+  "current": false,
+  "month": "10",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202410_2",
+  "publishDate": "2026-03-04T19:14:52.850Z",
+  "version": 2,
+  "current": false,
+  "month": "10",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202410_3",
+  "publishDate": "2026-04-30T22:11:15.545Z",
+  "version": 3,
+  "current": false,
+  "month": "10",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202410_4",
+  "publishDate": "2026-10-03T21:01:06.634Z",
+  "version": 4,
+  "current": true,
+  "month": "10",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202411_1",
+  "publishDate": "2025-12-11T10:00:28.954Z",
+  "version": 1,
+  "current": false,
+  "month": "11",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202411_2",
+  "publishDate": "2026-03-04T19:09:07.655Z",
+  "version": 2,
+  "current": false,
+  "month": "11",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202411_3",
+  "publishDate": "2026-04-30T21:58:39.647Z",
+  "version": 3,
+  "current": false,
+  "month": "11",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202411_4",
+  "publishDate": "2026-10-03T21:21:16.441Z",
+  "version": 4,
+  "current": true,
+  "month": "11",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202412_2",
+  "publishDate": "2026-03-04T19:03:22.506Z",
+  "version": 2,
+  "current": false,
+  "month": "12",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202412_1",
+  "publishDate": "2025-12-11T10:04:33.296Z",
+  "version": 1,
+  "current": false,
+  "month": "12",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202412_3",
+  "publishDate": "2026-04-30T21:46:00.385Z",
+  "version": 3,
+  "current": false,
+  "month": "12",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202412_4",
+  "publishDate": "2026-10-03T21:42:21.283Z",
+  "version": 4,
+  "current": true,
+  "month": "12",
+  "year": "2024"
+ },
+ {
+  "filename": "employment_202501_1",
+  "publishDate": "2025-12-11T10:09:31.045Z",
+  "version": 1,
+  "current": false,
+  "month": "01",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202501_2",
+  "publishDate": "2026-03-04T18:57:27.372Z",
+  "version": 2,
+  "current": false,
+  "month": "01",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202501_3",
+  "publishDate": "2026-04-30T21:33:04.171Z",
+  "version": 3,
+  "current": false,
+  "month": "01",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202501_4",
+  "publishDate": "2026-10-03T22:02:17.008Z",
+  "version": 4,
+  "current": true,
+  "month": "01",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202502_1",
+  "publishDate": "2025-12-11T10:13:26.779Z",
+  "version": 1,
+  "current": false,
+  "month": "02",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202502_2",
+  "publishDate": "2026-03-04T18:51:53.005Z",
+  "version": 2,
+  "current": false,
+  "month": "02",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202502_3",
+  "publishDate": "2026-04-30T21:20:25.856Z",
+  "version": 3,
+  "current": false,
+  "month": "02",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202502_4",
+  "publishDate": "2026-10-03T22:21:10.162Z",
+  "version": 4,
+  "current": true,
+  "month": "02",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202503_1",
+  "publishDate": "2025-12-11T10:17:22.080Z",
+  "version": 1,
+  "current": false,
+  "month": "03",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202503_2",
+  "publishDate": "2026-03-04T18:46:18.347Z",
+  "version": 2,
+  "current": false,
+  "month": "03",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202503_3",
+  "publishDate": "2026-04-30T21:04:17.912Z",
+  "version": 3,
+  "current": false,
+  "month": "03",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202503_4",
+  "publishDate": "2026-10-03T22:40:33.038Z",
+  "version": 4,
+  "current": true,
+  "month": "03",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202504_1",
+  "publishDate": "2025-12-11T10:21:18.026Z",
+  "version": 1,
+  "current": false,
+  "month": "04",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202504_2",
+  "publishDate": "2026-03-04T18:40:33.643Z",
+  "version": 2,
+  "current": false,
+  "month": "04",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202504_3",
+  "publishDate": "2026-04-30T20:51:19.018Z",
+  "version": 3,
+  "current": false,
+  "month": "04",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202504_4",
+  "publishDate": "2026-10-03T22:59:56.153Z",
+  "version": 4,
+  "current": true,
+  "month": "04",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202505_1",
+  "publishDate": "2025-12-11T10:25:13.755Z",
+  "version": 1,
+  "current": false,
+  "month": "05",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202505_2",
+  "publishDate": "2026-03-04T18:34:49.095Z",
+  "version": 2,
+  "current": false,
+  "month": "05",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202505_3",
+  "publishDate": "2026-04-30T20:38:41.836Z",
+  "version": 3,
+  "current": false,
+  "month": "05",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202505_4",
+  "publishDate": "2026-10-03T23:19:50.629Z",
+  "version": 4,
+  "current": true,
+  "month": "05",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202506_1",
+  "publishDate": "2025-12-11T10:29:09.249Z",
+  "version": 1,
+  "current": false,
+  "month": "06",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202506_2",
+  "publishDate": "2026-03-04T18:29:03.915Z",
+  "version": 2,
+  "current": false,
+  "month": "06",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202506_3",
+  "publishDate": "2026-04-30T20:26:04.343Z",
+  "version": 3,
+  "current": false,
+  "month": "06",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202506_4",
+  "publishDate": "2026-10-03T23:40:26.085Z",
+  "version": 4,
+  "current": true,
+  "month": "06",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202507_1",
+  "publishDate": "2025-12-11T10:33:05.368Z",
+  "version": 1,
+  "current": false,
+  "month": "07",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202507_2",
+  "publishDate": "2026-03-04T18:22:39.347Z",
+  "version": 2,
+  "current": false,
+  "month": "07",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202507_3",
+  "publishDate": "2026-04-30T20:12:16.032Z",
+  "version": 3,
+  "current": false,
+  "month": "07",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202507_4",
+  "publishDate": "2026-10-04T00:00:36.932Z",
+  "version": 4,
+  "current": true,
+  "month": "07",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202508_3",
+  "publishDate": "2026-04-30T19:59:18.537Z",
+  "version": 3,
+  "current": false,
+  "month": "08",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202508_1",
+  "publishDate": "2025-12-11T10:37:01.146Z",
+  "version": 1,
+  "current": false,
+  "month": "08",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202508_2",
+  "publishDate": "2026-03-04T17:20:32.329Z",
+  "version": 2,
+  "current": false,
+  "month": "08",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202508_4",
+  "publishDate": "2026-10-04T00:19:54.714Z",
+  "version": 4,
+  "current": true,
+  "month": "08",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202509_1",
+  "publishDate": "2025-12-02T17:46:43.773Z",
+  "version": 1,
+  "current": false,
+  "month": "09",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202509_2",
+  "publishDate": "2026-03-04T16:28:40.198Z",
+  "version": 2,
+  "current": false,
+  "month": "09",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202509_3",
+  "publishDate": "2026-04-30T19:47:42.336Z",
+  "version": 3,
+  "current": false,
+  "month": "09",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202509_4",
+  "publishDate": "2026-10-04T00:40:29.186Z",
+  "version": 4,
+  "current": true,
+  "month": "09",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202510_1",
+  "publishDate": "2025-12-02T17:50:42.639Z",
+  "version": 1,
+  "current": false,
+  "month": "10",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202510_2",
+  "publishDate": "2026-03-04T15:37:48.960Z",
+  "version": 2,
+  "current": false,
+  "month": "10",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202510_3",
+  "publishDate": "2026-04-30T19:34:24.535Z",
+  "version": 3,
+  "current": false,
+  "month": "10",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202510_4",
+  "publishDate": "2026-10-04T01:06:48.300Z",
+  "version": 4,
+  "current": true,
+  "month": "10",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202511_3",
+  "publishDate": "2026-04-30T19:21:46.297Z",
+  "version": 3,
+  "current": false,
+  "month": "11",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202511_1",
+  "publishDate": "2026-01-05T13:45:33.070Z",
+  "version": 1,
+  "current": false,
+  "month": "11",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202511_2",
+  "publishDate": "2026-03-04T14:46:28.138Z",
+  "version": 2,
+  "current": false,
+  "month": "11",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202511_4",
+  "publishDate": "2026-10-04T01:29:25.124Z",
+  "version": 4,
+  "current": true,
+  "month": "11",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202512_1",
+  "publishDate": "2026-02-05T02:59:03.855Z",
+  "version": 1,
+  "current": false,
+  "month": "12",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202512_2",
+  "publishDate": "2026-03-04T13:51:31.852Z",
+  "version": 2,
+  "current": false,
+  "month": "12",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202512_3",
+  "publishDate": "2026-04-30T19:09:29.946Z",
+  "version": 3,
+  "current": false,
+  "month": "12",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202512_4",
+  "publishDate": "2026-10-04T01:48:39.565Z",
+  "version": 4,
+  "current": true,
+  "month": "12",
+  "year": "2025"
+ },
+ {
+  "filename": "employment_202601_1",
+  "publishDate": "2026-03-04T12:50:37.315Z",
+  "version": 1,
+  "current": false,
+  "month": "01",
+  "year": "2026"
+ },
+ {
+  "filename": "employment_202601_2",
+  "publishDate": "2026-04-30T18:56:43.139Z",
+  "version": 2,
+  "current": false,
+  "month": "01",
+  "year": "2026"
+ },
+ {
+  "filename": "employment_202601_3",
+  "publishDate": "2026-10-04T02:06:53.387Z",
+  "version": 3,
+  "current": true,
+  "month": "01",
+  "year": "2026"
+ },
+ {
+  "filename": "employment_202602_1",
+  "publishDate": "2026-03-30T13:24:32.175Z",
+  "version": 1,
+  "current": false,
+  "month": "02",
+  "year": "2026"
+ },
+ {
+  "filename": "employment_202602_2",
+  "publishDate": "2026-04-30T18:50:59.080Z",
+  "version": 2,
+  "current": false,
+  "month": "02",
+  "year": "2026"
+ },
+ {
+  "filename": "employment_202602_3",
+  "publishDate": "2026-10-04T02:25:07.043Z",
+  "version": 3,
+  "current": true,
+  "month": "02",
+  "year": "2026"
+ },
+ {
+  "filename": "employment_202603_1",
+  "publishDate": "2026-04-30T18:45:15.524Z",
+  "version": 1,
+  "current": false,
+  "month": "03",
+  "year": "2026"
+ },
+ {
+  "filename": "employment_202603_2",
+  "publishDate": "2026-10-04T02:42:19.628Z",
+  "version": 2,
+  "current": true,
+  "month": "03",
+  "year": "2026"
+ },
+ {
+  "filename": "employment_202604_1",
+  "publishDate": "2026-05-28T15:11:19.928Z",
+  "version": 1,
+  "current": false,
+  "month": "04",
+  "year": "2026"
+ },
+ {
+  "filename": "employment_202604_2",
+  "publishDate": "2026-10-04T02:58:02.812Z",
+  "version": 2,
+  "current": true,
+  "month": "04",
+  "year": "2026"
+ },
+ {
+  "filename": "employment_202605_1",
+  "publishDate": "2026-06-30T16:41:22.457Z",
+  "version": 1,
+  "current": false,
+  "month": "05",
+  "year": "2026"
+ },
+ {
+  "filename": "employment_202605_2",
+  "publishDate": "2026-10-04T03:14:15.791Z",
+  "version": 2,
+  "current": true,
+  "month": "05",
+  "year": "2026"
+ },
+ {
+  "filename": "employment_202606_1",
+  "publishDate": "2026-08-03T11:21:07.900Z",
+  "version": 1,
+  "current": false,
+  "month": "06",
+  "year": "2026"
+ },
+ {
+  "filename": "employment_202606_2",
+  "publishDate": "2026-09-02T13:32:10.679Z",
+  "version": 2,
+  "current": false,
+  "month": "06",
+  "year": "2026"
+ },
+ {
+  "filename": "employment_202606_3",
+  "publishDate": "2026-10-04T03:30:09.994Z",
+  "version": 3,
+  "current": true,
+  "month": "06",
+  "year": "2026"
+ },
+ {
+  "filename": "employment_202607_1",
+  "publishDate": "2026-09-02T13:44:22.923Z",
+  "version": 1,
+  "current": false,
+  "month": "07",
+  "year": "2026"
+ },
+ {
+  "filename": "employment_202607_2",
+  "publishDate": "2026-10-04T03:40:58.986Z",
+  "version": 2,
+  "current": true,
+  "month": "07",
+  "year": "2026"
+ },
+ {
+  "filename": "employment_202608_1",
+  "publishDate": "2026-10-04T03:54:31.484Z",
+  "version": 1,
+  "current": true,
+  "month": "08",
+  "year": "2026"
+ },
+ {
+  "filename": "employment_202609_1",
+  "publishDate": "2026-11-04T15:05:01.410Z",
+  "version": 1,
+  "current": true,
+  "month": "09",
+  "year": "2026"
+ },
+ {
+  "filename": "employment_202610_1",
+  "publishDate": "2026-12-02T17:01:37.613Z",
+  "version": 1,
+  "current": true,
+  "month": "10",
+  "year": "2026"
+ }
+]
