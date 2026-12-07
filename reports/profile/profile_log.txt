@@ -1,0 +1,222 @@
+
+=== D. numeric fields
+    wrote reports/profile/d_numeric_summary.csv (1 rows)
+    pay_cast_fail            0.0
+    pay_min                  0.0
+    pay_max          327147685.0
+    pay_nonpositive      12550.0
+    los_cast_fail            0.0
+    los_min                  0.0
+    los_max                 81.0
+    los_negative             0.0
+    los_over_60           7184.0
+    scd_cast_fail            0.0
+    wrote reports/profile/d_salary_by_pay_plan.csv (131 rows)
+    salary by pay plan (top 12 by rows):
+    pay_plan_code pay_basis        n      min     p0_1      p50    p99_9         max
+               GS PER ANNUM 87595976      0.0  26587.0  86260.0 197200.0    316995.0
+               VN PER ANNUM  8508062      0.0  52551.0 106079.0 267709.0    328000.0
+               WG  PER HOUR  4139842     27.0  21413.0  47354.0  95564.0 139561864.0
+               AD PER ANNUM  3014502      0.0   7384.0 144976.0 416750.0   1220381.0
+               FV PER ANNUM  2267562  25907.0  34860.0 119475.0 228000.0    228000.0
+               VM PER ANNUM  2227230 100051.0 110332.0 263790.0 424305.0   2178800.0
+               AT PER ANNUM  1905707  37055.0  45127.0 144494.0 228000.0    228000.0
+               GG PER ANNUM   980563  21477.0  26150.0  43251.0 197200.0    197200.0
+               WS  PER HOUR   885027     51.0  38964.0  74005.0 125157.0 327147685.0
+               IC PER ANNUM   826306  30350.0  36118.0  90496.0 191900.0    197200.0
+               IM  PER HOUR   799884  25921.0  28550.0  61775.0 152309.0    197159.0
+               GL PER ANNUM   704703  35224.0  38739.0  67061.0 109342.0    122314.0
+    wrote reports/profile/d_salary_gs_by_year.csv (10 rows)
+    GS salary by year:
+    file_year        n     min    p0_1      p50    p99_9      max  under_15k  over_250k
+         2017  3092343  3879.0 23966.0  75923.0 161900.0 201900.0        3.0        0.0
+         2018  9296278     0.0 24367.0  77109.0 164200.0 208608.0       31.0        0.0
+         2019  9291145     0.0 24773.0  78657.0 166500.0 316995.0       10.0        1.0
+         2020  9517700    24.0 25479.0  80957.0 170800.0 210800.0        1.0        0.0
+         2021  9767701 22886.0 26846.0  81990.0 172500.0 232789.0        0.0        0.0
+         2022  9858936 23440.0 31931.0  85167.0 176300.0 216300.0        0.0        0.0
+         2023 10325418 24464.0 33693.0  89835.0 187690.0 252100.0        0.0       51.0
+         2024 10713172     0.0 35373.0  95614.0 205919.0 261900.0        4.0      271.0
+         2025  9955124     0.0 36103.0  99555.0 211912.0 265700.0       17.0      294.0
+         2026  5778159     0.0 36464.0 100551.0 218677.0 268000.0        2.0      158.0
+    (15s)
+
+=== E. redaction by agency
+    wrote reports/profile/e_redaction_by_agency_year.csv (1296 rows)
+    largest 25 agencies, % redacted (all years):
+                                                          pay_red  grade_red  series_red  occcat_red  state_red  los_red  age_red
+    agency_code agency                                                                                                           
+    VA          DEPARTMENT OF VETERANS AFFAIRS                1.4        0.0         0.0         0.0        1.4      0.0      0.0
+    AR          DEPARTMENT OF THE ARMY                      100.0        0.0         0.0         0.0      100.0      0.0      0.0
+    NV          DEPARTMENT OF THE NAVY                      100.0        0.0         0.0         0.0      100.0      0.0      0.0
+    HS          DEPARTMENT OF HOMELAND SECURITY              73.4        0.0         0.0         0.0       73.4      0.0      0.0
+    AF          DEPARTMENT OF THE AIR FORCE                 100.0        0.0         0.0         0.0      100.0      0.0      0.0
+    DD          DEPARTMENT OF DEFENSE                       100.0        0.0         0.0         0.0      100.0      0.0      0.0
+    DJ          DEPARTMENT OF JUSTICE                        65.2        0.0         0.0         0.0       65.2      0.0      0.0
+    TR          DEPARTMENT OF TREASURY                       17.4        0.0         0.0         0.0       17.4      0.0      0.0
+    AG          DEPARTMENT OF AGRICULTURE                     1.3        0.0         0.0         0.0        1.3      0.0      0.0
+    HE          DEPARTMENT OF HEALTH AND HUMAN SERVICES       1.2        0.0         0.0         0.0        1.2      0.0      0.0
+    IN          DEPARTMENT OF INTERIOR                        3.7        0.0         0.0         0.0        3.7      0.0      0.0
+    SZ          SOCIAL SECURITY ADMINISTRATION                0.4        0.0         0.0         0.0        0.4      0.0      0.0
+    TD          DEPARTMENT OF TRANSPORTATION                  1.9        0.0         0.0         0.0        1.9      0.0      0.0
+    CM          DEPARTMENT OF COMMERCE                        1.3        0.0         0.0         0.0        1.3      0.0      0.0
+    NN          NAT AERONAUTICS AND SPACE ADMINISTRATION      0.5        0.0         0.0         0.0        0.5      0.0      0.0
+    DN          DEPARTMENT OF ENERGY                         17.6       15.3         0.0         0.0        4.9      0.0      0.0
+    EP          ENVIRONMENTAL PROTECTION AGENCY               1.7        0.0         0.0         0.0        1.7      0.0      0.0
+    DL          DEPARTMENT OF LABOR                           9.2        0.0         0.0         0.0        9.2      0.0      0.0
+    ST          DEPARTMENT OF STATE                           4.0        0.0         0.0         0.0        4.0      0.0      0.0
+    GS          GENERAL SERVICES ADMINISTRATION               0.6        0.0         0.0         0.0        0.6      0.0      0.0
+    HU          DEPARTMENT OF HOUSING AND URBAN DEVELOPM      2.2        0.0         0.0         0.0        2.2      0.0      0.0
+    SB          SMALL BUSINESS ADMINISTRATION                 1.0        0.0         0.0         0.0        1.0      0.0      0.0
+    FD          FEDERAL DEPOSIT INSURANCE CORPORATION         1.1        0.0         0.0         0.0        1.1      0.0      0.0
+    SM          SMITHSONIAN INSTITUTION                       0.9        0.0         0.0         0.0        0.9      0.0      0.0
+    SE          SECURITIES AND EXCHANGE COMMISSION            0.9        0.0         0.0         0.0        0.9      0.0      0.0
+    agencies with salary redaction < 1%: 94 of 143, covering 5.3% of employee-months
+    agencies with salary redaction < 5%: 123 of 143, covering 43.9% of employee-months
+    agencies with salary redaction < 10%: 127 of 143, covering 44.6% of employee-months
+    (3s)
+
+=== F. separations/accessions timing and DRP flag
+    separations: 93.72% of records have effective month = file month; distinct eff months per file: max 25
+      examples: [{'dataset': 'separations', 'file_ym': '202601', 'eff_ym': '202512', 'n': 14771}, {'dataset': 'separations', 'file_ym': '202210', 'eff_ym': '202209', 'n': 8175}, {'dataset': 'separations', 'file_ym': '202206', 'eff_ym': '202205', 'n': 6191}, {'dataset': 'separations', 'file_ym': '202207', 'eff_ym': '202206', 'n': 4044}, {'dataset': 'separations', 'file_ym': '202601', 'eff_ym': '202509', 'n': 4026}]
+    accessions: 97.28% of records have effective month = file month; distinct eff months per file: max 25
+      examples: [{'dataset': 'accessions', 'file_ym': '202206', 'eff_ym': '202205', 'n': 6722}, {'dataset': 'accessions', 'file_ym': '202210', 'eff_ym': '202209', 'n': 5037}, {'dataset': 'accessions', 'file_ym': '202207', 'eff_ym': '202206', 'n': 4392}, {'dataset': 'accessions', 'file_ym': '202601', 'eff_ym': '202512', 'n': 2817}, {'dataset': 'accessions', 'file_ym': '202307', 'eff_ym': '202306', 'n': 2085}]
+    wrote reports/profile/f_effective_vs_file_month.csv (2914 rows)
+    wrote reports/profile/f_drp_by_month.csv (127 rows)
+    DRP indicator by month (2024-10 onward):
+    drp_indicator        N        Y
+    file_ym                        
+    202410         18598.0      0.0
+    202411         17965.0      0.0
+    202412         23916.0      0.0
+    202501         22253.0      6.0
+    202502         15574.0     30.0
+    202503         21927.0    134.0
+    202504         23937.0    151.0
+    202505         26005.0    410.0
+    202506         19478.0    469.0
+    202507         22161.0    479.0
+    202508         17287.0    966.0
+    202509         24363.0  96177.0
+    202510         10469.0   1938.0
+    202511         15738.0   3619.0
+    202512         14503.0  15405.0
+    202601         24090.0  13507.0
+    202602         13335.0   3292.0
+    202603         19028.0   2503.0
+    202604         14805.0    507.0
+    202605         16973.0    132.0
+    202606         16190.0     81.0
+    202607         16404.0    117.0
+    202608         12233.0     37.0
+    (0s)
+
+=== B. null / blank / REDACTED share per column, by year
+    employment: scanning 64 columns
+    employment: columns with >0.5% null/blank/redacted (all years):
+      consolidated_statistical_area_code            null   8.1%  blank   2.1%  redacted  46.9%
+      consolidated_statistical_area                 null   8.0%  blank   0.0%  redacted  46.9%
+      core_based_statistical_area                   null   2.3%  blank   0.0%  redacted  46.9%
+      core_based_statistical_area_code              null   2.1%  blank   0.0%  redacted  46.9%
+      bargaining_unit                               null   0.0%  blank   0.0%  redacted  47.6%
+      bargaining_unit_code                          null   0.0%  blank   0.0%  redacted  47.6%
+      personnel_office_identifier_code              null   0.0%  blank   0.0%  redacted  47.6%
+      bargaining_unit_status                        null   0.0%  blank   0.0%  redacted  47.6%
+      duty_station_county                           null   0.7%  blank   0.0%  redacted  46.9%
+      duty_station_county_code                      null   0.7%  blank   0.0%  redacted  46.9%
+      annualized_adjusted_basic_pay                 null   0.2%  blank   0.0%  redacted  47.0%
+      duty_station_city                             null   0.2%  blank   0.0%  redacted  46.9%
+      locality_pay_area                             null   0.0%  blank   0.0%  redacted  46.9%
+      locality_pay_area_code                        null   0.0%  blank   0.0%  redacted  46.9%
+      duty_station_country_code                     null   0.0%  blank   0.0%  redacted  46.9%
+      duty_station_code                             null   0.0%  blank   0.0%  redacted  46.9%
+      duty_station_country                          null   0.0%  blank   0.0%  redacted  46.9%
+      duty_station_state                            null   0.0%  blank   0.0%  redacted  46.9%
+      duty_station_state_abbreviation               null   0.0%  blank   0.0%  redacted  46.9%
+      duty_station_state_country_territory_code     null   0.0%  blank   0.0%  redacted  46.9%
+    accessions: scanning 68 columns
+    accessions: columns with >0.5% null/blank/redacted (all years):
+      pathways_group                                null  96.0%  blank   0.0%  redacted   0.0%
+      appointment_not_to_exceed_date                null  71.0%  blank   0.0%  redacted   0.0%
+      consolidated_statistical_area_code            null  11.8%  blank   2.3%  redacted  44.6%
+      consolidated_statistical_area                 null  11.8%  blank   0.0%  redacted  44.6%
+      core_based_statistical_area                   null   4.2%  blank   0.0%  redacted  44.6%
+      core_based_statistical_area_code              null   4.0%  blank   0.0%  redacted  44.6%
+      duty_station_county_code                      null   0.8%  blank   0.0%  redacted  44.6%
+      duty_station_county                           null   0.8%  blank   0.0%  redacted  44.6%
+      annualized_adjusted_basic_pay                 null   0.5%  blank   0.0%  redacted  44.7%
+      bargaining_unit                               null   0.0%  blank   0.0%  redacted  45.1%
+      bargaining_unit_code                          null   0.0%  blank   0.0%  redacted  45.1%
+      personnel_office_identifier_code              null   0.0%  blank   0.0%  redacted  45.1%
+      bargaining_unit_status                        null   0.0%  blank   0.0%  redacted  45.1%
+      duty_station_city                             null   0.3%  blank   0.0%  redacted  44.6%
+      duty_station_country_code                     null   0.0%  blank   0.0%  redacted  44.7%
+      duty_station_country                          null   0.0%  blank   0.0%  redacted  44.7%
+      locality_pay_area_code                        null   0.0%  blank   0.0%  redacted  44.6%
+      locality_pay_area                             null   0.0%  blank   0.0%  redacted  44.6%
+      duty_station_code                             null   0.0%  blank   0.0%  redacted  44.6%
+      duty_station_state_country_territory_code     null   0.0%  blank   0.0%  redacted  44.6%
+      duty_station_state_abbreviation               null   0.0%  blank   0.0%  redacted  44.6%
+      duty_station_state                            null   0.0%  blank   0.0%  redacted  44.6%
+      education_level_code                          null   0.0%  blank   1.7%  redacted   0.0%
+    separations: scanning 69 columns
+    separations: columns with >0.5% null/blank/redacted (all years):
+      pathways_group                                null 100.0%  blank   0.0%  redacted   0.0%
+      appointment_not_to_exceed_date                null  78.2%  blank   0.0%  redacted   0.0%
+      consolidated_statistical_area_code            null  10.4%  blank   3.4%  redacted  43.8%
+      consolidated_statistical_area                 null  10.3%  blank   0.0%  redacted  43.8%
+      core_based_statistical_area                   null   4.2%  blank   0.0%  redacted  43.8%
+      core_based_statistical_area_code              null   4.1%  blank   0.0%  redacted  43.8%
+      annualized_adjusted_basic_pay                 null   1.1%  blank   0.0%  redacted  43.9%
+      duty_station_county_code                      null   0.6%  blank   0.0%  redacted  43.8%
+      duty_station_county                           null   0.6%  blank   0.0%  redacted  43.8%
+      bargaining_unit                               null   0.0%  blank   0.0%  redacted  44.3%
+      bargaining_unit_code                          null   0.0%  blank   0.0%  redacted  44.3%
+      personnel_office_identifier_code              null   0.0%  blank   0.0%  redacted  44.3%
+      bargaining_unit_status                        null   0.0%  blank   0.0%  redacted  44.3%
+      duty_station_city                             null   0.3%  blank   0.0%  redacted  43.8%
+      locality_pay_area_code                        null   0.0%  blank   0.0%  redacted  43.8%
+      duty_station_country_code                     null   0.0%  blank   0.0%  redacted  43.8%
+      duty_station_state_abbreviation               null   0.0%  blank   0.0%  redacted  43.8%
+      duty_station_state                            null   0.0%  blank   0.0%  redacted  43.8%
+      duty_station_country                          null   0.0%  blank   0.0%  redacted  43.8%
+      locality_pay_area                             null   0.0%  blank   0.0%  redacted  43.8%
+      duty_station_code                             null   0.0%  blank   0.0%  redacted  43.8%
+      duty_station_state_country_territory_code     null   0.0%  blank   0.0%  redacted  43.8%
+      occupational_category_code                    null   6.7%  blank  16.8%  redacted   0.0%
+      occupational_category                         null   6.7%  blank   0.0%  redacted   0.0%
+      education_level_code                          null   0.0%  blank   1.5%  redacted   0.0%
+      grade                                         null   0.1%  blank   0.7%  redacted   0.1%
+      step_or_rate_type_code                        null   0.0%  blank   0.7%  redacted   0.1%
+      occupational_series_code                      null   0.0%  blank   0.7%  redacted   0.0%
+      pay_plan_code                                 null   0.0%  blank   0.7%  redacted   0.0%
+      pay_basis_code                                null   0.0%  blank   0.7%  redacted   0.0%
+      work_schedule_code                            null   0.0%  blank   0.7%  redacted   0.0%
+    wrote reports/profile/b_column_quality_by_year.csv (2010 rows)
+    (18s)
+
+=== C. category frequencies by year
+    employment: 14 fields
+    separations: 7 fields
+    accessions: 6 fields
+    wrote reports/profile/c_category_freq_by_year.csv (5517 rows)
+    accessions.age_bracket: values not present every year: {'UNSPECIFIED': 4}
+    accessions.occupational_category: values not present every year: {'NO DATA REPORTED': 1}
+    accessions.tenure: values not present every year: {'NO DATA REPORTED': 1}
+    accessions.work_schedule: values not present every year: {'BAYLOR PLAN': 3, 'INVALID': 9, 'NO DATA REPORTED': 1}
+    employment.age_bracket: values not present every year: {'UNSPECIFIED': 8}
+    employment.appointment_type: values not present every year: {'LIMITED EMERGENCY (SENIOR EXECUTIVE SERVICE NONPERMANENT)': 9, 'SCHEDULE POLICY/CAREER (EXCEPTED SERVICE NONPERMANENT)': 1, 'SCHEDULE POLICY/CAREER (EXCEPTED SERVICE PERMANENT)': 1}
+    employment.grade: 56 values not present every year
+    employment.occupational_category: values not present every year: {'NO DATA REPORTED': 1}
+    employment.pay_basis: values not present every year: {'BIWEEKLY': 1, 'FEE BASIS': 9, 'NO DATA REPORTED': 3}
+    employment.pay_plan: 32 values not present every year
+    employment.position_occupied: values not present every year: {'NO DATA REPORTED': 1}
+    employment.tenure: values not present every year: {'NO DATA REPORTED': 2}
+    employment.work_schedule: values not present every year: {'NO DATA REPORTED': 2, 'PART-TIME SEASONAL JOB SHARER': 4}
+    separations.age_bracket: values not present every year: {'UNSPECIFIED': 5}
+    separations.drp_indicator: values not present every year: {'Y': 2}
+    separations.tenure: values not present every year: {'INVALID': 9, 'NO DATA REPORTED': 2}
+    separations.work_schedule: values not present every year: {'BAYLOR PLAN': 4}
+    (53s)
+
+=== profile complete in 88s

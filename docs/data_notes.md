@@ -76,3 +76,76 @@ First sanity read (row counts only, to be confirmed in Stage 02/04):
 - Separations peak at **120,540 in Sep 2025**, about 3.5x the next-highest month. That's consistent with Deferred Resignation Program exits taking effect on Sep 30, 2025 (constraint 3). `drp_indicator` will confirm.
 - Accessions bottom out at **4,862 in Mar 2025**, consistent with the 2025 hiring freeze. Summer peaks (Jul 2022: 45,000) reflect seasonal hiring.
 - **Possible recent-month undercount:** Aug 2026 has the fewest separations in the window (12,270). Recent months are revised upward in later versions (versions up to 5 exist) as late personnel actions are processed. Stage 02 should compare first and current versions of revised months to measure how much recent months grow, and decide whether to flag the last 2–3 months as provisional.
+
+## Stage 02: profile (2026-12-07)
+
+Scripts: `src/02_profile.py` (sections A–G), `src/02b_version_drift.py` (section H). Outputs: `reports/profile/*.csv`. The full profile of 234M Employment rows runs in about 90 s in DuckDB.
+
+### A/G. Schema and snapshot integrity: clean
+- All 322 files have identical schemas (Employment 64 columns, Accessions 68, Separations 69). Every column is stored as a string.
+- Every Employment row's `snapshot_yyyymm` equals its file month.
+
+### B/E. Redaction is record-level and covers pay and geography only
+Redacted fields move together on the same ~47% of Employment rows: salary, every duty-station and locality field, bargaining unit, and personnel office ID. **Grade, occupational series and category, length of service, and age are not redacted** (the only exception is Energy, where grade is redacted on 15.3% of rows).
+
+Consequence: the Stage 06 rate model's predictors are available for the whole government. The pay restriction (D1) is still needed for salary analysis, but **not** for the rate model.
+
+Salary redaction by agency (all years): Army, Navy, Air Force, and DoD 100%; DHS 73.4%; DOJ 65.2%; Energy 17.6%; Treasury 17.4%; NRC ~12%; Labor 9.2%; most others below 5%. Rates are stable year to year, with one exception: OPM fell from ~43% to ~1.4% in 2020, apparently a policy change.
+
+| Salary-redaction threshold | Agencies kept | Share of employee-months | Residual redaction inside kept agencies |
+|---|---|---|---|
+| < 5% | 123 of 143 | 43.9% | 1.49% |
+| < 10% | 127 of 143 | 44.6% | 1.61% |
+
+### Separations: occupational category missing from June 2024
+`occupational_category` in Separations is `NO DATA REPORTED` or null on **81–87% of records from file month 2024-06 onward** (0% before). Accessions and Employment are unaffected. It appears to be an upstream processing change.
+
+**Recovery:** build a lookup from Employment of (occupational_series_code, pay_plan_code, grade) to the majority occupational_category_code. Series alone isn't enough, because PATCO category depends on grade for some series (for example 0303 is Clerical at low grades and Technical at higher ones). Backtest on Separations records whose category *is* known: **99.43% agreement** (1,729,200 of 1,739,074). The lookup recovers 96.8% of missing records (515,708 of 532,522). The rest get `Unknown`. This becomes a Stage 03 derived field and a Stage 04 validation-log entry.
+
+### C. Category sentinels
+Values that mean "unknown" vary by field: `UNSPECIFIED` (age), `NO DATA REPORTED`, `INVALID` and `*` (occupational category code), and `INVALID` (pay basis, tenure, work schedule). Stage 03 maps all of them to `Unknown`. Grade and pay plan have many codes that appear in only some years, which is expected as plans are created and retired. Grade bands are built from pay plan plus grade.
+
+### D. Numeric fields
+- No cast failures in pay, length of service, or service computation date.
+- Length of service: 0–81 years, none negative. 7,184 employee-months exceed 60 years: plausible but rare, flagged in Stage 04 integrity checks and not nulled.
+- **Salary top end:** values cluster up to ~$550k in legitimate high-pay plans (VA physicians `VM`, DoD physicians `GP`, `RF`, `AD`, `SR`). **No values fall between $550k and $1M.** The 29 rows above $1M (up to $327M, mostly hourly wage plans `WG`/`WS`) are clearly errors.
+- **Salary low end:** 9,253 rows have pay basis `WITHOUT COMPENSATION`. Among `PER ANNUM` rows: 1,027 at $0, 304 at $1–999, 3,353 at $1k–10k, and 4,897 at $10k–15k. The lowest GS step (GS-1 step 1 with locality) is above ~$20k across the window.
+- GS median pay rises from $75.9k (2017) to $100.6k (2026).
+
+### F. Reporting lag: files are by processing month, not effective month
+- 93.7% of Separations and 97.3% of Accessions records are effective in their file month. The rest are late-reported actions from up to 24 months earlier (none from the future).
+- For effective months in 2018–2024, the share of separations reported within k months is: k=0 95.9%, k=1 97.8%, k=2 98.4%, k=3 98.8%, k=6 99.3%. For accessions: k=0 98.2%, k=1 99.2%, k=6 99.5%.
+- **Consequence:** counting by effective month is more accurate, but the latest months are understated by about 1–4% until later files arrive. Our files end at Aug 2026, so effective months Jun–Aug 2026 are provisional.
+
+### F. DRP flag
+`drp_indicator = Y` first appears in Jan 2025 (6 records), grows through summer 2025, and peaks at **96,177 in Sep 2025** (80% of that month's separations). A second wave follows in Dec 2025 (15,405) and Jan 2026 (13,507), then tapers: Mar 2026 2,503, Apr 507, and from May 2026 onward under 1% of separations.
+
+### H. Version drift: revisions remove records (2026-12-07)
+Row counts for all 1,277 versions (current and superseded) of every file in the window were read from Parquet footers via HTTP range requests (`src/02b_version_drift.py`). Change from v1 to current version:
+
+| Data year | Employment | Separations (median / worst) | Accessions (median / worst) |
+|---|---|---|---|
+| 2017–2022 | 0% | 0% | 0% |
+| 2023 | 0% | 0% / -0.01% | 0% / -0.07% |
+| 2024 | 0% | -0.08% / -0.17% | -0.61% / -1.62% |
+| 2025 | 0% | -2.3% / -16.1% (Oct) | -7.6% / -29.3% (Oct) |
+| 2026 | 0% (Jun 2026 +4.2%) | -2.6% / -13.3% (Feb) | -6.3% / -21.7% (Feb) |
+
+- **The hypothesis in the Stage 01 notes was wrong.** Revisions *shrink* recent Accessions and Separations files instead of filling them in. The most likely explanation is cancelled or corrected personnel actions being removed. It's unconfirmed, and the October 2025 peak coincides with the Oct–Nov 2025 shutdown and agency reorganizations.
+- Late-reported actions don't show up as revisions. They arrive in **later months' files** (section F). The two effects pull in opposite directions for unrevised months: late reports are still missing (undercount) and records that later get cancelled haven't been removed yet (overcount).
+- Employment snapshots don't change across versions, except June 2026, where v1 was ~4% short (likely a missing agency payroll submission, similar to OPM's flagged Oct 2026 USDA gap).
+- Baseline-period data (2017–2023) is effectively frozen. All revision activity is in 2024 onward.
+- **Consequence:** always use current versions (the downloader does). Treat the latest months (Jun–Aug 2026, including the unrevised v1 for Aug 2026) as provisional. Version differences are a candidate explanation for gaps against OPM's published dashboard figures in Stage 04.
+
+### Decisions from Stage 02 (approved 2026-12-07)
+Recorded in `PLAN.md` section 3. Each maps to its evidence above:
+
+| Decision | Evidence section |
+|---|---|
+| D15 salary bounds < $15k or > $600k nulled | D. Numeric fields |
+| D16 pay population: agencies with < 5% salary redaction | B/E. Redaction |
+| D17 rate model government-wide | B/E. Redaction (predictors unredacted) |
+| D18 effective-month attribution; Jun–Aug 2026 provisional | F. Reporting lag; H. Version drift |
+| D19 periods: Baseline Oct 2017–Dec 2024, Reshaping Jan 2025–Apr 2026, After May–Aug 2026 | F. DRP flag |
+| D20 fiscal-year fixed effects in the rate model | Baseline spans COVID and the 2022–23 quit wave |
+| D21 separations occupational category recovered via lookup | Separations: occupational category missing |

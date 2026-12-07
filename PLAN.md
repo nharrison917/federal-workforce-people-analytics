@@ -1,7 +1,7 @@
 # PLAN.md — Federal Workforce People Analytics (OPM)
 
 Working title: **Federal Workforce People Analytics** (rename freely)
-Owner: Nick Harrison · Created: 2026-12-03 · Status: Stage 00 complete; Stage 01 next
+Owner: Nick Harrison · Created: 2026-12-03 · Status: Stage 02 complete; Stage 03 next
 
 ## 1. Purpose
 
@@ -73,9 +73,21 @@ Aon Compensation, EquipmentShare People Data Analyst):
 | D11 | Stakeholder output | Executive summary as a **PDF**. |
 | D12 | Salary bounds | Profile the distribution in Stage 02 first, then propose a floor and ceiling anchored to the GS pay table and the SES cap for Nick's approval before nulling anything. |
 | D13 | Repo | GitHub `nharrison917/federal-workforce-people-analytics` (public). Local folder keeps its underscore name. Python 3.13 `.venv`. |
-| D1 (revised) | Scope and redaction | Headcount and attrition: government-wide, Defense included; redacted grade, occupation, or location values become an explicit "Redacted" category, not dropped. Pay analysis and the Stage 06 rate model: restricted to agencies with < ~5% salary redaction (expected to exclude Defense, DHS, DOJ, likely Treasury). Exact list set from Stage 02 profiling and stated as a scope limit on the Data Notes page. **Why:** redaction follows national-security and law-enforcement roles, so dropping redacted rows would bias pay results. |
-| D2 (revised) | Time window | **Oct 2017 (FY2018 start) through Aug 2026.** Sep 2017 Employment is also pulled so Oct 2017 has a prior month for average headcount and flow reconciliation. Baseline = FY2018–FY2024 (pre-COVID, COVID, 2022–23 quit wave). |
+| D1 (revised) | Scope and redaction | Headcount and attrition: government-wide, Defense included; redacted grade, occupation, or location values become an explicit "Redacted" category, not dropped. Pay analysis and the Stage 06 rate model: restricted to agencies with < ~5% salary redaction (expected to exclude Defense, DHS, DOJ, likely Treasury). Exact list set from Stage 02 profiling and stated as a scope limit on the Data Notes page. **Why:** redaction follows national-security and law-enforcement roles, so dropping redacted rows would bias pay results. *Agency list set by D16. Rate-model scope superseded by D17.* |
+| D2 (revised) | Time window | **Oct 2017 (FY2018 start) through Aug 2026.** Sep 2017 Employment is also pulled so Oct 2017 has a prior month for average headcount and flow reconciliation. Baseline = FY2018–FY2024 (pre-COVID, COVID, 2022–23 quit wave). *Period boundaries refined by D19.* |
 | D14 | Train/test split | Not used. Stage 06 is inferential (rate ratios with CIs), not predictive. Period-based comparison (Baseline vs. Reshaping) serves as the out-of-sample check. |
+
+### Decided 2026-12-07 (from Stage 02 profiling; evidence in `docs/data_notes.md`, Stage 02 sections)
+
+| # | Decision | Outcome | Evidence |
+|---|---|---|---|
+| D15 (P1) | Salary bounds (resolves D12) | Null `annualized_adjusted_basic_pay` when < $15,000 or > $600,000. About 21.6K of 123.4M non-redacted employee-months (0.02%). Nulled counts are logged in `validation_log.md`. | Section D: no GS pay below ~$20k. Values under $15k are mostly `WITHOUT COMPENSATION`, $0, and `INVALID` pay basis. No values between $550k and $1M. The 29 values above $1M (up to $327M) are errors. |
+| D16 (P2) | Pay-analysis population | Agencies with < 5% salary redaction (all-years average): 123 of 143 agencies, 43.9% of employee-months. Residual redaction inside them is 1.49%; those rows are excluded from salary measures. | Sections B/E: a 10% threshold adds only 0.7 points of coverage. Redaction rates are stable by year except OPM (dropped from ~43% to ~1% in 2020). |
+| D17 (P3) | Rate-model scope (revises D1) | Stage 06 rate model is **government-wide**, Defense included. Only salary analyses use the D16 population. | Section B/E: redaction covers pay, geography, bargaining unit, and personnel office only. Grade, occupation, length of service, and age are unredacted (Energy grade 15% is the one exception). |
+| D18 (P4) | Event-month attribution | Separations and accessions are counted by **effective month** (`personnel_action_effective_date_yyyymm`), not file month. **Jun–Aug 2026 are labeled provisional.** Stage 04 compares effective-month and file-month bases. | Section F: 93.7% of separations are effective in their file month; 98.4% are reported within 2 months. Section H: revisions remove 2–29% of 2025–26 records, so unrevised months may move in both directions. |
+| D19 (P5) | Period boundaries (refines D3) | **Baseline** Oct 2017 – Dec 2024. **Reshaping** Jan 2025 – Apr 2026. **After** May – Aug 2026 (provisional). | Section F: the first `drp_indicator = Y` appears in Jan 2025. DRP stays above 1% of separations through Apr 2026 and falls below 1% from May 2026. |
+| D20 | Year controls in the rate model | Include fiscal-year fixed effects in the Stage 06 model instead of treating the Baseline as one flat period. | The Baseline spans pre-COVID, COVID (2020–21), and the 2022–23 quit wave, which shift rates for reasons unrelated to segment. Without year controls, segment rate ratios would absorb those shifts. |
+| D21 | Separations occupational category | Recover the missing category (from 2024-06) with an Employment-derived lookup: (series, pay plan, grade) to majority category. The remainder becomes `Unknown`. | Section "Separations: occupational category missing": backtest agreement is 99.43% on known records, and the lookup recovers 96.8% of missing ones. |
 
 ## 4. Repository layout
 
@@ -151,7 +163,10 @@ Each stage ends with: a CHANGELOG entry, outputs listed below, and a short check
   - **Separation category:** Quit, Retirement (voluntary), Retirement (other/early), Transfer out, RIF, Termination/other
   - **Voluntary flag**
   - **Accession category:** New hire, Transfer in
-  - **Period** (D3)
+  - **Period** (D3, boundaries per D19)
+  - **Occupational category for separations** recovered via the D21 lookup
+  - **Salary** nulled outside D15 bounds; **pay-population flag** per D16
+  - **Event month** = effective month (D18), with a provisional flag for Jun–Aug 2026
 - Keep the code-to-category mappings in a SQL file or seed CSV, not buried in Python.
 
 ### Stage 04 — Validate (the showcase stage)
@@ -173,7 +188,7 @@ Build a star schema at month grain so the Power BI file stays small.
 
 ### Stage 06 — Model (Python)
 - **Tenure curve:** separation rate by length-of-service band. This is the segment-level answer to "when do people leave?"
-- **Rate model:** Poisson GLM of segment separations with offset log(average headcount). Predictors: length-of-service band, grade band, occupation category, age band, plus agency or agency-size controls. Check for overdispersion. Switch to negative binomial if needed. Report incidence rate ratios with 95% confidence intervals.
+- **Rate model:** Poisson GLM of segment separations with offset log(average headcount). Predictors: length-of-service band, grade band, occupation category, age band, plus agency or agency-size controls and fiscal-year fixed effects (D20). Government-wide population (D17). Check for overdispersion. Switch to negative binomial if needed. Report incidence rate ratios with 95% confidence intervals.
 - Fit separately for **voluntary** and **all** separations. Fit on the Baseline period, then compare against the Reshaping period.
 - **Pay and retention:** average salary of leavers vs. headcount within the same grade band and occupation category. This is descriptive, not causal; say so.
 - **Optional:** JOLTS benchmark comparing the computed federal quits rate with BLS figures.
