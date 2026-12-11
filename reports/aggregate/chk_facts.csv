@@ -1,0 +1,12 @@
+check_id,check_name,value,threshold,status,detail
+F01,D22 rows removed match Stage 04 duplicate counts (mismatched sub-agency-months),0.0,= 0,Pass,removed 13843 of expected 13843
+F02,Headcount = Employment rows - D22 removals (mismatched months),0.0,= 0,Pass,months 108; total headcount 233976343
+F03,"Salary sum = pay-population salary - D22 removals (max abs monthly diff, $)",0.0,< 1.0,Pass,Rounding only
+F04,Separations = Stage 04 effective-month counts (mismatched months),0.0,= 0,Pass,total 2270175
+F05,Accessions = Stage 04 effective-month counts (mismatched months),0.0,= 0,Pass,total 2292660
+F06,Fact keys missing from a dimension,0.0,= 0,Pass,All 22 fact-to-dimension relationships
+F07,Duplicate dimension keys,0.0,= 0,Pass,9 dimensions
+F08,"Stage 04 annual rates reproduced from facts, FY2018-FY2025 (max abs diff, points)",0.0,< 0.005,Pass,6 rates x 8 years vs sens_rates_fy
+F09,"Months covered: headcount 108, separations 107, accessions 107 (mismatches)",0.0,= 0,Pass,Sep 2017 lead-in month in headcount only
+F10a,Separations: excess exact duplicates in spike sub-agency-months (% of rows),0.251,none,Info,Upper bound if every spike were a duplicate submission; most are same-day cohorts or redaction background
+F10b,Accessions: excess exact duplicates in spike sub-agency-months (% of rows),1.731,none,Info,"Upper bound; hiring cohorts (same day, series, grade) look identical once redacted"

@@ -42,6 +42,11 @@ CREATE OR REPLACE MACRO age_band(bracket) AS CASE
     WHEN bracket = '65 OR MORE' THEN '65+'
     ELSE 'Unknown' END;
 
+-- Occupational category code, with every sentinel ('NO DATA REPORTED', 'INVALID',
+-- '*', NULL) mapped to 'U'. Same rule as the inline CASE in 03_04.
+CREATE OR REPLACE MACRO occ_cat_clean(code) AS CASE
+    WHEN code IN ('P', 'A', 'T', 'C', 'O', 'B') THEN code ELSE 'U' END;
+
 CREATE OR REPLACE MACRO occ_cat_label(code) AS CASE code
     WHEN 'P' THEN 'Professional' WHEN 'A' THEN 'Administrative'
     WHEN 'T' THEN 'Technical' WHEN 'C' THEN 'Clerical'
@@ -60,6 +65,17 @@ CREATE OR REPLACE MACRO schedule_group(ws) AS CASE
     WHEN ws LIKE '%SEASONAL%' THEN 'Seasonal'
     WHEN ws = 'INTERMITTENT' THEN 'Intermittent'
     WHEN ws LIKE 'PART-TIME%' OR ws LIKE 'PHASED%' OR ws = 'BAYLOR PLAN' THEN 'Part-time'
+    ELSE 'Unknown' END;
+
+-- Appointment type (D24): tenure group and work schedule collapsed into one
+-- 4-value attribute. Schedule wins: seasonal and intermittent staff move in and
+-- out of pay status whatever their tenure. Senior executives carry no tenure
+-- group but hold permanent appointments.
+CREATE OR REPLACE MACRO appointment_type(tenure_grp, schedule_grp, grade_bnd) AS CASE
+    WHEN schedule_grp IN ('Seasonal', 'Intermittent') THEN 'Seasonal / intermittent'
+    WHEN tenure_grp IN ('Career', 'Career-conditional')
+      OR grade_bnd = 'Senior (SES/SL/ST/EX)' THEN 'Permanent'
+    WHEN tenure_grp IN ('Term / provisional', 'Temporary / SES / other') THEN 'Term / temporary'
     ELSE 'Unknown' END;
 
 -- Salary cleaning (D15): NULL when redacted, unparseable, or outside $15k-$600k.

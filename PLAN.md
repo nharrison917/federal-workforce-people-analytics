@@ -1,7 +1,7 @@
 # PLAN.md — Federal Workforce People Analytics (OPM)
 
 Working title: **Federal Workforce People Analytics** (rename freely)
-Owner: Nick Harrison · Created: 2026-12-03 · Status: Stage 04 complete; Stage 05 next
+Owner: Nick Harrison · Created: 2026-12-03 · Status: Stage 05 complete; Stage 06 next
 
 ## 1. Purpose
 
@@ -96,6 +96,13 @@ Aon Compensation, EquipmentShare People Data Analyst):
 | D22 | Duplicate submissions | In Stage 05, keep one copy of each exact-duplicate Employment row in the five spike sub-agency-months only: DD34, DD01, DD06, ARXF (Jun 2026) and DD15 (May 2026). Removes 13,843 rows; the count is logged. Duplicates elsewhere stay. | Check I03: one-month spikes against a rolling 7-month median. Background duplicates (3.2% of rows) are distinct people with identical redacted profiles. About 165 of the removed rows are background copies (1.2%). |
 | D23 | Federal-wide hires (extends D4) | The federal-wide view excludes transfers in from hires, as it excludes transfers out from separations. The agency view includes both. | Check 4 and I16: transfers out outnumber transfers in 1.62:1, so mixing definitions makes federal-wide hire and separation rates inconsistent. |
 
+### Decided 2026-12-11 (Stage 05 build; evidence in `docs/data_notes.md`, Stage 05)
+
+| # | Decision | Outcome | Evidence |
+|---|---|---|---|
+| D24 | Fact grain | Plan grain (month × sub-agency × occupational category × grade band × length-of-service band × age band) plus one `appointment_type` attribute collapsing tenure group and work schedule: Permanent / Term or temporary / Seasonal or intermittent / Unknown. | Lets attrition be reported for the permanent workforce; expired-appointment terminations are concentrated in temporary and seasonal staff. Costs 7 MB (headcount table 32 MB) vs. 18 MB for both fields separately. |
+| D25 | Small-cell rule (revises Stage 05 plan) | No suppression in `data/processed/`. Instead, a reliability rule at the display layer: rate measures return blank when the average headcount in the current filter is under 30, and the Data Notes page states the rule. Counts are always shown. | The source is public at record level, so suppressing aggregates protects no one; suppression would break additivity and the reconciliation to Stage 04 totals. The real risk of small groups is noisy rates, which the threshold addresses. |
+
 ## 4. Repository layout
 
 ```
@@ -125,7 +132,8 @@ federal-workforce-people-analytics/
 │   ├── 04_02_integrity_checks.sql
 │   ├── 04_03_definition_sensitivity.sql
 │   ├── seeds/              # category maps, reconciliation annotations
-│   └── 05_01_fact_tables.sql
+│   ├── 05_01_fact_tables.sql
+│   └── 05_02_fact_checks.sql
 ├── tests/
 ├── powerbi/
 │   └── FederalWorkforce.pbip   (+ .SemanticModel/ and .Report/ folders)

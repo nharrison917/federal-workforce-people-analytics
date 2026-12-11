@@ -1,0 +1,67 @@
+
+--- exported tables (38.6 MB total)
+                  table    rows    mb
+         fact_headcount 9807432 31.92
+       fact_separations 1125898  3.98
+        fact_accessions  767937  2.69
+               dim_date     108  0.00
+             dim_agency     601  0.02
+dim_occupation_category       7  0.00
+         dim_grade_band       7  0.00
+           dim_los_band       7  0.00
+           dim_age_band       8  0.00
+   dim_appointment_type       4  0.00
+dim_separation_category       6  0.00
+ dim_accession_category       4  0.00
+
+--- fact checks
+check_id                                                                        check_name  value threshold status
+     F01   D22 rows removed match Stage 04 duplicate counts (mismatched sub-agency-months)  0.000       = 0   Pass
+     F02                    Headcount = Employment rows - D22 removals (mismatched months)  0.000       = 0   Pass
+     F03       Salary sum = pay-population salary - D22 removals (max abs monthly diff, $)  0.000     < 1.0   Pass
+     F04                 Separations = Stage 04 effective-month counts (mismatched months)  0.000       = 0   Pass
+     F05                  Accessions = Stage 04 effective-month counts (mismatched months)  0.000       = 0   Pass
+     F06                                                Fact keys missing from a dimension  0.000       = 0   Pass
+     F07                                                          Duplicate dimension keys  0.000       = 0   Pass
+     F08 Stage 04 annual rates reproduced from facts, FY2018-FY2025 (max abs diff, points)  0.000   < 0.005   Pass
+     F09       Months covered: headcount 108, separations 107, accessions 107 (mismatches)  0.000       = 0   Pass
+    F10a       Separations: excess exact duplicates in spike sub-agency-months (% of rows)  0.251      none   Info
+    F10b        Accessions: excess exact duplicates in spike sub-agency-months (% of rows)  1.731      none   Info
+
+--- annual rates from the facts (FY2026 = 11 months, annualized)
+  fy  sep_rate_agency_view  sep_rate_federal_wide  vol_rate  vol_rate_excl_drp  hire_rate_agency_view  hire_rate_federal_wide
+2018                 11.24                   9.96      6.72               6.72                  12.24                   11.52
+2019                 11.50                   9.83      6.88               6.88                  13.31                   12.37
+2020                 10.37                   8.89      6.09               6.09                  12.79                   12.05
+2021                 11.51                  10.09      7.19               7.19                  12.06                   11.21
+2022                 13.38                  11.16      8.47               8.47                  14.24                   11.68
+2023                 10.90                   9.04      6.64               6.64                  14.74                   13.90
+2024                  9.76                   8.30      6.01               6.01                  12.40                   11.71
+2025                 16.28                  15.56     11.55               7.27                   6.74                    6.46
+2026                 10.51                   9.98      7.46               6.18                   7.92                    7.76
+
+--- KPI reference values (Stage 07 DAX measures must reproduce these)
+                                            kpi                   scope      value
+                                      Headcount Aug 2026 (end of month) 2024832.00
+                                      Headcount Sep 2024 (end of month) 2313216.00
+                              Average headcount                  FY2024 2283963.00
+                                    Separations                  FY2024  222829.00
+                          Voluntary separations                  FY2024  137339.00
+                Voluntary separations excl. DRP                  FY2025  164732.00
+                                    Retirements                  FY2024   59417.00
+                                  Transfers out                  FY2024   33171.00
+       Separation rate, annual, agency view (%)                  FY2024       9.76
+      Separation rate, annual, federal-wide (%)                  FY2024       8.30
+          Voluntary separation rate, annual (%)                  FY2025      11.55
+Voluntary separation rate excl. DRP, annual (%)                  FY2025       7.27
+                   Separation rate, monthly (%)                Sep 2025       6.07
+                Separation rate, annualized (%)                Sep 2025      72.84
+                                     Accessions                  FY2024  283157.00
+                                      New hires                  FY2024  267442.00
+             Hire rate, annual, agency view (%)                  FY2024      12.40
+            Hire rate, annual, federal-wide (%)                  FY2024      11.71
+          Net change (accessions - separations)                  FY2025 -216322.00
+             Average salary, pay population ($)                Aug 2026  118090.00
+  Average salary of leavers, pay population ($)                  FY2024   86744.00
+Average salary of workforce, pay population ($)                  FY2024  110301.00
+            Leaver vs. workforce salary gap ($)                  FY2024  -23557.00

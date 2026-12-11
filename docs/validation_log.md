@@ -5,6 +5,7 @@ Stage 04 checks on the warehouse built in Stage 03. Every number here is reprodu
 ```
 python src/04_validate.py            # checks 1, 3, 4: SQL in sql/04_*.sql, outputs in reports/validation/
 python src/04b_external_reference.py # check 2: OPM published figures
+python src/05_aggregate.py            # Stage 05 fact checks (F01-F10)
 pytest                               # check 5
 ```
 
@@ -180,3 +181,28 @@ One real defect was found while writing these: `hc_missing` was NULL instead of 
 |---|---|---|
 | D22 | In Stage 05, keep one copy of each exact-duplicate row in the five spike sub-agency-months only (DD34, DD01, DD06, ARXF in Jun 2026; DD15 in May 2026). This removes 13,843 rows. Log the count. | Check I03. Background duplicates elsewhere are real people with identical redacted profiles and must stay. Deduplicating the spike months also removes about 165 legitimate background copies (1.2% of the removed rows), an acceptable error. |
 | D23 | The federal-wide view excludes transfers in from hires, as D4 excludes transfers out from separations. | Check 4 and I16. Without this the federal-wide hire and separation rates are inconsistent. |
+
+## Stage 05: fact table checks (2026-12-11)
+
+The Power BI tables in `data/processed/` must reproduce the warehouse and Stage 04 exactly. `sql/05_02_fact_checks.sql` → `reports/aggregate/chk_facts.csv`.
+
+| ID | Check | Value | Threshold | Status |
+|---|---|---|---|---|
+| F01 | D22 rows removed match the Stage 04 duplicate counts | 13,843 of 13,843 | all 5 sub-agency-months match | Pass |
+| F02 | Headcount = Employment rows − D22 removals, every month | 0 mismatched months | = 0 | Pass |
+| F03 | Salary sum = pay-population salary − D22 removals | max monthly difference $0.00 | < $1 | Pass |
+| F04 | Separations = Stage 04 effective-month counts, every month | 0 mismatched months (2,270,175 total) | = 0 | Pass |
+| F05 | Accessions = Stage 04 effective-month counts, every month | 0 mismatched months (2,292,660 total) | = 0 | Pass |
+| F06 | Fact keys missing from a dimension (22 relationships) | 0 | = 0 | Pass |
+| F07 | Duplicate dimension keys (9 dimensions) | 0 | = 0 | Pass |
+| F08 | Stage 04 annual rates reproduced from the facts, FY2018–FY2025 (6 rates) | max difference 0.00 points | < 0.005 | Pass |
+| F09 | Months covered (headcount 108, separations 107, accessions 107) | 0 mismatches | = 0 | Pass |
+| F10a | Separations: excess exact duplicates in spike sub-agency-months | 0.25% of rows | — | Info |
+| F10b | Accessions: excess exact duplicates in spike sub-agency-months | 1.73% of rows | — | Info |
+
+**F08 and FY2026.** FY2026 differs slightly from Stage 04 (separation rate 10.51% vs. 10.50%) because D22 removed the June and May 2026 duplicates, which lowers that year's average headcount. That difference is intended.
+
+**F10: duplicates in the event files.** Stage 04 checked Employment only. The same rolling-median spike test on Separations and Accessions finds spikes, but none behaves like a duplicate submission, so D22 stays limited to Employment (`reports/aggregate/chk_event_dup_spikes.csv`):
+- *Redaction background:* IRS Sep 2025 separations are 14.4% duplicates, against 13.7% in IRS Employment the same month.
+- *Same-day cohorts:* a group hired or separated on the same day in the same series and grade shares a service date, length of service, and age band, and looks identical once location and pay are redacted. IRS accessions run 46–71% duplicates in every hiring wave; State (ST00) and Air Force (AF0R) separations run ~60% every August. Employment snapshots don't show this, because people diverge over time.
+- *Upper bound:* if every spike were a true duplicate, it would be 0.25% of separations (most of it the IRS background above) and 1.7% of accessions. Neither changes a rate materially.
