@@ -83,6 +83,9 @@ CREATE OR REPLACE MACRO period_of(m) AS CASE
 
 CREATE OR REPLACE MACRO is_provisional(m) AS m >= DATE '2026-06-01';
 
+-- Federal fiscal year: FY2018 = Oct 2017 - Sep 2018.
+CREATE OR REPLACE MACRO fiscal_year(m) AS year(m + INTERVAL 3 MONTH);
+
 -- 'YYYYMM' text to first-of-month DATE
 CREATE OR REPLACE MACRO ym_to_date(s) AS try_strptime(s || '01', '%Y%m%d')::DATE;
 
