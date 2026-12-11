@@ -105,6 +105,39 @@ def test_occ_cat_clean(q, code, out):
     assert q(f"occ_cat_clean({arg})") == out
 
 
+# D26: current coding first, then the reported value, then the D21 fallback, then 'U'
+@pytest.mark.parametrize("current, reported, fallback, code, origin", [
+    ("C", "T", "T", "C", "Current coding (D26)"),       # re-coded series: current coding wins over reported
+    ("C", None, "T", "C", "Current coding (D26)"),      # blank reported (separations from 2024-06)
+    (None, "T", "C", "T", "Reported"),                  # combination no longer in use: keep what OPM reported
+    (None, "*", "A", "A", "Imputed (D21)"),             # sentinel reported, fallback available
+    (None, "NO DATA REPORTED", None, "U", "Unknown"),
+    (None, None, None, "U", "Unknown"),
+])
+def test_occ_cat_resolve(q, current, reported, fallback, code, origin):
+    args = ", ".join("NULL" if v is None else f"'{v}'" for v in (current, reported, fallback))
+    assert q(f"occ_cat_resolve({args})") == code
+    assert q(f"occ_cat_origin({args})") == origin
+
+
+def test_current_coding_lookup(con):
+    """lkp_occ_category_current: only months from May 2025, majority category per combination."""
+    import re
+    from conftest import ROOT
+    sql = (ROOT / "sql" / "03_03_lookups.sql").read_text(encoding="utf-8")
+    stmt = re.search(r"CREATE OR REPLACE TABLE lkp_occ_category_current AS.*?;", sql, re.S).group(0)
+    con.execute("""CREATE OR REPLACE TEMP TABLE raw_emp AS SELECT * FROM (VALUES
+        ('0303', 'GS', '05', 'T', '202409'), ('0303', 'GS', '05', 'T', '202409'), ('0303', 'GS', '05', 'T', '202409'),
+        ('0303', 'GS', '05', 'C', '202505'), ('0303', 'GS', '05', 'C', '202608'),
+        ('1101', 'GS', '12', 'A', '202505'), ('1101', 'GS', '12', 'C', '202505'), ('1101', 'GS', '12', 'C', '202506'),
+        ('0999', 'GS', '07', '*', '202601')
+    ) t(occupational_series_code, pay_plan_code, grade, occupational_category_code, snapshot_yyyymm)""")
+    con.execute(stmt)
+    got = dict(con.execute("SELECT series, occ_cat_code FROM lkp_occ_category_current").fetchall())
+    con.execute("DROP TABLE lkp_occ_category_current; DROP TABLE raw_emp")
+    assert got == {"0303": "C", "1101": "C"}   # old Sep 2024 rows ignored; sentinel-only combination absent
+
+
 @pytest.mark.parametrize("tenure, schedule, grade_band, out", [
     ("Career", "Full-time", "GS 09-12", "Permanent"),
     ("Career-conditional", "Part-time", "GS 01-08", "Permanent"),

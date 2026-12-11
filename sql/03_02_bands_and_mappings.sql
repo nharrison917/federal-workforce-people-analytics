@@ -47,6 +47,24 @@ CREATE OR REPLACE MACRO age_band(bracket) AS CASE
 CREATE OR REPLACE MACRO occ_cat_clean(code) AS CASE
     WHEN code IN ('P', 'A', 'T', 'C', 'O', 'B') THEN code ELSE 'U' END;
 
+-- D26: one occupational coding for every row and month. OPM re-coded about 690
+-- (series, pay plan, grade) combinations in Oct 2024 and series 1101 again in
+-- Mar-Apr 2025, so the reported field mixes two codings across the window.
+-- Priority: current coding (lkp_occ_category_current, May 2025 onward), then the
+-- reported value (combinations no longer in use), then the D21 all-months lookup
+-- (reported value blank), then 'U'.
+CREATE OR REPLACE MACRO occ_cat_resolve(current_code, reported, fallback) AS coalesce(
+    current_code,
+    CASE WHEN occ_cat_clean(reported) <> 'U' THEN reported END,
+    fallback,
+    'U');
+
+CREATE OR REPLACE MACRO occ_cat_origin(current_code, reported, fallback) AS CASE
+    WHEN current_code IS NOT NULL THEN 'Current coding (D26)'
+    WHEN occ_cat_clean(reported) <> 'U' THEN 'Reported'
+    WHEN fallback IS NOT NULL THEN 'Imputed (D21)'
+    ELSE 'Unknown' END;
+
 CREATE OR REPLACE MACRO occ_cat_label(code) AS CASE code
     WHEN 'P' THEN 'Professional' WHEN 'A' THEN 'Administrative'
     WHEN 'T' THEN 'Technical' WHEN 'C' THEN 'Clerical'

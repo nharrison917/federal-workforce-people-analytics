@@ -167,7 +167,7 @@ Build: `python src/03_build_warehouse.py` runs `sql/03_01` to `03_04` into `data
 - **Grade bands (Aug 2026):** GS 09-12 29.5%, Other pay plan 25.8%, GS 13-15 21.5%, GS 01-08 15.5%, Federal Wage System 7.3%, Senior 0.4%. "Other pay plan" (nursing, TSA, FAA, demonstration projects, ...) is large because those grades aren't comparable with GS.
 - **Salary statuses (D15):** OK 123.4M, Redacted 110.0M, Missing 0.5M, Below floor 21,601, Above ceiling 29, matching Stage 02 exactly.
 - **Pay population (D16):** 117 of 137 agency codes, 43.9% of employee-months, 1.49% residual redaction. The excluded 20 agencies are 82.7% redacted.
-- **D21 imputation:** separations with an imputed occupational category are 115K (2024), 303K (2025), and 97K (2026). Unknown remains 1–3% per year.
+- **D21 imputation:** separations with an imputed occupational category are 115K (2024), 303K (2025), and 97K (2026). Unknown remains 1–3% per year. *Since Stage 06, D21 is only the fallback: D26 assigns the current coding to every row.*
 - **Events effective before Oct 2017** (late-reported in window files): 2,709 separations and 573 accessions, kept in the tables with `in_window = false` and excluded from facts.
 - **DRP exits are coded as ordinary separation categories:** 67,904 quits, 53,230 voluntary retirements, and 18,253 early-out or other retirements carry `drp_indicator = Y`. **Voluntary attrition (D5) therefore includes DRP exits during Reshaping.** A "voluntary excluding DRP" measure is planned so the underlying quit and retirement rate stays visible.
 
@@ -185,13 +185,13 @@ Full results, methods, and status for every check are in `docs/validation_log.md
 
 ## Stage 05: Power BI tables (2026-12-11)
 
-Build: `python src/05_aggregate.py` (~30 s; needs the Stage 03 warehouse and Stage 04 tables). Output: 12 Parquet files in `data/processed/` (38.6 MB). Definitions: `docs/kpi_definitions.md`. Checks: `docs/validation_log.md`, Stage 05.
+Build: `python src/05_aggregate.py` (~30 s; needs the Stage 03 warehouse and Stage 04 tables). Output: 12 Parquet files in `data/processed/` (39.8 MB after D26; 38.6 MB as first built). Definitions: `docs/kpi_definitions.md`. Checks: `docs/validation_log.md`, Stage 05.
 
 **Star schema**
 
 | Table | Rows | Grain / content |
 |---|---|---|
-| `fact_headcount` | 9.8M | month × sub-agency × occupational category × grade band × length-of-service band × age band × appointment type → headcount, salary_sum, salary_n |
+| `fact_headcount` | 10.2M | month × sub-agency × occupational category × grade band × length-of-service band × age band × appointment type → headcount, salary_sum, salary_n |
 | `fact_separations` | 1.1M | the same keys × separation category × DRP flag → separations, salary_sum, salary_n |
 | `fact_accessions` | 0.8M | the same keys × accession category → accessions, salary_sum, salary_n |
 | `dim_date` | 108 | month, calendar and fiscal year, fiscal month, period, provisional and lead-in flags |
@@ -205,3 +205,10 @@ Build: `python src/05_aggregate.py` (~30 s; needs the Stage 03 warehouse and Sta
 - **Category flags live on the dimensions.** Voluntary, transfer, retirement, and new-hire flags are fully determined by the category, so they sit on the category dimensions and the facts stay narrow.
 - **D22 is applied without changing the warehouse.** The duplicate copies are identified in the raw rows (the same whole-row hash as Stage 04), converted to fact keys with the same rule macros, and subtracted from the aggregated cells. Stage 03–04 outputs stay exactly as validated.
 - **No small-cell suppression in the tables (D25).** The source is public at record level, and suppression would break totals. Small groups are handled in the report: rates are blank when average headcount is under 30.
+
+## Stage 06: model (2026-12-11)
+
+Method, results, and limitations: `docs/model_notes.md`. Two data findings from this stage change how the data should be read:
+
+- **OPM re-coded occupational categories twice (D26).** In Oct 2024, about 690 (series, pay plan, grade) combinations moved between categories, mostly Technical → Clerical (Clerical +140,690 and Technical −139,345 in one month). In Mar–Apr 2025, series 1101 moved Administrative → Clerical. Nobody changed jobs; only the labels changed. Combined with the D21 lookup, which carried the old coding into separations, this made FY2025+ clerical separation rates look roughly halved. **All tables now use the current OPM coding in every month** (`occ_cat_code`). OPM's value as filed is kept in `occ_cat_reported`, and `occ_cat_source` records which rule applied. Consequence: occupation figures for 2017–2024 won't match occupation tables OPM published at the time. Evidence: `docs/validation_log.md`, Stage 06.
+- **Separations with blank pay plan and grade from 2024:** 0.93% (2024), 2.89% (2025), 1.32% (2026), vs. ~0.01% before. They show as grade band Unknown in counts and are dropped from rate models, which need a matching headcount cell.

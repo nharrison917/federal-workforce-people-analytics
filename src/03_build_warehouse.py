@@ -69,9 +69,11 @@ def main() -> None:
                round(100 * count(*) / sum(count(*)) OVER (), 1) pct,
                round(100 * avg((salary_status = 'Redacted')::INT), 2) pct_salary_redacted
         FROM emp GROUP BY 1""")
-    out("separations: occupational category source (D21), by year", """
-        SELECT year(event_month) yr, occ_cat_source, count(*) n FROM sep
-        WHERE event_month >= DATE '2024-01-01' GROUP BY ALL ORDER BY 1, 2""")
+    out("occupational category source (D21, D26), by year", """
+        SELECT 'separations' tbl, year(event_month) yr, occ_cat_source, count(*) n FROM sep
+        WHERE event_month >= DATE '2024-01-01' GROUP BY ALL
+        UNION ALL SELECT 'employment', year(month), occ_cat_source, count(*) FROM emp GROUP BY ALL
+        ORDER BY 1, 2, 3""")
     out("separations: group mapping (in window)", """
         SELECT sep_group, is_voluntary, is_transfer_out, count(*) n, count_if(is_drp) drp
         FROM sep WHERE in_window GROUP BY ALL ORDER BY n DESC""")

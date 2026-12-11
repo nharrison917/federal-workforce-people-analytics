@@ -1,6 +1,10 @@
 -- Stage 03.04: slim, typed, analysis-ready tables (one row per person-month or
 -- per personnel action). Materialized rather than left as views because the raw
 -- Parquet is all-string and ~7.6 GB; Stages 04-06 query these repeatedly.
+--
+-- Occupational category (D26): occ_cat_code is harmonized to the current OPM
+-- coding in every month and table; occ_cat_reported keeps OPM's value as filed;
+-- occ_cat_source says which rule supplied occ_cat_code (see occ_cat_resolve).
 
 -- Employment: one row per employee per monthly snapshot.
 CREATE OR REPLACE TABLE emp AS
@@ -8,8 +12,9 @@ SELECT
     ym_to_date(e.snapshot_yyyymm)                         AS month,
     e.agency_code,
     e.agency_subelement_code,
-    CASE WHEN e.occupational_category_code IN ('P','A','T','C','O','B')
-         THEN e.occupational_category_code ELSE 'U' END   AS occ_cat_code,
+    occ_cat_resolve(c.occ_cat_code, e.occupational_category_code, l.occ_cat_code) AS occ_cat_code,
+    occ_cat_origin(c.occ_cat_code, e.occupational_category_code, l.occ_cat_code)  AS occ_cat_source,
+    occ_cat_clean(e.occupational_category_code)        AS occ_cat_reported,
     e.occupational_series_code                            AS series,
     e.pay_plan_code,
     e.grade,
@@ -25,6 +30,10 @@ SELECT
     coalesce(p.in_pay_population, false)                  AS in_pay_population,
     period_of(month)                                      AS period
 FROM raw_emp e
+LEFT JOIN lkp_occ_category_current c
+       ON e.occupational_series_code = c.series AND e.pay_plan_code = c.pay_plan_code AND e.grade = c.grade
+LEFT JOIN lkp_occ_category l
+       ON e.occupational_series_code = l.series AND e.pay_plan_code = l.pay_plan_code AND e.grade = l.grade
 LEFT JOIN lkp_pay_agencies p USING (agency_code);
 
 -- Separations: one row per separation action. event_month = effective month (D18).
@@ -34,12 +43,9 @@ SELECT
     ym_to_date(regexp_extract(s.filename, '_(\d{6})_', 1)) AS file_month,
     s.agency_code,
     s.agency_subelement_code,
-    CASE WHEN s.occupational_category_code IN ('P','A','T','C','O','B') THEN s.occupational_category_code
-         WHEN l.occ_cat_code IS NOT NULL THEN l.occ_cat_code
-         ELSE 'U' END                                     AS occ_cat_code,
-    CASE WHEN s.occupational_category_code IN ('P','A','T','C','O','B') THEN 'Reported'
-         WHEN l.occ_cat_code IS NOT NULL THEN 'Imputed (D21)'
-         ELSE 'Unknown' END                               AS occ_cat_source,
+    occ_cat_resolve(c.occ_cat_code, s.occupational_category_code, l.occ_cat_code) AS occ_cat_code,
+    occ_cat_origin(c.occ_cat_code, s.occupational_category_code, l.occ_cat_code)  AS occ_cat_source,
+    occ_cat_clean(s.occupational_category_code)        AS occ_cat_reported,
     s.occupational_series_code                            AS series,
     s.pay_plan_code,
     s.grade,
@@ -63,10 +69,10 @@ SELECT
     in_window(event_month)                                AS in_window
 FROM raw_sep s
 LEFT JOIN map_separation_category m USING (separation_category_code)
+LEFT JOIN lkp_occ_category_current c
+       ON s.occupational_series_code = c.series AND s.pay_plan_code = c.pay_plan_code AND s.grade = c.grade
 LEFT JOIN lkp_occ_category l
-       ON s.occupational_series_code = l.series
-      AND s.pay_plan_code = l.pay_plan_code
-      AND s.grade = l.grade
+       ON s.occupational_series_code = l.series AND s.pay_plan_code = l.pay_plan_code AND s.grade = l.grade
 LEFT JOIN lkp_pay_agencies p USING (agency_code);
 
 -- Accessions: one row per accession action. event_month = effective month (D18).
@@ -76,8 +82,9 @@ SELECT
     ym_to_date(regexp_extract(a.filename, '_(\d{6})_', 1)) AS file_month,
     a.agency_code,
     a.agency_subelement_code,
-    CASE WHEN a.occupational_category_code IN ('P','A','T','C','O','B')
-         THEN a.occupational_category_code ELSE 'U' END   AS occ_cat_code,
+    occ_cat_resolve(c.occ_cat_code, a.occupational_category_code, l.occ_cat_code) AS occ_cat_code,
+    occ_cat_origin(c.occ_cat_code, a.occupational_category_code, l.occ_cat_code)  AS occ_cat_source,
+    occ_cat_clean(a.occupational_category_code)        AS occ_cat_reported,
     a.occupational_series_code                            AS series,
     a.pay_plan_code,
     a.grade,
@@ -100,4 +107,8 @@ SELECT
     in_window(event_month)                                AS in_window
 FROM raw_acc a
 LEFT JOIN map_accession_category m USING (accession_category_code)
+LEFT JOIN lkp_occ_category_current c
+       ON a.occupational_series_code = c.series AND a.pay_plan_code = c.pay_plan_code AND a.grade = c.grade
+LEFT JOIN lkp_occ_category l
+       ON a.occupational_series_code = l.series AND a.pay_plan_code = l.pay_plan_code AND a.grade = l.grade
 LEFT JOIN lkp_pay_agencies p USING (agency_code);

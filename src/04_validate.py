@@ -49,7 +49,7 @@ def main() -> None:
     print(f"=== SQL complete in {time.time() - t0:.0f}s", flush=True)
 
     for name in EXPORTS:
-        con.sql(f"SELECT * FROM {name}").df().to_csv(OUT / f"{name}.csv", index=False)
+        con.sql(f"SELECT * FROM {name} ORDER BY ALL").df().to_csv(OUT / f"{name}.csv", index=False)  # stable diffs
     print(f"=== exported {len(EXPORTS)} tables to reports/validation/", flush=True)
 
     lines = []

@@ -1,0 +1,30 @@
+{
+  "model": "nb_voluntary_reshaping",
+  "formula": "sep_vol ~ C(los_band, Treatment('6-10')) + C(grade_band, Treatment('GS 09-12')) + C(occ_cat_code, Treatment('A')) + C(age_band, Treatment('40-49')) + C(appointment_type, Treatment('Permanent')) + C(agency, Treatment('VA'))",
+  "family": "NegativeBinomial (NB2), alpha by maximum likelihood",
+  "exposure": "person-years (sum of month-end headcount / 12)",
+  "cov_type": "cluster-robust by agency_code",
+  "n_clusters": 131,
+  "n_cells": 36077,
+  "events": 312772,
+  "person_years": 2881947.4,
+  "converged": true,
+  "alpha": 0.4068,
+  "poisson_pearson_dispersion": 4.96,
+  "cameron_trivedi_alpha": 0.1635,
+  "cameron_trivedi_t": 36.2,
+  "nb_pearson_dispersion": 2.02,
+  "aic_poisson": 177301,
+  "aic_nb": 115950,
+  "reference_levels": {
+    "los_band": "6-10",
+    "grade_band": "GS 09-12",
+    "occ_cat_code": "A",
+    "age_band": "40-49",
+    "appointment_type": "Permanent",
+    "agency": "VA"
+  },
+  "seconds": 6,
+  "outcome": "Voluntary separations (quits + voluntary retirements)",
+  "period": "Reshaping"
+}
