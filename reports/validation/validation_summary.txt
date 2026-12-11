@@ -1,0 +1,105 @@
+
+--- 1. flow reconciliation, government-wide (months from Nov 2017)
+   period  n_months  mae_effective  mae_file  mae_lag_model  mae_effective_pct_of_hc  cumulative_gap
+ Baseline        86         3648.0    3716.0         2728.0                    0.169        -51923.0
+Reshaping        16        20418.0   17812.0         8617.0                    0.931        -12519.0
+    After         4         7403.0    7797.0         7637.0                    0.365        -12945.0
+
+--- 1. cumulative gap vs. flows, whole window
+ cumulative_gap  separations  accessions  gap_pct_of_separations
+       -85400.0    2270175.0   2292660.0                   -3.76
+
+--- 1. agency-months within tolerance (agencies with >= 1,000 staff)
+   period  agency_months  pct_within_0_5pct  pct_within_1pct  pct_within_1pct_either_basis
+ Baseline           3487               75.5             90.9                          93.7
+Reshaping            615               55.3             68.5                          86.2
+    After            144               80.6             91.7                          91.7
+
+--- 1. flagged agency-months by mechanism (|gap| > 100 and > 1% of headcount)
+                             mechanism  agency_months  abs_gap  pct_of_flagged_gap
+             Month-end effective dates            123 245673.0                37.5
+                           Unexplained            118 109938.0                16.8
+          Non-pay status (school year)             17  73225.0                11.2
+                     Rescinded actions             10  55592.0                 8.5
+               Seasonal non-pay status             28  45494.0                 6.9
+                    Partial submission              5  41366.0                 6.3
+             Reverses within one month             41  31590.0                 4.8
+Reorganization without matching action              3  27070.0                 4.1
+                  Duplicate submission              3  22811.0                 3.5
+                    Missing submission              6   2057.0                 0.3
+
+--- 1. largest unexplained agency-months
+agency_code   month  hc_prev   gap  gap_pct
+         HE 2020-05    84086 -3841    -4.57
+         TR 2026-01    89881 -3378    -3.76
+         HS 2022-01   212484 -2467    -1.16
+         IN 2025-12    58481  2376     4.06
+         HE 2019-05    82107 -2345    -2.86
+         DD 2025-05   157496 -2231    -1.42
+         AR 2026-08   186285 -2224    -1.19
+         AG 2020-06    88421  2125     2.40
+         AG 2021-06    90897  2083     2.29
+         AG 2022-01    85417 -2005    -2.35
+
+--- 3. integrity checks
+check_id                                            check_name     value    threshold status
+    I01a                            Row count matches manifest     0.000          = 0   Pass
+    I01b                            Row count matches manifest     0.000          = 0   Pass
+    I01c                            Row count matches manifest     0.000          = 0   Pass
+     I02          Exact-duplicate rows, background (% of rows)     3.210         none   Info
+     I03                  Duplicate spikes (sub-agency-months)     5.000          = 0   Flag
+     I04                            Negative length of service     7.000          = 0   Flag
+     I05                       Length of service over 60 years  7184.000         none   Info
+     I06            Length of service exceeds working-age span   726.000 < 23399.0186   Pass
+    I07a                       Salary below D15 floor (nulled) 21601.000         none   Info
+    I07b                     Salary above D15 ceiling (nulled)    29.000         none   Info
+    I07c                           Salary nulled by D15 bounds 35549.000         none   Info
+     I08           Agency missing from a month inside its span    16.000          = 0   Flag
+     I09        Government-wide headcount move > 1% in a month     4.000         none   Info
+     I10                  Event effective after its file month     0.000          = 0   Pass
+     I11                     Event effective before the window  3282.000         none   Info
+     I12                               Unmapped category codes     0.000          = 0   Pass
+     I13 Data after Aug 2026 (OPM-flagged Sep/Oct 2026 issues)     0.000          = 0   Pass
+     I14          D21 lookup agrees with reported category (%)    99.430      >= 99.0   Pass
+     I15           Largest Unknown share among band fields (%)     0.064        < 0.1   Pass
+     I16       Transfers out per transfer in (government-wide)     1.620  known issue   Flag
+
+--- 3. duplicate spikes
+    ym  sub  n_rows  dup_rows  excess_dups
+202606 DD34   19172      9050       8918.0
+202606 DD01    4998      2458       2428.0
+202606 DD06    1985       859        859.0
+202606 ARXF    1647       815        815.0
+202605 DD15    1318       661        658.0
+
+--- 4. definition sensitivity by fiscal year (annualized %, FY2026 = 11 months)
+  fy  n_months    avg_hc  sep_rate_agency_view  sep_rate_federal_wide  d4_diff_pts  vol_rate  vol_rate_excl_drp  sep_rate_file_basis  d18_diff_pts  hire_rate_agency_view  hire_rate_federal_wide
+2018        12 2088605.0                 11.24                   9.96         1.28      6.72               6.72                11.30          0.06                  12.24                   11.52
+2019        12 2109597.0                 11.50                   9.83         1.67      6.88               6.88                11.45         -0.05                  13.31                   12.37
+2020        12 2147292.0                 10.37                   8.89         1.48      6.09               6.09                10.29         -0.08                  12.79                   12.05
+2021        12 2178785.0                 11.51                  10.09         1.42      7.19               7.19                11.64          0.13                  12.06                   11.21
+2022        12 2168699.0                 13.38                  11.16         2.22      8.47               8.47                12.79         -0.59                  14.24                   11.68
+2023        12 2208635.0                 10.90                   9.04         1.86      6.64               6.64                11.27          0.37                  14.74                   13.90
+2024        12 2283963.0                  9.76                   8.30         1.46      6.01               6.01                 9.95          0.19                  12.40                   11.71
+2025        12 2267084.0                 16.28                  15.56         0.72     11.55               7.27                15.54         -0.74                   6.74                    6.46
+2026        11 2042774.0                 10.50                   9.98         0.52      7.46               6.17                11.48          0.98                   7.91                    7.76
+
+--- 4. agency ranking under D4 (agencies with >= 1,000 staff)
+  fy  agencies  rank_corr  max_rank_shift  mean_rank_shift
+2024        40      0.792              19              5.4
+2025        40      0.996               3              0.7
+
+--- 4. largest D4 rank shifts, FY2024
+agency_code                             agency   avg_hc  transfer_share_pct  rate_agency_view  rate_federal_wide  rank_agency_view  rank_federal_wide
+         OM     OFFICE OF PERSONNEL MANAGEMENT   2923.0                44.1              9.00               5.03                18                 37
+         ED            DEPARTMENT OF EDUCATION   4233.0                34.1              8.74               5.76                20                 36
+         FQ COURT SERVICES AND OFFENDR SUPERVS   1025.0                40.7              8.39               4.97                22                 38
+         HU DEPARTMENT OF HOUSING AND URBAN DE   8795.0                31.3              8.47               5.82                21                 34
+         TD       DEPARTMENT OF TRANSPORTATION  56072.0                11.5              7.15               6.33                37                 24
+         VA     DEPARTMENT OF VETERANS AFFAIRS 482564.0                 6.3              7.97               7.46                28                 16
+
+--- E4. our figures for the manual Table Builder check
+  month  employment  separations_effective_month  separations_file_month  accessions_effective_month  accessions_file_month
+2024-09   2313216.0                      20207.0                 20311.0                     21063.0                20888.0
+2025-09   2190219.0                     132949.0                120540.0                     12259.0                11632.0
+2026-03   2023318.0                      14049.0                 21531.0                     10895.0                14204.0

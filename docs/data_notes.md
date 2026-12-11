@@ -133,7 +133,7 @@ Row counts for all 1,277 versions (current and superseded) of every file in the 
 
 - **The hypothesis in the Stage 01 notes was wrong.** Revisions *shrink* recent Accessions and Separations files instead of filling them in. The most likely explanation is cancelled or corrected personnel actions being removed. It's unconfirmed, and the October 2025 peak coincides with the Oct–Nov 2025 shutdown and agency reorganizations.
 - Late-reported actions don't show up as revisions. They arrive in **later months' files** (section F). The two effects pull in opposite directions for unrevised months: late reports are still missing (undercount) and records that later get cancelled haven't been removed yet (overcount).
-- Employment snapshots don't change across versions, except June 2026, where v1 was ~4% short (likely a missing agency payroll submission, similar to OPM's flagged Oct 2026 USDA gap).
+- Employment snapshots don't change across versions, except June 2026, where v1 was ~4% short (likely a missing agency payroll submission, similar to OPM's flagged Oct 2026 USDA gap). **Corrected in Stage 04:** the current version (v3) over-corrects and repeats ~13K records in four DoD and Army sub-agencies.
 - Baseline-period data (2017–2023) is effectively frozen. All revision activity is in 2024 onward.
 - **Consequence:** always use current versions (the downloader does). Treat the latest months (Jun–Aug 2026, including the unrevised v1 for Aug 2026) as provisional. Version differences are a candidate explanation for gaps against OPM's published dashboard figures in Stage 04.
 
@@ -170,3 +170,16 @@ Build: `python src/03_build_warehouse.py` runs `sql/03_01` to `03_04` into `data
 - **D21 imputation:** separations with an imputed occupational category are 115K (2024), 303K (2025), and 97K (2026). Unknown remains 1–3% per year.
 - **Events effective before Oct 2017** (late-reported in window files): 2,709 separations and 573 accessions, kept in the tables with `in_window = false` and excluded from facts.
 - **DRP exits are coded as ordinary separation categories:** 67,904 quits, 53,230 voluntary retirements, and 18,253 early-out or other retirements carry `drp_indicator = Y`. **Voluntary attrition (D5) therefore includes DRP exits during Reshaping.** A "voluntary excluding DRP" measure is planned so the underlying quit and retirement rate stays visible.
+
+## Stage 04: validation (2026-12-08)
+
+Full results, methods, and status for every check are in `docs/validation_log.md`. Outputs are in `reports/validation/`. Facts that change how the data should be read:
+
+- **Headcount and flows reconcile closely in normal months.** The government-wide mean monthly gap is 0.17% of headcount in Baseline. Over the whole window, headcount falls 85K more than recorded flows explain (3.8% of separations).
+- **Month-end effective dates are the largest source of gaps.** Someone separating on the last day of a month (Dec 31 retirements, Sep 30 DRP exits) is still in that month's end-of-month snapshot. Counting separations by effective month (D18) therefore puts the separation one month before the headcount drop. The Sep 2025 DRP wave shows as +92K then −81K gaps.
+- **Not every headcount change is a personnel action:** school-year and seasonal staff move in and out of non-pay status (DoD Education Activity, IRS, Forest Service, Park Service), cancelled actions disappear from later file versions (Feb–Mar 2025), and one reorganization was recorded on one side only (Army Medical Command → DoD, Jul–Sep 2022).
+- **Reporting artifacts exist in the snapshots:** partial submissions (HHS Oct–Dec 2020, DoD Sep 2025), 16 small-agency missing months (mostly Apr 2025), and a **duplicate submission in June 2026** (~13K excess rows in DD34, DD01, DD06, ARXF). Fixed in Stage 05 (D22).
+- **Exact-duplicate rows are normal in redacted agencies** (3.2% of employee-months), because redaction blanks the fields that tell people apart. Duplicate detection must look for one-month spikes, not duplicates as such.
+- **Transfers don't pair up:** 1.62 transfers out per transfer in, probably transfers to employers outside FWD coverage. Federal-wide rates exclude transfers on both sides (D23).
+- **OPM's published figures:** headcount matches our row count exactly (Oct 2026 headline and three Table Builder months). Table Builder counts separations and accessions by effective date (supports D18) and agrees with ours within 0.32%; the remainder is late reports in Sep/Oct 2026 files. OPM's "−259,397 since January 20, 2025" is a net-flow figure. The snapshot decline over the same period is ~284K.
+
