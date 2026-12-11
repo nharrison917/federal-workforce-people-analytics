@@ -108,7 +108,7 @@ def main() -> None:
     checks = con.sql("SELECT * FROM chk_facts").df()
     checks.to_csv(OUT / "chk_facts.csv", index=False)
     out("fact checks", checks[["check_id", "check_name", "value", "threshold", "status"]])
-    con.sql("SELECT * FROM chk_event_dup_spikes").df().to_csv(OUT / "chk_event_dup_spikes.csv", index=False)
+    con.sql("SELECT * FROM chk_event_dup_spikes ORDER BY ALL").df().to_csv(OUT / "chk_event_dup_spikes.csv", index=False)
     rates = con.sql("SELECT * FROM chk_fact_rates_fy").df()
     rates.to_csv(OUT / "fact_rates_fy.csv", index=False)
     out("annual rates from the facts (FY2026 = 11 months, annualized)", rates)
