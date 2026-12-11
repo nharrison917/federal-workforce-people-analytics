@@ -58,10 +58,22 @@ CREATE OR REPLACE TABLE chk_results AS
 WITH
 manifest_rows AS (SELECT dataset, sum(rows::BIGINT) AS n FROM manifest GROUP BY 1),
 d21 AS (
-    SELECT count(*) AS n, count_if(s.occ_cat_code = l.occ_cat_code) AS agree
+    SELECT count(*) AS n, count_if(s.occ_cat_reported = l.occ_cat_code) AS agree
     FROM sep s
     JOIN lkp_occ_category l ON s.series = l.series AND s.pay_plan_code = l.pay_plan_code AND s.grade = l.grade
-    WHERE s.occ_cat_source = 'Reported'
+    WHERE s.occ_cat_reported <> 'U'
+),
+-- D26: harmonized headcount by occupational category around OPM's two re-codings
+occ_steps AS (
+    SELECT month, occ_cat_code AS cat, count(*) AS hc_harmonized FROM emp
+    WHERE month IN (DATE '2024-09-01', DATE '2024-10-01', DATE '2025-03-01', DATE '2025-04-01') GROUP BY ALL
+),
+occ_step AS (
+    SELECT max(abs(100.0 * (b.hc_harmonized - a.hc_harmonized) / a.hc_harmonized)) AS max_pct
+    FROM occ_steps a JOIN occ_steps b ON a.cat = b.cat
+     AND ((a.month = DATE '2024-09-01' AND b.month = DATE '2024-10-01')
+       OR (a.month = DATE '2025-03-01' AND b.month = DATE '2025-04-01'))
+    WHERE a.cat IN ('A', 'T', 'C')
 ),
 checks (check_id, check_name, dataset, value, rule, lim, detail) AS (
     SELECT 'I01a', 'Row count matches manifest', 'Employment',
@@ -78,7 +90,7 @@ checks (check_id, check_name, dataset, value, rule, lim, detail) AS (
            'info', NULL, 'Concentrated in redacted sub-agencies, where redaction blanks distinguishing fields'
     UNION ALL SELECT 'I03', 'Duplicate spikes (sub-agency-months)', 'Employment',
            (SELECT count(*) FROM chk_dup_spikes), 'eq0', NULL,
-           (SELECT coalesce(string_agg(sub || ' ' || ym || ' (+' || excess_dups::BIGINT || ' rows)', '; '), '') FROM chk_dup_spikes)
+           (SELECT coalesce(string_agg(sub || ' ' || ym || ' (+' || excess_dups::BIGINT || ' rows)', '; ' ORDER BY ym, sub), '') FROM chk_dup_spikes)
     UNION ALL SELECT 'I04', 'Negative length of service', 'All',
            (SELECT count_if(los_years < 0) FROM emp) + (SELECT count_if(los_years < 0) FROM sep)
              + (SELECT count_if(los_years < 0) FROM acc),
@@ -98,11 +110,11 @@ checks (check_id, check_name, dataset, value, rule, lim, detail) AS (
            'info', NULL, 'Below floor or above ceiling'
     UNION ALL SELECT 'I08', 'Agency missing from a month inside its span', 'Employment',
            (SELECT count(*) FROM rec_flow_agency WHERE hc_missing), 'eq0', NULL,
-           (SELECT coalesce(string_agg(agency_code || ' ' || strftime(month, '%Y-%m'), '; '), '')
+           (SELECT coalesce(string_agg(agency_code || ' ' || strftime(month, '%Y-%m'), '; ' ORDER BY agency_code, month), '')
               FROM rec_flow_agency WHERE hc_missing)
     UNION ALL SELECT 'I09', 'Government-wide headcount move > 1% in a month', 'Employment',
            (SELECT count(*) FROM chk_hc_jumps), 'info', NULL,
-           (SELECT coalesce(string_agg(strftime(month, '%Y-%m') || ' ' || change_pct || '%', '; '), '') FROM chk_hc_jumps)
+           (SELECT coalesce(string_agg(strftime(month, '%Y-%m') || ' ' || change_pct || '%', '; ' ORDER BY month), '') FROM chk_hc_jumps)
     UNION ALL SELECT 'I10', 'Event effective after its file month', 'Separations + Accessions',
            (SELECT count_if(event_month > file_month) FROM sep) + (SELECT count_if(event_month > file_month) FROM acc),
            'eq0', NULL, 'Future-dated actions'
@@ -126,6 +138,12 @@ checks (check_id, check_name, dataset, value, rule, lim, detail) AS (
     UNION ALL SELECT 'I16', 'Transfers out per transfer in (government-wide)', 'Separations + Accessions',
            (SELECT round(sum(sep_transfer_out) / sum(acc_transfer_in), 2) FROM rec_flow_govt WHERE month >= DATE '2017-10-01'),
            'flag', NULL, 'Should be ~1 if FWD covered every destination agency; see validation_log'
+    UNION ALL SELECT 'I17', 'Rows re-coded to the current occupational coding (D26, %)', 'Employment',
+           (SELECT round(100.0 * count_if(occ_cat_reported <> 'U' AND occ_cat_code <> occ_cat_reported) / count(*), 2) FROM emp),
+           'info', NULL, 'Reported category differs from the current coding; almost all before Oct 2024'
+    UNION ALL SELECT 'I18', 'Largest A/T/C headcount step at the OPM re-codings (%)', 'Employment',
+           (SELECT round(max_pct, 2) FROM occ_step), 'lt', 2,
+           'Sep-Oct 2024 and Mar-Apr 2025 month-on-month change after D26; as reported, Clerical rose 141%'
 )
 SELECT check_id, check_name, dataset, value,
        CASE rule WHEN 'eq0' THEN '= 0' WHEN 'lt' THEN '< ' || lim WHEN 'ge' THEN '>= ' || lim
