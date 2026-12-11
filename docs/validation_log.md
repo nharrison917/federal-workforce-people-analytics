@@ -6,6 +6,7 @@ Stage 04 checks on the warehouse built in Stage 03. Every number here is reprodu
 python src/04_validate.py            # checks 1, 3, 4: SQL in sql/04_*.sql, outputs in reports/validation/
 python src/04b_external_reference.py # check 2: OPM published figures
 python src/05_aggregate.py            # Stage 05 fact checks (F01-F10)
+python src/06_model.py                # Stage 06 model (see docs/model_notes.md)
 pytest                               # check 5
 ```
 
@@ -17,7 +18,7 @@ Status key: **Pass** = meets its threshold. **Explained** = a gap or flag whose 
 |---|---|---|---|---|---|
 | 1 | Flow reconciliation | headcount(t) vs. headcount(t−1) + accessions(t) − separations(t), per agency and month, on three event bases | Government-wide mean monthly gap 0.17% of headcount in Baseline; 83% of large agency-month gaps traced to a mechanism | Partly explained | Mechanisms documented; Sep/Oct 2025 timing noted for the report; D22 |
 | 2 | External reconciliation | Reproduce figures published on data.opm.gov and its Table Builder | Headcount exact (4 months); monthly separations and accessions within 0.32%; DRP takers +0.13%; "change since Jan 20, 2025" within 2.0% | Pass | Table Builder confirms effective-date attribution (D18) |
-| 3 | Integrity | 20 checks: row counts, duplicates, impossible values, missing agencies, dates, mappings, window | 11 Pass, 5 Info, 4 Flag, all explained | Explained | Jun 2026 duplicates: D22 |
+| 3 | Integrity | 22 checks: row counts, duplicates, impossible values, missing agencies, dates, mappings, window, occupational coding | 10 Pass, 8 Info, 4 Flag, all explained (I17–I18 added in Stage 06; the earlier "11 Pass, 5 Info" was a miscount of 9 Pass, 7 Info) | Explained | Jun 2026 duplicates: D22 |
 | 4 | Definition sensitivity | Rates under D4 (transfers), D5 (DRP), D18 (basis) | Transfers move the government-wide rate 0.5–2.2 points but reorder agencies a lot; DRP adds 4.3 points to FY2025 voluntary attrition | Explained | Agency pages must state the definition; report voluntary with and without DRP |
 | 5 | Tests | pytest on synthetic data, running the real SQL | 104 passed (18 new reconciliation, 5 new fiscal-year) | Pass | — |
 
@@ -126,8 +127,10 @@ E3 is a finding in itself. The snapshot headcount fell by **283,983** from Jan 2
 | I12 | Unmapped category codes | 0 | = 0 | Pass | |
 | I13 | Data after Aug 2026 (OPM-flagged Sep 2026 DoW and Oct 2026 USDA issues) | 0 | = 0 | Pass | Window ends Aug 2026 (D2) |
 | I14 | D21 lookup agreement with reported category | 99.43% | ≥ 99% | Pass | |
-| I15 | Largest Unknown share among band fields | 0.064% | < 0.1% | Pass | Occupational category |
+| I15 | Largest Unknown share among band fields | 0.060% | < 0.1% | Pass | Occupational category (0.064% before D26) |
 | I16 | Transfers out per transfer in | 1.62 | known issue | **Flag → Partly explained** | See below |
+| I17 | Rows re-coded to the current occupational coding (D26) | 6.4% of employee-months | — | Info | Added in Stage 06. Separations 6.6%, accessions 5.6%; 0% from May 2025 |
+| I18 | Largest Administrative/Technical/Clerical headcount step at the OPM re-codings | 1.21% | < 2% | Pass | Added in Stage 06. Sep→Oct 2024 and Mar→Apr 2025; as reported, Clerical rose 141% |
 
 **Duplicates (I02, I03).** There is no person ID, so a duplicate means an identical row across all 64 columns (hashed). About 3.2% of employee-months have an identical twin, concentrated in heavily redacted sub-agencies (IRS, CBP, ICE, DOJ components), where redaction blanks the pay, location, and other fields that would tell people apart. That background also drifts with headcount (IRS: 12–15% of rows). A duplicate *submission* is a one-month jump, so each sub-agency-month is compared with the median of the seven months centred on it. Spikes are ≥ 500 excess rows and ≥ 5% of that month's rows. Five qualify:
 
@@ -206,3 +209,28 @@ The Power BI tables in `data/processed/` must reproduce the warehouse and Stage 
 - *Redaction background:* IRS Sep 2025 separations are 14.4% duplicates, against 13.7% in IRS Employment the same month.
 - *Same-day cohorts:* a group hired or separated on the same day in the same series and grade shares a service date, length of service, and age band, and looks identical once location and pay are redacted. IRS accessions run 46–71% duplicates in every hiring wave; State (ST00) and Air Force (AF0R) separations run ~60% every August. Employment snapshots don't show this, because people diverge over time.
 - *Upper bound:* if every spike were a true duplicate, it would be 0.25% of separations (most of it the IRS background above) and 1.7% of accessions. Neither changes a rate materially.
+
+## Stage 06: occupational coding check (2026-12-11)
+
+**Finding.** The first Stage 06 model run showed Reshaping clerical exits at 0.79× what Baseline patterns predicted, when nearly every other group ran at about 2×. Tracing it:
+- Clerical headcount jumps from 99,345 (Sep 2024) to 240,035 (Oct 2024), while Technical falls from 363,890 to 224,545. That's a mirror image, so people are moving between categories, not joining or leaving.
+- Comparing category by (series, pay plan, grade) month to month across all 108 months finds exactly **two OPM re-codings**:
+  - **Oct 2024:** 694 combinations, 154,510 employee-months. Mostly Technical → Clerical: 1802 Compliance Inspection and Support, 0303 Miscellaneous Clerk and Assistant, 0592 Tax Examining, 0203, 2005, 0503, and others. Also 1001 and 2001 Administrative → Clerical.
+  - **Mar–Apr 2025:** series 1101 General Business and Industry, Administrative → Clerical (~33K).
+- Nothing else in Oct 2017 – Sep 2024 or after Apr 2025.
+
+**Why the checks missed it.** The separations occupational category has been missing since June 2024, and the D21 lookup filling it took the majority category over all months (mostly the old coding), while headcount carried the new coding. From FY2025, clerical separations were therefore counted against a headcount almost twice as large, and the clerical rate appeared to fall from ~22% to 6–9%. Every Stage 04 and Stage 05 check tests totals, which were correct. The D21 backtest (I14, 99.43%) could not see it either, because it was run on records from before the change.
+
+**Fix (D26).** Every row of `emp`, `sep`, and `acc` gets the current coding: the majority category per (series, pay plan, grade) in Employment from May 2025, which reproduces OPM's current coding exactly (0 of 33.6M employee-months differ). OPM's value is kept as `occ_cat_reported`. Results after rebuilding Stages 03–06:
+
+| Check | Result |
+|---|---|
+| I17: rows re-coded | 6.4% of employee-months (separations 6.6%, accessions 5.6%) |
+| I18: largest A/T/C step at the re-coding months | 1.21% (was 141%) |
+| Clerical separation rate, half-years 2024–26 | 11.9%, 12.4%, 14.3%, 27.0% (DRP), 11.4%: no break |
+| Stage 04 outputs | Identical (compared row by row; only export row order changed, now fixed with `ORDER BY ALL`) |
+| Stage 05 F01–F10, KPI reference values, FY rates | Identical |
+| Stage 05 fact tables | `fact_headcount` 9.81M → 10.16M rows (39.8 MB in all); harmonized codes create some new cell combinations |
+| Tests | 125 passed (7 new: resolution priority and the current-coding lookup) |
+
+**Also found in Stage 06: separations with blank grade from 2024.** The share of separations with a blank pay plan and grade (grade band Unknown) is about 0.01–0.03% through 2023, then 0.93% (2024), 2.89% (2025), and 1.32% (2026). Employment has almost no such rows. This is probably part of the same upstream change that removed the occupational category in June 2024. These exits can't be matched to a headcount cell, so the rate model drops them (0.66% of Baseline and 3.31% of Reshaping separations, in all). See `docs/model_notes.md`, limitation 1. Reports that count separations (Stage 07) keep them, under grade band Unknown.

@@ -1,7 +1,7 @@
 # PLAN.md — Federal Workforce People Analytics (OPM)
 
 Working title: **Federal Workforce People Analytics** (rename freely)
-Owner: Nick Harrison · Created: 2026-12-03 · Status: Stage 05 complete; Stage 06 next
+Owner: Nick Harrison · Created: 2026-12-03 · Status: Stage 06 complete; Stage 07 next
 
 ## 1. Purpose
 
@@ -87,7 +87,7 @@ Aon Compensation, EquipmentShare People Data Analyst):
 | D18 (P4) | Event-month attribution | Separations and accessions are counted by **effective month** (`personnel_action_effective_date_yyyymm`), not file month. **Jun–Aug 2026 are labeled provisional.** Stage 04 compares effective-month and file-month bases. | Section F: 93.7% of separations are effective in their file month; 98.4% are reported within 2 months. Section H: revisions remove 2–29% of 2025–26 records, so unrevised months may move in both directions. |
 | D19 (P5) | Period boundaries (refines D3) | **Baseline** Oct 2017 – Dec 2024. **Reshaping** Jan 2025 – Apr 2026. **After** May – Aug 2026 (provisional). | Section F: the first `drp_indicator = Y` appears in Jan 2025. DRP stays above 1% of separations through Apr 2026 and falls below 1% from May 2026. |
 | D20 | Year controls in the rate model | Include fiscal-year fixed effects in the Stage 06 model instead of treating the Baseline as one flat period. | The Baseline spans pre-COVID, COVID (2020–21), and the 2022–23 quit wave, which shift rates for reasons unrelated to segment. Without year controls, segment rate ratios would absorb those shifts. |
-| D21 | Separations occupational category | Recover the missing category (from 2024-06) with an Employment-derived lookup: (series, pay plan, grade) to majority category. The remainder becomes `Unknown`. | Section "Separations: occupational category missing": backtest agreement is 99.43% on known records, and the lookup recovers 96.8% of missing ones. |
+| D21 | Separations occupational category | Recover the missing category (from 2024-06) with an Employment-derived lookup: (series, pay plan, grade) to majority category. The remainder becomes `Unknown`. *Now the fallback under D26, which applies the current coding to every row.* | Section "Separations: occupational category missing": backtest agreement is 99.43% on known records, and the lookup recovers 96.8% of missing ones. |
 
 ### Decided 2026-12-11 (from Stage 04 validation; evidence in `docs/validation_log.md`)
 
@@ -102,6 +102,12 @@ Aon Compensation, EquipmentShare People Data Analyst):
 |---|---|---|---|
 | D24 | Fact grain | Plan grain (month × sub-agency × occupational category × grade band × length-of-service band × age band) plus one `appointment_type` attribute collapsing tenure group and work schedule: Permanent / Term or temporary / Seasonal or intermittent / Unknown. | Lets attrition be reported for the permanent workforce; expired-appointment terminations are concentrated in temporary and seasonal staff. Costs 7 MB (headcount table 32 MB) vs. 18 MB for both fields separately. |
 | D25 | Small-cell rule (revises Stage 05 plan) | No suppression in `data/processed/`. Instead, a reliability rule at the display layer: rate measures return blank when the average headcount in the current filter is under 30, and the Data Notes page states the rule. Counts are always shown. | The source is public at record level, so suppressing aggregates protects no one; suppression would break additivity and the reconciliation to Stage 04 totals. The real risk of small groups is noisy rates, which the threshold addresses. |
+
+### Decided 2026-12-11 (Stage 06 build; evidence in `docs/data_notes.md`, Stage 06)
+
+| # | Decision | Outcome | Evidence |
+|---|---|---|---|
+| D26 | Occupational category coding (revises D21) | Harmonize `occ_cat_code` in Employment, Separations, and Accessions to the current OPM coding: majority category per (series, pay plan, grade) in Employment from May 2025. Fall back to the reported value for combinations no longer in use, then to the D21 lookup. OPM's value is kept as `occ_cat_reported`. | OPM re-coded ~690 (series, pay plan, grade) combinations in Oct 2024 (Clerical +140,690, Technical −139,345 in one month) and series 1101 again in Mar–Apr 2025. The D21 lookup used all months, so imputed separations kept the old coding while headcount used the new one, roughly halving FY2025+ clerical separation rates. Found in Stage 06 from an implausible Reshaping clerical ratio (0.79× expected). |
 
 ## 4. Repository layout
 
@@ -141,10 +147,13 @@ federal-workforce-people-analytics/
 │   ├── reference/          # data dictionary, OPM notes
 │   ├── data_notes.md       # constraints, caveats, period definitions
 │   ├── kpi_definitions.md
+│   ├── model_notes.md      # Stage 06 method, results, limitations
 │   ├── measure_log.md      # every DAX measure explained in plain English, verified by Nick
 │   ├── validation_log.md
 │   └── ai_use.md
+├── models/                 # Stage 06 model metadata (.json committed; fitted .pkl gitignored)
 └── reports/
+    ├── validation/ aggregate/ model/   # stage outputs: CSVs, summaries, Plotly HTML, README PNGs
     ├── screenshots/
     ├── FederalWorkforce_report.pdf
     └── executive_summary.md (or .pdf)

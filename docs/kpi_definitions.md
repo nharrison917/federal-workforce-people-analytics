@@ -16,6 +16,7 @@ Where the choice of definition changes the answer, the alternatives and their si
 | **Periods** | Baseline Oct 2017 – Dec 2024, Reshaping Jan 2025 – Apr 2026, After May – Aug 2026 (D19). | Separates the 2025 workforce reshaping from normal turnover. |
 | **Provisional months** | Jun – Aug 2026 are provisional (D18) and are labeled as such. | Late reports still arrive and revisions still remove cancelled actions. Expect changes of 0.0–0.3% (E4). |
 | **Lead-in month** | Sep 2017 headcount is loaded only so Oct 2017 has a prior month. It is excluded from every KPI. | Analysis window starts Oct 2017 (D2). |
+| **Occupational category** | Current OPM coding in every month and table (D26): the category OPM assigns today to each series, pay plan, and grade. | OPM re-coded about 690 combinations in Oct 2024 and series 1101 in Mar–Apr 2025. Using one coding keeps trends free of artificial steps and keeps separations and headcount on the same labels. 2017–2024 occupation figures won't match OPM tables published at the time. |
 | **Salary population** | Salary KPIs use the 117 agencies with under 5% salary redaction (D16), with values outside $15,000–$600,000 removed (D15). | Redaction follows national-security and law-enforcement roles, so averaging what remains in redacted agencies would bias pay. Enforced when the tables are built, not left to the report. |
 
 ## Workforce size
