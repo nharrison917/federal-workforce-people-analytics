@@ -1,18 +1,18 @@
 
---- exported tables (38.6 MB total)
-                  table    rows    mb
-         fact_headcount 9807432 31.92
-       fact_separations 1125898  3.98
-        fact_accessions  767937  2.69
-               dim_date     108  0.00
-             dim_agency     601  0.02
-dim_occupation_category       7  0.00
-         dim_grade_band       7  0.00
-           dim_los_band       7  0.00
-           dim_age_band       8  0.00
-   dim_appointment_type       4  0.00
-dim_separation_category       6  0.00
- dim_accession_category       4  0.00
+--- exported tables (39.8 MB total)
+                  table     rows    mb
+         fact_headcount 10160393 33.04
+       fact_separations  1130670  4.00
+        fact_accessions   767550  2.70
+               dim_date      108  0.00
+             dim_agency      601  0.02
+dim_occupation_category        7  0.00
+         dim_grade_band        7  0.00
+           dim_los_band        7  0.00
+           dim_age_band        8  0.00
+   dim_appointment_type        4  0.00
+dim_separation_category        6  0.00
+ dim_accession_category        4  0.00
 
 --- fact checks
 check_id                                                                        check_name  value threshold status

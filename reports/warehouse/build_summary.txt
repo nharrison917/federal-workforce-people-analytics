@@ -1,9 +1,9 @@
 
 --- row counts vs manifest
     dataset  table_rows  manifest_rows
- accessions     2293233      2293233.0
-separations     2272884      2272884.0
  employment   233990186    233990186.0
+separations     2272884      2272884.0
+ accessions     2293233      2293233.0
 
 --- employment: grade band (Aug 2026)
            grade_band      n  pct
@@ -17,7 +17,7 @@ Senior (SES/SL/ST/EX)   8251  0.4
 
 --- employment: Unknown shares by field (all months)
  occ_cat  grade_band  los_band  age_band  tenure  schedule
-   0.064       0.015     0.001       0.0   0.019     0.001
+    0.06       0.015     0.001       0.0   0.019     0.001
 
 --- employment: salary status (D15)
 salary_status         n
@@ -32,17 +32,52 @@ Above ceiling        29
              False        20        131238716 56.1                82.69
               True       117        102751470 43.9                 1.49
 
---- separations: occupational category source (D21), by year
-  yr occ_cat_source      n
-2024  Imputed (D21) 115033
-2024       Reported 103752
-2024        Unknown   2238
-2025  Imputed (D21) 303078
-2025       Reported  73264
-2025        Unknown  12757
-2026  Imputed (D21)  97297
-2026       Reported  17187
-2026        Unknown   1676
+--- occupational category source (D21, D26), by year
+        tbl   yr       occ_cat_source        n
+ employment 2017 Current coding (D26)  8288763
+ employment 2017             Reported    47696
+ employment 2017              Unknown      703
+ employment 2018 Current coding (D26) 24995358
+ employment 2018             Reported   101487
+ employment 2018              Unknown    12921
+ employment 2019 Current coding (D26) 25315458
+ employment 2019             Reported    83262
+ employment 2019              Unknown    16912
+ employment 2020 Current coding (D26) 25797224
+ employment 2020             Reported    75345
+ employment 2020              Unknown    16793
+ employment 2021 Current coding (D26) 26076184
+ employment 2021             Reported    67081
+ employment 2021              Unknown    16515
+ employment 2022 Current coding (D26) 25960991
+ employment 2022        Imputed (D21)        1
+ employment 2022             Reported    53594
+ employment 2022              Unknown    16727
+ employment 2023 Current coding (D26) 26707661
+ employment 2023             Reported    29160
+ employment 2023              Unknown    16666
+ employment 2024 Current coding (D26) 27523497
+ employment 2024        Imputed (D21)        1
+ employment 2024             Reported    15346
+ employment 2024              Unknown    16497
+ employment 2025 Current coding (D26) 26484891
+ employment 2025             Reported    23340
+ employment 2025              Unknown    16394
+ employment 2026 Current coding (D26) 16200524
+ employment 2026             Reported     2335
+ employment 2026              Unknown    10859
+separations 2024 Current coding (D26)   218110
+separations 2024        Imputed (D21)      278
+separations 2024             Reported      397
+separations 2024              Unknown     2238
+separations 2025 Current coding (D26)   376070
+separations 2025        Imputed (D21)      125
+separations 2025             Reported      147
+separations 2025              Unknown    12757
+separations 2026 Current coding (D26)   114479
+separations 2026        Imputed (D21)        2
+separations 2026             Reported        3
+separations 2026              Unknown     1676
 
 --- separations: group mapping (in window)
                      sep_group  is_voluntary  is_transfer_out      n     drp
@@ -62,8 +97,8 @@ New hire - competitive         True 1122706   13615.0
 
 --- events outside the analysis window (effective before Oct 2017)
          ds  n_outside  n_null_month
-separations     2709.0           0.0
  accessions      573.0           0.0
+separations     2709.0           0.0
 
 --- periods (separations in window)
    period      first       last       n  provisional

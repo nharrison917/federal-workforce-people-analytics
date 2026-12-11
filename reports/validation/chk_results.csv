@@ -3,19 +3,21 @@ I01a,Row count matches manifest,Employment,0.0,= 0,Pass,Table rows minus manifes
 I01b,Row count matches manifest,Separations,0.0,= 0,Pass,Table rows minus manifest rows
 I01c,Row count matches manifest,Accessions,0.0,= 0,Pass,Table rows minus manifest rows
 I02,"Exact-duplicate rows, background (% of rows)",Employment,3.21,none,Info,"Concentrated in redacted sub-agencies, where redaction blanks distinguishing fields"
-I03,Duplicate spikes (sub-agency-months),Employment,5.0,= 0,Flag,DD34 202606 (+8918 rows); DD01 202606 (+2428 rows); DD06 202606 (+859 rows); ARXF 202606 (+815 rows); DD15 202605 (+658 rows)
+I03,Duplicate spikes (sub-agency-months),Employment,5.0,= 0,Flag,DD15 202605 (+658 rows); ARXF 202606 (+815 rows); DD01 202606 (+2428 rows); DD06 202606 (+859 rows); DD34 202606 (+8918 rows)
 I04,Negative length of service,All,7.0,= 0,Flag,Rows with los_years < 0 (mapped to los_band Unknown)
 I05,Length of service over 60 years,Employment,7184.0,none,Info,Plausible but rare; kept
 I06,Length of service exceeds working-age span,Employment,726.0,< 23399.0186,Pass,los_years > upper age of bracket - 16 + 1; limit is 0.01% of rows
 I07a,Salary below D15 floor (nulled),Employment,21601.0,none,Info,"Under $15,000"
 I07b,Salary above D15 ceiling (nulled),Employment,29.0,none,Info,"Over $600,000"
 I07c,Salary nulled by D15 bounds,Separations + Accessions,35549.0,none,Info,Below floor or above ceiling
-I08,Agency missing from a month inside its span,Employment,16.0,= 0,Flag,GE 2021-09; TS 2025-04; TS 2026-06; CE 2025-04; DO 2025-04; IG 2022-10; IG 2022-11; TN 2025-04; BO 2025-04; EC 2025-04; IP 2024-05; IP 2025-04; EQ 2025-04; QQ 2025-04; QQ 2026-06; NS 2025-04
+I08,Agency missing from a month inside its span,Employment,16.0,= 0,Flag,BO 2025-04; CE 2025-04; DO 2025-04; EC 2025-04; EQ 2025-04; GE 2021-09; IG 2022-10; IG 2022-11; IP 2024-05; IP 2025-04; NS 2025-04; QQ 2025-04; QQ 2026-06; TN 2025-04; TS 2025-04; TS 2026-06
 I09,Government-wide headcount move > 1% in a month,Employment,4.0,none,Info,2025-02 -1.41%; 2025-09 -1.28%; 2025-10 -4.23%; 2026-01 -1.89%
 I10,Event effective after its file month,Separations + Accessions,0.0,= 0,Pass,Future-dated actions
 I11,Event effective before the window,Separations + Accessions,3282.0,none,Info,Late-reported actions effective before Oct 2017; excluded from facts
 I12,Unmapped category codes,Separations + Accessions,0.0,= 0,Pass,Codes missing from sql/seeds
 I13,Data after Aug 2026 (OPM-flagged Sep/Oct 2026 issues),All,0.0,= 0,Pass,Window ends Aug 2026 (D2)
 I14,D21 lookup agrees with reported category (%),Separations,99.43,>= 99.0,Pass,Records with a reported category
-I15,Largest Unknown share among band fields (%),Employment,0.064,< 0.1,Pass,Share of employee-months
+I15,Largest Unknown share among band fields (%),Employment,0.06,< 0.1,Pass,Share of employee-months
 I16,Transfers out per transfer in (government-wide),Separations + Accessions,1.62,known issue,Flag,Should be ~1 if FWD covered every destination agency; see validation_log
+I17,"Rows re-coded to the current occupational coding (D26, %)",Employment,6.4,none,Info,Reported category differs from the current coding; almost all before Oct 2024
+I18,Largest A/T/C headcount step at the OPM re-codings (%),Employment,1.21,< 2.0,Pass,"Sep-Oct 2024 and Mar-Apr 2025 month-on-month change after D26; as reported, Clerical rose 141%"
