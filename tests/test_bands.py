@@ -87,3 +87,11 @@ def test_ym_to_date(q):
 ])
 def test_schedule_group(q, ws, grp):
     assert q(f"schedule_group('{ws}')") == grp
+
+
+@pytest.mark.parametrize("month, fy", [
+    ("2017-09-01", 2017), ("2017-10-01", 2018), ("2018-09-01", 2018),
+    ("2024-12-01", 2025), ("2026-08-01", 2026),
+])
+def test_fiscal_year(q, month, fy):
+    assert q(f"fiscal_year(DATE '{month}')") == fy

@@ -1,7 +1,7 @@
 # PLAN.md — Federal Workforce People Analytics (OPM)
 
 Working title: **Federal Workforce People Analytics** (rename freely)
-Owner: Nick Harrison · Created: 2026-12-03 · Status: Stage 03 complete; Stage 04 next
+Owner: Nick Harrison · Created: 2026-12-03 · Status: Stage 04 complete; Stage 05 next
 
 ## 1. Purpose
 
@@ -89,6 +89,13 @@ Aon Compensation, EquipmentShare People Data Analyst):
 | D20 | Year controls in the rate model | Include fiscal-year fixed effects in the Stage 06 model instead of treating the Baseline as one flat period. | The Baseline spans pre-COVID, COVID (2020–21), and the 2022–23 quit wave, which shift rates for reasons unrelated to segment. Without year controls, segment rate ratios would absorb those shifts. |
 | D21 | Separations occupational category | Recover the missing category (from 2024-06) with an Employment-derived lookup: (series, pay plan, grade) to majority category. The remainder becomes `Unknown`. | Section "Separations: occupational category missing": backtest agreement is 99.43% on known records, and the lookup recovers 96.8% of missing ones. |
 
+### Decided 2026-12-11 (from Stage 04 validation; evidence in `docs/validation_log.md`)
+
+| # | Decision | Outcome | Evidence |
+|---|---|---|---|
+| D22 | Duplicate submissions | In Stage 05, keep one copy of each exact-duplicate Employment row in the five spike sub-agency-months only: DD34, DD01, DD06, ARXF (Jun 2026) and DD15 (May 2026). Removes 13,843 rows; the count is logged. Duplicates elsewhere stay. | Check I03: one-month spikes against a rolling 7-month median. Background duplicates (3.2% of rows) are distinct people with identical redacted profiles. About 165 of the removed rows are background copies (1.2%). |
+| D23 | Federal-wide hires (extends D4) | The federal-wide view excludes transfers in from hires, as it excludes transfers out from separations. The agency view includes both. | Check 4 and I16: transfers out outnumber transfers in 1.62:1, so mixing definitions makes federal-wide hire and separation rates inconsistent. |
+
 ## 4. Repository layout
 
 ```
@@ -108,6 +115,7 @@ federal-workforce-people-analytics/
 │   ├── 02_profile.py
 │   ├── 03_build_warehouse.py
 │   ├── 04_validate.py
+│   ├── 04b_external_reference.py
 │   ├── 05_aggregate.py
 │   └── 06_model.py
 ├── sql/
@@ -115,6 +123,8 @@ federal-workforce-people-analytics/
 │   ├── 03_02_bands_and_mappings.sql
 │   ├── 04_01_flow_reconciliation.sql
 │   ├── 04_02_integrity_checks.sql
+│   ├── 04_03_definition_sensitivity.sql
+│   ├── seeds/              # category maps, reconciliation annotations
 │   └── 05_01_fact_tables.sql
 ├── tests/
 ├── powerbi/

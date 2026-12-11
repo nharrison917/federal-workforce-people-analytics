@@ -1,0 +1,12 @@
+annotation_id,agency_code,month_from,month_to,calendar_months,mechanism,description
+A01,AR,2022-07-01,2022-09-01,,Reorganization without matching action,Army Medical Command (ARMC) staff moved to DoD Military Treatment Facilities (DD83): ARMC fell from 31.2K to 3.7K while DD83 rose from 7.5K to 45.6K. DD recorded ~39.5K transfers in; Army recorded no matching transfers out.
+A02,AR,2025-02-01,2025-03-01,,Rescinded actions,Consistent with probationary terminations in Feb 2025 reversed by court-ordered reinstatement in Mar 2025 (public reporting; not confirmed by OPM). Headcount dips and recovers with few recorded separations; cancelled actions are removed from later file versions (Stage 02 section H).
+A03,TR,2025-02-01,2025-03-01,,Rescinded actions,As A02 (Treasury).
+A04,DD,2025-02-01,2025-03-01,,Rescinded actions,As A02 (DoD agencies).
+A05,AG,2025-02-01,2025-03-01,,Rescinded actions,As A02 (Agriculture).
+A06,IN,2025-02-01,2025-03-01,,Rescinded actions,As A02 (Interior).
+A07,HE,2020-10-01,2021-01-01,,Partial submission,"OS, FDA, NIH and CDC each fall 10-20% in Oct 2020 and recover in Jan 2021 with no matching flows."
+A08,DD,2025-09-01,2025-10-01,,Partial submission,"DLA (DD07), DCSA (DD12) and Defense Commissary (DD34) each drop ~25% in Sep 2025 and recover in Oct 2025 with no matching flows."
+A09,DD,2026-06-01,2026-07-01,,Duplicate submission,"Current Jun 2026 file (v3) repeats records in four DoD and Army sub-agencies: Defense Commissary (DD34) +8,918, OSD (DD01) +2,428, DD06 +859, Army ARXF +815 excess exact-duplicate rows (13,020 total). DD15 has +658 in May 2026."
+A10,DD,2017-10-01,2026-08-01,6|7|8|9,Non-pay status (school year),DoD Education Activity (DD16) school-year staff enter non-pay status in June and return in August with no separation or accession action.
+A11,AR,2026-06-01,2026-07-01,,Duplicate submission,Army side of A09 (ARXF).

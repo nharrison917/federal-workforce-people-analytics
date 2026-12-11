@@ -31,3 +31,14 @@ Project built with Claude Code (Anthropic) directing code and SQL, reviewed by N
 - Seed mappings in `sql/seeds/`. Added tenure-group and work-schedule dimensions.
 - `tests/`: 81 pytest cases covering band edges, salary bounds, period boundaries, and seed mappings, run against the warehouse's own SQL macros.
 - Row counts reconcile exactly with the manifest. D16 count corrected to 117 of 137 agency codes. DRP exits found inside quit and retirement codes.
+
+## Stage 04: Validate (2026-12-08)
+
+- `sql/04_01_flow_reconciliation.sql`: agency × month reconciliation of headcount against accessions and separations on effective, file-month, and month-end lag bases, with a mechanism classifier. Researched explanations live in `sql/seeds/reconciliation_annotations.csv`.
+- `sql/04_02_integrity_checks.sql`: 20 checks in one `chk_results` table (11 Pass, 5 Info, 4 Flag, all explained), including a hash-based duplicate scan of all 234M Employment rows in ~45 s.
+- `sql/04_03_definition_sensitivity.sql`: rates under D4 (transfers), D5 (DRP), and D18 (basis), government-wide and by agency.
+- `src/04_validate.py` runs the stage in ~50 s and writes `reports/validation/` (CSVs, summary, two Plotly charts). `src/04b_external_reference.py` reproduces three figures published on data.opm.gov.
+- `tests/test_reconciliation.py`: 18 tests running the real reconciliation SQL on synthetic data; added a `fiscal_year()` macro with tests (104 tests total).
+- Findings: 83% of large agency-month gaps traced to a mechanism, led by month-end effective dates; June 2026 duplicate submission (corrects a Stage 02 note); OPM headcount matches exactly; transfers out outnumber transfers in 1.62:1; excluding transfers reorders agency attrition rankings (rank correlation 0.79).
+- `docs/validation_log.md` written. Decisions D22 (June 2026 dedup) and D23 (symmetric federal-wide definition) approved 2026-12-11. External check E4 done: Table Builder matches headcount exactly and monthly events within 0.32%.
+

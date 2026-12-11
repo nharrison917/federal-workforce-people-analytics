@@ -1,0 +1,8 @@
+figure,our_basis,our_value,opm_published,diff,diff_pct
+headcount_oct_2026,"Employment rows, Oct 2026 file (footer)",2020602,2020602,0,0.0
+drp_takers,"drp_indicator = Y, files through Aug 2026 (analysis window)",139960,141157,-1197,-0.85
+drp_takers,"drp_indicator = Y, files through Oct 2026",141334,141157,177,0.13
+change_since_2025_01_20,Snapshot: Oct 2026 rows - Jan 2025 rows,-283983,-259397,-24586,-9.48
+change_since_2025_01_20,Snapshot: Oct 2026 rows - Dec 2024 rows,-291699,-259397,-32302,-12.45
+change_since_2025_01_20,"Flows: accessions - separations effective Jan 2025+, files through Oct 2026",-253679,-259397,5718,2.2
+change_since_2025_01_20,"Flows: accessions - separations effective Feb 2025+, files through Oct 2026",-254135,-259397,5262,2.03
