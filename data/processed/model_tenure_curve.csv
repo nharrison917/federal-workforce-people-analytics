@@ -1,0 +1,329 @@
+population,measure,los_year,separations,person_years,rate_pct
+All employees,quits,0,216603.0,1337428.3,16.2
+All employees,quits,1,97214.0,1035187.3,9.39
+All employees,quits,2,61043.0,880061.8,6.94
+All employees,quits,3,47892.0,792748.8,6.04
+All employees,quits,4,32492.0,710786.8,4.57
+All employees,quits,5,28590.0,638982.4,4.47
+All employees,quits,6,22388.0,583109.7,3.84
+All employees,quits,7,18880.0,580274.8,3.25
+All employees,quits,8,16353.0,587178.6,2.79
+All employees,quits,9,14122.0,592183.2,2.38
+All employees,quits,10,13294.0,587659.4,2.26
+All employees,quits,11,10764.0,583885.4,1.84
+All employees,quits,12,9400.0,573467.8,1.64
+All employees,quits,13,8091.0,558752.6,1.45
+All employees,quits,14,6536.0,524872.5,1.25
+All employees,quits,15,5499.0,495013.1,1.11
+All employees,quits,16,4455.0,448212.5,0.99
+All employees,quits,17,3679.0,402664.1,0.91
+All employees,quits,18,3019.0,366817.7,0.82
+All employees,quits,19,2364.0,336992.0,0.7
+All employees,quits,20,2671.0,297597.3,0.9
+All employees,quits,21,1943.0,262649.8,0.74
+All employees,quits,22,1538.0,223428.9,0.69
+All employees,quits,23,1257.0,191358.5,0.66
+All employees,quits,24,1031.0,165921.9,0.62
+All employees,quits,25,933.0,149827.8,0.62
+All employees,quits,26,685.0,145508.1,0.47
+All employees,quits,27,669.0,144814.2,0.46
+All employees,quits,28,520.0,149809.0,0.35
+All employees,quits,29,417.0,157749.4,0.26
+All employees,quits,30,579.0,157587.8,0.37
+All employees,quits,31,412.0,154911.8,0.27
+All employees,quits,32,359.0,151665.8,0.24
+All employees,quits,33,368.0,142007.2,0.26
+All employees,quits,34,316.0,125688.9,0.25
+All employees,quits,35,260.0,107878.6,0.24
+All employees,quits,36,252.0,89974.5,0.28
+All employees,quits,37,227.0,73764.5,0.31
+All employees,quits,38,185.0,59489.4,0.31
+All employees,quits,39,195.0,47579.2,0.41
+All employees,quits,40,2193.0,147992.8,1.48
+All employees,retirements,0,1215.0,1337428.3,0.09
+All employees,retirements,1,199.0,1035187.3,0.02
+All employees,retirements,2,431.0,880061.8,0.05
+All employees,retirements,3,747.0,792748.8,0.09
+All employees,retirements,4,998.0,710786.8,0.14
+All employees,retirements,5,7078.0,638982.4,1.11
+All employees,retirements,6,4862.0,583109.7,0.83
+All employees,retirements,7,5319.0,580274.8,0.92
+All employees,retirements,8,7668.0,587178.6,1.31
+All employees,retirements,9,12432.0,592183.2,2.1
+All employees,retirements,10,17728.0,587659.4,3.02
+All employees,retirements,11,11746.0,583885.4,2.01
+All employees,retirements,12,11505.0,573467.8,2.01
+All employees,retirements,13,11760.0,558752.6,2.1
+All employees,retirements,14,11391.0,524872.5,2.17
+All employees,retirements,15,12421.0,495013.1,2.51
+All employees,retirements,16,11704.0,448212.5,2.61
+All employees,retirements,17,10936.0,402664.1,2.72
+All employees,retirements,18,10092.0,366817.7,2.75
+All employees,retirements,19,8558.0,336992.0,2.54
+All employees,retirements,20,23565.0,297597.3,7.92
+All employees,retirements,21,13251.0,262649.8,5.05
+All employees,retirements,22,11687.0,223428.9,5.23
+All employees,retirements,23,10553.0,191358.5,5.51
+All employees,retirements,24,10020.0,165921.9,6.04
+All employees,retirements,25,11403.0,149827.8,7.61
+All employees,retirements,26,10292.0,145508.1,7.07
+All employees,retirements,27,10104.0,144814.2,6.98
+All employees,retirements,28,10363.0,149809.0,6.92
+All employees,retirements,29,11130.0,157749.4,7.06
+All employees,retirements,30,22185.0,157587.8,14.08
+All employees,retirements,31,16155.0,154911.8,10.43
+All employees,retirements,32,16936.0,151665.8,11.17
+All employees,retirements,33,17508.0,142007.2,12.33
+All employees,retirements,34,16733.0,125688.9,13.31
+All employees,retirements,35,16222.0,107878.6,15.04
+All employees,retirements,36,14493.0,89974.5,16.11
+All employees,retirements,37,13093.0,73764.5,17.75
+All employees,retirements,38,11117.0,59489.4,18.69
+All employees,retirements,39,9131.0,47579.2,19.19
+All employees,retirements,40,39578.0,147992.8,26.74
+All employees,voluntary,0,217759.0,1337428.3,16.28
+All employees,voluntary,1,97339.0,1035187.3,9.4
+All employees,voluntary,2,61189.0,880061.8,6.95
+All employees,voluntary,3,48137.0,792748.8,6.07
+All employees,voluntary,4,32920.0,710786.8,4.63
+All employees,voluntary,5,34972.0,638982.4,5.47
+All employees,voluntary,6,26495.0,583109.7,4.54
+All employees,voluntary,7,23435.0,580274.8,4.04
+All employees,voluntary,8,23044.0,587178.6,3.92
+All employees,voluntary,9,25183.0,592183.2,4.25
+All employees,voluntary,10,29618.0,587659.4,5.04
+All employees,voluntary,11,21413.0,583885.4,3.67
+All employees,voluntary,12,19826.0,573467.8,3.46
+All employees,voluntary,13,18764.0,558752.6,3.36
+All employees,voluntary,14,16882.0,524872.5,3.22
+All employees,voluntary,15,16913.0,495013.1,3.42
+All employees,voluntary,16,15224.0,448212.5,3.4
+All employees,voluntary,17,13715.0,402664.1,3.41
+All employees,voluntary,18,12221.0,366817.7,3.33
+All employees,voluntary,19,10093.0,336992.0,3.0
+All employees,voluntary,20,24149.0,297597.3,8.11
+All employees,voluntary,21,13878.0,262649.8,5.28
+All employees,voluntary,22,12053.0,223428.9,5.39
+All employees,voluntary,23,10758.0,191358.5,5.62
+All employees,voluntary,24,10041.0,165921.9,6.05
+All employees,voluntary,25,11189.0,149827.8,7.47
+All employees,voluntary,26,9922.0,145508.1,6.82
+All employees,voluntary,27,9609.0,144814.2,6.64
+All employees,voluntary,28,9749.0,149809.0,6.51
+All employees,voluntary,29,10354.0,157749.4,6.56
+All employees,voluntary,30,21666.0,157587.8,13.75
+All employees,voluntary,31,15462.0,154911.8,9.98
+All employees,voluntary,32,16263.0,151665.8,10.72
+All employees,voluntary,33,16951.0,142007.2,11.94
+All employees,voluntary,34,16346.0,125688.9,13.01
+All employees,voluntary,35,15879.0,107878.6,14.72
+All employees,voluntary,36,14329.0,89974.5,15.93
+All employees,voluntary,37,13014.0,73764.5,17.64
+All employees,voluntary,38,11123.0,59489.4,18.7
+All employees,voluntary,39,9223.0,47579.2,19.38
+All employees,voluntary,40,41456.0,147992.8,28.01
+All employees,all_federal_wide,0,396232.0,1337428.3,29.63
+All employees,all_federal_wide,1,160286.0,1035187.3,15.48
+All employees,all_federal_wide,2,90008.0,880061.8,10.23
+All employees,all_federal_wide,3,66409.0,792748.8,8.38
+All employees,all_federal_wide,4,46379.0,710786.8,6.53
+All employees,all_federal_wide,5,45603.0,638982.4,7.14
+All employees,all_federal_wide,6,35298.0,583109.7,6.05
+All employees,all_federal_wide,7,31026.0,580274.8,5.35
+All employees,all_federal_wide,8,30347.0,587178.6,5.17
+All employees,all_federal_wide,9,32688.0,592183.2,5.52
+All employees,all_federal_wide,10,36529.0,587659.4,6.22
+All employees,all_federal_wide,11,27409.0,583885.4,4.69
+All employees,all_federal_wide,12,25206.0,573467.8,4.4
+All employees,all_federal_wide,13,23780.0,558752.6,4.26
+All employees,all_federal_wide,14,21527.0,524872.5,4.1
+All employees,all_federal_wide,15,21202.0,495013.1,4.28
+All employees,all_federal_wide,16,19144.0,448212.5,4.27
+All employees,all_federal_wide,17,17202.0,402664.1,4.27
+All employees,all_federal_wide,18,15493.0,366817.7,4.22
+All employees,all_federal_wide,19,12995.0,336992.0,3.86
+All employees,all_federal_wide,20,28242.0,297597.3,9.49
+All employees,all_federal_wide,21,16916.0,262649.8,6.44
+All employees,all_federal_wide,22,14692.0,223428.9,6.58
+All employees,all_federal_wide,23,13072.0,191358.5,6.83
+All employees,all_federal_wide,24,12189.0,165921.9,7.35
+All employees,all_federal_wide,25,13329.0,149827.8,8.9
+All employees,all_federal_wide,26,11989.0,145508.1,8.24
+All employees,all_federal_wide,27,11742.0,144814.2,8.11
+All employees,all_federal_wide,28,11859.0,149809.0,7.92
+All employees,all_federal_wide,29,12493.0,157749.4,7.92
+All employees,all_federal_wide,30,23755.0,157587.8,15.07
+All employees,all_federal_wide,31,17506.0,154911.8,11.3
+All employees,all_federal_wide,32,18278.0,151665.8,12.05
+All employees,all_federal_wide,33,18801.0,142007.2,13.24
+All employees,all_federal_wide,34,17942.0,125688.9,14.27
+All employees,all_federal_wide,35,17252.0,107878.6,15.99
+All employees,all_federal_wide,36,15443.0,89974.5,17.16
+All employees,all_federal_wide,37,13957.0,73764.5,18.92
+All employees,all_federal_wide,38,11916.0,59489.4,20.03
+All employees,all_federal_wide,39,9899.0,47579.2,20.81
+All employees,all_federal_wide,40,44810.0,147992.8,30.28
+Permanent,quits,0,111103.0,945434.5,11.75
+Permanent,quits,1,64766.0,832066.8,7.78
+Permanent,quits,2,44356.0,753183.1,5.89
+Permanent,quits,3,37539.0,705109.2,5.32
+Permanent,quits,4,26287.0,647646.7,4.06
+Permanent,quits,5,24057.0,590525.7,4.07
+Permanent,quits,6,19156.0,543442.6,3.52
+Permanent,quits,7,16459.0,545559.3,3.02
+Permanent,quits,8,14360.0,556314.2,2.58
+Permanent,quits,9,12478.0,564785.0,2.21
+Permanent,quits,10,12031.0,563124.3,2.14
+Permanent,quits,11,9746.0,560748.8,1.74
+Permanent,quits,12,8585.0,551894.9,1.56
+Permanent,quits,13,7415.0,538934.6,1.38
+Permanent,quits,14,5974.0,507325.1,1.18
+Permanent,quits,15,5062.0,479082.3,1.06
+Permanent,quits,16,4113.0,434004.7,0.95
+Permanent,quits,17,3350.0,390195.1,0.86
+Permanent,quits,18,2768.0,356407.8,0.78
+Permanent,quits,19,2146.0,328148.6,0.65
+Permanent,quits,20,2420.0,289879.2,0.83
+Permanent,quits,21,1776.0,255963.5,0.69
+Permanent,quits,22,1356.0,217601.3,0.62
+Permanent,quits,23,1101.0,186274.2,0.59
+Permanent,quits,24,890.0,161471.0,0.55
+Permanent,quits,25,794.0,145873.3,0.54
+Permanent,quits,26,585.0,141837.3,0.41
+Permanent,quits,27,532.0,141367.9,0.38
+Permanent,quits,28,419.0,146545.7,0.29
+Permanent,quits,29,326.0,154538.4,0.21
+Permanent,quits,30,452.0,154514.3,0.29
+Permanent,quits,31,274.0,151894.8,0.18
+Permanent,quits,32,217.0,148685.2,0.15
+Permanent,quits,33,204.0,139151.6,0.15
+Permanent,quits,34,161.0,123008.6,0.13
+Permanent,quits,35,114.0,105371.9,0.11
+Permanent,quits,36,86.0,87601.2,0.1
+Permanent,quits,37,67.0,71577.5,0.09
+Permanent,quits,38,53.0,57471.2,0.09
+Permanent,quits,39,45.0,45668.2,0.1
+Permanent,quits,40,1210.0,137032.1,0.88
+Permanent,retirements,0,1192.0,945434.5,0.13
+Permanent,retirements,1,182.0,832066.8,0.02
+Permanent,retirements,2,400.0,753183.1,0.05
+Permanent,retirements,3,695.0,705109.2,0.1
+Permanent,retirements,4,918.0,647646.7,0.14
+Permanent,retirements,5,6512.0,590525.7,1.1
+Permanent,retirements,6,4469.0,543442.6,0.82
+Permanent,retirements,7,4932.0,545559.3,0.9
+Permanent,retirements,8,7222.0,556314.2,1.3
+Permanent,retirements,9,11927.0,564785.0,2.11
+Permanent,retirements,10,17107.0,563124.3,3.04
+Permanent,retirements,11,11180.0,560748.8,1.99
+Permanent,retirements,12,11011.0,551894.9,2.0
+Permanent,retirements,13,11291.0,538934.6,2.1
+Permanent,retirements,14,10972.0,507325.1,2.16
+Permanent,retirements,15,11966.0,479082.3,2.5
+Permanent,retirements,16,11275.0,434004.7,2.6
+Permanent,retirements,17,10550.0,390195.1,2.7
+Permanent,retirements,18,9759.0,356407.8,2.74
+Permanent,retirements,19,8279.0,328148.6,2.52
+Permanent,retirements,20,23024.0,289879.2,7.94
+Permanent,retirements,21,12887.0,255963.5,5.03
+Permanent,retirements,22,11399.0,217601.3,5.24
+Permanent,retirements,23,10261.0,186274.2,5.51
+Permanent,retirements,24,9748.0,161471.0,6.04
+Permanent,retirements,25,11141.0,145873.3,7.64
+Permanent,retirements,26,10092.0,141837.3,7.12
+Permanent,retirements,27,9883.0,141367.9,6.99
+Permanent,retirements,28,10127.0,146545.7,6.91
+Permanent,retirements,29,10902.0,154538.4,7.05
+Permanent,retirements,30,21834.0,154514.3,14.13
+Permanent,retirements,31,15921.0,151894.8,10.48
+Permanent,retirements,32,16719.0,148685.2,11.24
+Permanent,retirements,33,17281.0,139151.6,12.42
+Permanent,retirements,34,16535.0,123008.6,13.44
+Permanent,retirements,35,16057.0,105371.9,15.24
+Permanent,retirements,36,14335.0,87601.2,16.36
+Permanent,retirements,37,12974.0,71577.5,18.13
+Permanent,retirements,38,11013.0,57471.2,19.16
+Permanent,retirements,39,9031.0,45668.2,19.78
+Permanent,retirements,40,39208.0,137032.1,28.61
+Permanent,voluntary,0,112236.0,945434.5,11.87
+Permanent,voluntary,1,64882.0,832066.8,7.8
+Permanent,voluntary,2,44489.0,753183.1,5.91
+Permanent,voluntary,3,37755.0,705109.2,5.35
+Permanent,voluntary,4,26662.0,647646.7,4.12
+Permanent,voluntary,5,29894.0,590525.7,5.06
+Permanent,voluntary,6,22898.0,543442.6,4.21
+Permanent,voluntary,7,20650.0,545559.3,3.79
+Permanent,voluntary,8,20642.0,556314.2,3.71
+Permanent,voluntary,9,23058.0,564785.0,4.08
+Permanent,voluntary,10,27766.0,563124.3,4.93
+Permanent,voluntary,11,19862.0,560748.8,3.54
+Permanent,voluntary,12,18539.0,551894.9,3.36
+Permanent,voluntary,13,17638.0,538934.6,3.27
+Permanent,voluntary,14,15919.0,507325.1,3.14
+Permanent,voluntary,15,16035.0,479082.3,3.35
+Permanent,voluntary,16,14473.0,434004.7,3.33
+Permanent,voluntary,17,13010.0,390195.1,3.33
+Permanent,voluntary,18,11650.0,356407.8,3.27
+Permanent,voluntary,19,9612.0,328148.6,2.93
+Permanent,voluntary,20,23396.0,289879.2,8.07
+Permanent,voluntary,21,13367.0,255963.5,5.22
+Permanent,voluntary,22,11599.0,217601.3,5.33
+Permanent,voluntary,23,10329.0,186274.2,5.55
+Permanent,voluntary,24,9645.0,161471.0,5.97
+Permanent,voluntary,25,10804.0,145873.3,7.41
+Permanent,voluntary,26,9627.0,141837.3,6.79
+Permanent,voluntary,27,9264.0,141367.9,6.55
+Permanent,voluntary,28,9424.0,146545.7,6.43
+Permanent,voluntary,29,10051.0,154538.4,6.5
+Permanent,voluntary,30,21200.0,154514.3,13.72
+Permanent,voluntary,31,15097.0,151894.8,9.94
+Permanent,voluntary,32,15907.0,148685.2,10.7
+Permanent,voluntary,33,16566.0,139151.6,11.91
+Permanent,voluntary,34,16000.0,123008.6,13.01
+Permanent,voluntary,35,15575.0,105371.9,14.78
+Permanent,voluntary,36,14006.0,87601.2,15.99
+Permanent,voluntary,37,12736.0,71577.5,17.79
+Permanent,voluntary,38,10887.0,57471.2,18.94
+Permanent,voluntary,39,8975.0,45668.2,19.65
+Permanent,voluntary,40,40107.0,137032.1,29.27
+Permanent,all_federal_wide,0,141526.0,945434.5,14.97
+Permanent,all_federal_wide,1,75327.0,832066.8,9.05
+Permanent,all_federal_wide,2,49108.0,753183.1,6.52
+Permanent,all_federal_wide,3,42301.0,705109.2,6.0
+Permanent,all_federal_wide,4,30967.0,647646.7,4.78
+Permanent,all_federal_wide,5,34166.0,590525.7,5.79
+Permanent,all_federal_wide,6,27102.0,543442.6,4.99
+Permanent,all_federal_wide,7,24666.0,545559.3,4.52
+Permanent,all_federal_wide,8,24990.0,556314.2,4.49
+Permanent,all_federal_wide,9,28270.0,564785.0,5.01
+Permanent,all_federal_wide,10,32787.0,563124.3,5.82
+Permanent,all_federal_wide,11,24172.0,560748.8,4.31
+Permanent,all_federal_wide,12,22578.0,551894.9,4.09
+Permanent,all_federal_wide,13,21555.0,538934.6,4.0
+Permanent,all_federal_wide,14,19647.0,507325.1,3.87
+Permanent,all_federal_wide,15,19552.0,479082.3,4.08
+Permanent,all_federal_wide,16,17732.0,434004.7,4.09
+Permanent,all_federal_wide,17,15968.0,390195.1,4.09
+Permanent,all_federal_wide,18,14450.0,356407.8,4.05
+Permanent,all_federal_wide,19,12123.0,328148.6,3.69
+Permanent,all_federal_wide,20,27101.0,289879.2,9.35
+Permanent,all_federal_wide,21,16076.0,255963.5,6.28
+Permanent,all_federal_wide,22,13955.0,217601.3,6.41
+Permanent,all_federal_wide,23,12385.0,186274.2,6.65
+Permanent,all_federal_wide,24,11543.0,161471.0,7.15
+Permanent,all_federal_wide,25,12732.0,145873.3,8.73
+Permanent,all_federal_wide,26,11496.0,141837.3,8.11
+Permanent,all_federal_wide,27,11201.0,141367.9,7.92
+Permanent,all_federal_wide,28,11344.0,146545.7,7.74
+Permanent,all_federal_wide,29,11994.0,154538.4,7.76
+Permanent,all_federal_wide,30,23065.0,154514.3,14.93
+Permanent,all_federal_wide,31,16937.0,151894.8,11.15
+Permanent,all_federal_wide,32,17683.0,148685.2,11.89
+Permanent,all_federal_wide,33,18176.0,139151.6,13.06
+Permanent,all_federal_wide,34,17309.0,123008.6,14.07
+Permanent,all_federal_wide,35,16648.0,105371.9,15.8
+Permanent,all_federal_wide,36,14834.0,87601.2,16.93
+Permanent,all_federal_wide,37,13407.0,71577.5,18.73
+Permanent,all_federal_wide,38,11366.0,57471.2,19.78
+Permanent,all_federal_wide,39,9357.0,45668.2,20.49
+Permanent,all_federal_wide,40,41732.0,137032.1,30.45

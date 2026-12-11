@@ -1,0 +1,31 @@
+{
+  "model": "nb_voluntary_baseline",
+  "formula": "sep_vol ~ C(los_band, Treatment('6-10')) + C(grade_band, Treatment('GS 09-12')) + C(occ_cat_code, Treatment('A')) + C(age_band, Treatment('40-49')) + C(appointment_type, Treatment('Permanent')) + C(agency, Treatment('VA')) + C(fy, Treatment(2019))",
+  "family": "NegativeBinomial (NB2), alpha by maximum likelihood",
+  "exposure": "person-years (sum of month-end headcount / 12)",
+  "cov_type": "cluster-robust by agency_code",
+  "n_clusters": 137,
+  "n_cells": 281697,
+  "events": 1072769,
+  "person_years": 15749863.2,
+  "converged": true,
+  "alpha": 0.5098,
+  "poisson_pearson_dispersion": 4.12,
+  "cameron_trivedi_alpha": 0.3078,
+  "cameron_trivedi_t": 17.3,
+  "nb_pearson_dispersion": 2.3,
+  "aic_poisson": 892239,
+  "aic_nb": 608651,
+  "reference_levels": {
+    "los_band": "6-10",
+    "grade_band": "GS 09-12",
+    "occ_cat_code": "A",
+    "age_band": "40-49",
+    "appointment_type": "Permanent",
+    "agency": "VA",
+    "fy": "2019"
+  },
+  "seconds": 72,
+  "outcome": "Voluntary separations (quits + voluntary retirements)",
+  "period": "Baseline"
+}

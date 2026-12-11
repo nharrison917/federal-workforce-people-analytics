@@ -1,0 +1,53 @@
+leavers,grade_band,occ_cat_code,occ_cat,leaver_n,avg_leaver_salary,avg_workforce_salary,gap,gap_pct
+Voluntary leavers,Federal Wage System,B,Blue collar,31428.0,45232.0,49530.0,-4298.0,-8.7
+Voluntary leavers,GS 01-08,A,Administrative,8718.0,46363.0,48481.0,-2118.0,-4.4
+Voluntary leavers,GS 01-08,C,Clerical,61541.0,43505.0,46892.0,-3387.0,-7.2
+Voluntary leavers,GS 01-08,O,Other white collar,8781.0,36769.0,40846.0,-4077.0,-10.0
+Voluntary leavers,GS 01-08,P,Professional,3060.0,57013.0,54764.0,2249.0,4.1
+Voluntary leavers,GS 01-08,T,Technical,81795.0,44178.0,49614.0,-5436.0,-11.0
+Voluntary leavers,GS 09-12,A,Administrative,44127.0,82796.0,82196.0,600.0,0.7
+Voluntary leavers,GS 09-12,C,Clerical,4040.0,75175.0,80289.0,-5114.0,-6.4
+Voluntary leavers,GS 09-12,O,Other white collar,659.0,68565.0,74840.0,-6275.0,-8.4
+Voluntary leavers,GS 09-12,P,Professional,39124.0,86780.0,88161.0,-1381.0,-1.6
+Voluntary leavers,GS 09-12,T,Technical,10486.0,76208.0,74353.0,1855.0,2.5
+Voluntary leavers,GS 13-15,A,Administrative,29605.0,138587.0,133061.0,5526.0,4.2
+Voluntary leavers,GS 13-15,C,Clerical,2349.0,136074.0,130962.0,5112.0,3.9
+Voluntary leavers,GS 13-15,O,Other white collar,211.0,132506.0,129692.0,2814.0,2.2
+Voluntary leavers,GS 13-15,P,Professional,30245.0,141626.0,137257.0,4369.0,3.2
+Voluntary leavers,GS 13-15,T,Technical,577.0,129994.0,124407.0,5587.0,4.5
+Voluntary leavers,Other pay plan,A,Administrative,20657.0,132619.0,131902.0,717.0,0.5
+Voluntary leavers,Other pay plan,B,Blue collar,3557.0,49738.0,62789.0,-13051.0,-20.8
+Voluntary leavers,Other pay plan,C,Clerical,2849.0,63527.0,76009.0,-12482.0,-16.4
+Voluntary leavers,Other pay plan,O,Other white collar,2049.0,43965.0,50751.0,-6786.0,-13.4
+Voluntary leavers,Other pay plan,P,Professional,67189.0,135527.0,146787.0,-11260.0,-7.7
+Voluntary leavers,Other pay plan,T,Technical,1525.0,74936.0,75439.0,-503.0,-0.7
+Voluntary leavers,Senior (SES/SL/ST/EX),A,Administrative,2569.0,185093.0,188601.0,-3508.0,-1.9
+Voluntary leavers,Senior (SES/SL/ST/EX),C,Clerical,61.0,189221.0,189319.0,-98.0,-0.1
+Voluntary leavers,Senior (SES/SL/ST/EX),P,Professional,1236.0,190375.0,190527.0,-152.0,-0.1
+Voluntary leavers,Senior (SES/SL/ST/EX),T,Technical,2.0,193450.0,193310.0,140.0,0.1
+All leavers (federal-wide),Federal Wage System,B,Blue collar,59217.0,44427.0,49530.0,-5103.0,-10.3
+All leavers (federal-wide),GS 01-08,A,Administrative,13010.0,45836.0,48481.0,-2645.0,-5.5
+All leavers (federal-wide),GS 01-08,C,Clerical,94048.0,41740.0,46892.0,-5152.0,-11.0
+All leavers (federal-wide),GS 01-08,O,Other white collar,15448.0,36897.0,40846.0,-3949.0,-9.7
+All leavers (federal-wide),GS 01-08,P,Professional,4049.0,56575.0,54764.0,1811.0,3.3
+All leavers (federal-wide),GS 01-08,T,Technical,183190.0,39848.0,49614.0,-9766.0,-19.7
+All leavers (federal-wide),GS 09-12,A,Administrative,59211.0,80930.0,82196.0,-1266.0,-1.5
+All leavers (federal-wide),GS 09-12,C,Clerical,6175.0,71246.0,80289.0,-9043.0,-11.3
+All leavers (federal-wide),GS 09-12,O,Other white collar,980.0,66743.0,74840.0,-8097.0,-10.8
+All leavers (federal-wide),GS 09-12,P,Professional,46891.0,85956.0,88161.0,-2205.0,-2.5
+All leavers (federal-wide),GS 09-12,T,Technical,12259.0,75627.0,74353.0,1274.0,1.7
+All leavers (federal-wide),GS 13-15,A,Administrative,33836.0,138137.0,133061.0,5076.0,3.8
+All leavers (federal-wide),GS 13-15,C,Clerical,2578.0,135622.0,130962.0,4660.0,3.6
+All leavers (federal-wide),GS 13-15,O,Other white collar,248.0,130912.0,129692.0,1220.0,0.9
+All leavers (federal-wide),GS 13-15,P,Professional,34256.0,141264.0,137257.0,4007.0,2.9
+All leavers (federal-wide),GS 13-15,T,Technical,638.0,129138.0,124407.0,4731.0,3.8
+All leavers (federal-wide),Other pay plan,A,Administrative,32099.0,116190.0,131902.0,-15712.0,-11.9
+All leavers (federal-wide),Other pay plan,B,Blue collar,5912.0,46797.0,62789.0,-15992.0,-25.5
+All leavers (federal-wide),Other pay plan,C,Clerical,4190.0,57935.0,76009.0,-18074.0,-23.8
+All leavers (federal-wide),Other pay plan,O,Other white collar,5933.0,45905.0,50751.0,-4846.0,-9.5
+All leavers (federal-wide),Other pay plan,P,Professional,101117.0,112274.0,146787.0,-34513.0,-23.5
+All leavers (federal-wide),Other pay plan,T,Technical,2034.0,68853.0,75439.0,-6586.0,-8.7
+All leavers (federal-wide),Senior (SES/SL/ST/EX),A,Administrative,2750.0,184992.0,188601.0,-3609.0,-1.9
+All leavers (federal-wide),Senior (SES/SL/ST/EX),C,Clerical,67.0,188104.0,189319.0,-1215.0,-0.6
+All leavers (federal-wide),Senior (SES/SL/ST/EX),P,Professional,1330.0,189895.0,190527.0,-632.0,-0.3
+All leavers (federal-wide),Senior (SES/SL/ST/EX),T,Technical,2.0,193450.0,193310.0,140.0,0.1

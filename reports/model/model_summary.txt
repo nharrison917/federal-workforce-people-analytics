@@ -1,0 +1,115 @@
+
+--- cells used and separations dropped (federal-wide)
+   period  cells  person_years  separations_used  dropped_no_exposure  dropped_unknown_band  dropped_pct
+ Baseline 281697      15749863           1500926                 1706                  8242         0.66
+Reshaping  36077       2881947            418227                  538                 13771         3.31
+
+--- model diagnostics
+                 model  n_cells  events  alpha  poisson_pearson_dispersion  cameron_trivedi_t  nb_pearson_dispersion  aic_poisson  aic_nb  converged
+ nb_voluntary_baseline   281697 1072769 0.5098                        4.12               17.3                   2.30       892239  608651       True
+nb_voluntary_reshaping    36077  312772 0.4068                        4.96               36.2                   2.02       177301  115950       True
+       nb_all_baseline   281697 1500926 0.5641                        6.10                7.2                   2.68      1190714  718010       True
+      nb_all_reshaping    36077  418227 0.4327                        6.04               51.5                   1.73       225150  136301       True
+
+--- rate ratios, Baseline vs. Reshaping (IRR [95% CI])
+                   factor             level_label              all                         voluntary                 
+                                                          Baseline        Reshaping         Baseline        Reshaping
+                 Age band                   30-39 1.27 [1.21-1.33] 1.25 [1.20-1.30] 1.41 [1.36-1.46] 1.34 [1.30-1.38]
+                 Age band                   50-54 0.98 [0.90-1.07] 0.98 [0.92-1.03] 0.90 [0.80-1.01] 0.80 [0.74-0.87]
+                 Age band                   55-59 1.46 [1.34-1.60] 1.19 [1.10-1.29] 1.42 [1.30-1.55] 1.07 [0.99-1.15]
+                 Age band                   60-64 2.53 [2.33-2.75] 1.80 [1.63-1.99] 2.87 [2.64-3.12] 2.19 [2.01-2.39]
+                 Age band                     65+ 4.16 [3.81-4.54] 2.69 [2.40-3.02] 4.80 [4.38-5.26] 3.32 [3.00-3.67]
+                 Age band                Under 30 1.76 [1.61-1.92] 1.50 [1.40-1.60] 2.02 [1.92-2.11] 1.61 [1.52-1.71]
+         Appointment type Seasonal / intermittent 2.59 [2.22-3.02] 2.03 [1.59-2.59] 1.56 [1.32-1.85] 0.94 [0.74-1.20]
+         Appointment type        Term / temporary 3.71 [2.92-4.71] 2.63 [2.23-3.10] 2.04 [1.79-2.33] 1.90 [1.69-2.14]
+               Grade band     Federal Wage System 0.98 [0.71-1.35] 1.08 [0.85-1.39] 0.88 [0.71-1.08] 0.93 [0.74-1.19]
+               Grade band                GS 01-08 1.58 [1.40-1.78] 1.32 [1.22-1.43] 1.45 [1.37-1.54] 1.29 [1.20-1.39]
+               Grade band                GS 13-15 0.89 [0.83-0.95] 1.18 [1.10-1.25] 0.93 [0.88-0.98] 1.19 [1.12-1.27]
+               Grade band          Other pay plan 0.97 [0.85-1.11] 1.06 [0.93-1.22] 0.89 [0.79-1.00] 0.90 [0.80-1.01]
+               Grade band   Senior (SES/SL/ST/EX) 1.96 [1.74-2.20] 2.18 [1.86-2.54] 2.07 [1.85-2.31] 2.40 [2.01-2.87]
+Length of service (years)                     1-2 1.46 [1.38-1.54] 1.57 [1.41-1.74] 1.47 [1.38-1.57] 1.57 [1.40-1.77]
+Length of service (years)                   11-20 0.88 [0.80-0.96] 0.90 [0.83-0.98] 0.88 [0.80-0.97] 0.84 [0.77-0.92]
+Length of service (years)                     21+ 1.54 [1.33-1.77] 1.62 [1.45-1.82] 1.63 [1.42-1.87] 1.28 [1.15-1.42]
+Length of service (years)                     3-5 1.19 [1.11-1.27] 1.14 [1.04-1.24] 1.20 [1.12-1.28] 1.13 [1.02-1.24]
+Length of service (years)                     < 1 2.33 [2.00-2.71] 2.17 [1.89-2.51] 2.22 [1.89-2.61] 1.82 [1.57-2.11]
+    Occupational category             Blue collar 1.75 [1.50-2.03] 0.75 [0.57-0.97] 1.49 [1.28-1.74] 0.74 [0.56-0.97]
+    Occupational category                Clerical 1.11 [1.02-1.20] 0.95 [0.87-1.04] 1.17 [1.07-1.27] 1.00 [0.94-1.07]
+    Occupational category      Other white collar 1.79 [1.58-2.04] 1.10 [0.94-1.28] 1.77 [1.58-1.99] 1.08 [0.95-1.23]
+    Occupational category            Professional 0.90 [0.85-0.95] 0.85 [0.77-0.94] 0.96 [0.90-1.02] 0.92 [0.85-1.01]
+    Occupational category               Technical 1.23 [1.09-1.39] 0.79 [0.72-0.87] 1.23 [1.10-1.37] 0.82 [0.71-0.95]
+
+--- fiscal-year effects, Baseline
+  outcome level   irr  ci_low  ci_high
+voluntary  2018 1.018   0.989    1.049
+voluntary  2019 1.000   1.000    1.000
+voluntary  2020 0.848   0.803    0.895
+voluntary  2021 1.072   1.030    1.115
+voluntary  2022 1.185   1.121    1.252
+voluntary  2023 0.945   0.907    0.985
+voluntary  2024 0.848   0.804    0.895
+voluntary  2025 0.901   0.857    0.946
+      all  2018 1.047   1.012    1.084
+      all  2019 1.000   1.000    1.000
+      all  2020 0.863   0.821    0.907
+      all  2021 1.062   0.961    1.173
+      all  2022 1.111   1.042    1.184
+      all  2023 0.918   0.870    0.969
+      all  2024 0.834   0.789    0.882
+      all  2025 0.929   0.838    1.029
+
+--- Reshaping observed vs. expected (Baseline model, FY2024 rates)
+  outcome         dimension                   level  observed  observed_excl_drp  expected  ratio  ratio_excl_drp
+voluntary          Age band                Under 30   36893.0            25989.0   22657.0   1.63            1.15
+voluntary          Age band                   30-39   58282.0            37617.0   27458.0   2.12            1.37
+voluntary          Age band                   40-49   50059.0            30581.0   23404.0   2.14            1.31
+voluntary          Age band                   50-54   21018.0            13921.0   10070.0   2.09            1.38
+voluntary          Age band                   55-59   33575.0            20400.0   15799.0   2.13            1.29
+voluntary          Age band                   60-64   60247.0            34917.0   23681.0   2.54            1.47
+voluntary          Age band                     65+   52698.0            33126.0   25351.0   2.08            1.31
+voluntary Length of service                     < 1   30891.0            25189.0   17841.0   1.73            1.41
+voluntary Length of service                     1-2   56422.0            33077.0   26228.0   2.15            1.26
+voluntary Length of service                     3-5   38867.0            24045.0   20966.0   1.85            1.15
+voluntary Length of service                    6-10   41984.0            24915.0   20394.0   2.06            1.22
+voluntary Length of service                   11-20   58174.0            34805.0   26387.0   2.20            1.32
+voluntary Length of service                     21+   86434.0            54520.0   36604.0   2.36            1.49
+voluntary  Appointment type               Permanent  276950.0           169559.0  125738.0   2.20            1.35
+voluntary  Appointment type        Term / temporary   22194.0            16785.0   13046.0   1.70            1.29
+voluntary  Appointment type Seasonal / intermittent   13628.0            10207.0    9636.0   1.41            1.06
+voluntary             Total                     All  312772.0           196551.0  148421.0   2.11            1.32
+      all          Age band                Under 30   54953.0            43960.0   32648.0   1.68            1.35
+      all          Age band                   30-39   74515.0            53716.0   34839.0   2.14            1.54
+      all          Age band                   40-49   67836.0            46928.0   30864.0   2.20            1.52
+      all          Age band                   50-54   38564.0            24892.0   14259.0   2.70            1.75
+      all          Age band                   55-59   55432.0            33551.0   20944.0   2.65            1.60
+      all          Age band                   60-64   66643.0            40798.0   27288.0   2.44            1.50
+      all          Age band                     65+   60284.0            40358.0   31271.0   1.93            1.29
+      all Length of service                     < 1   55577.0            49763.0   29283.0   1.90            1.70
+      all Length of service                     1-2   71449.0            47893.0   36185.0   1.97            1.32
+      all Length of service                     3-5   48095.0            33154.0   27062.0   1.78            1.23
+      all Length of service                    6-10   50778.0            33574.0   25631.0   1.98            1.31
+      all Length of service                   11-20   73059.0            47604.0   32145.0   2.27            1.48
+      all Length of service                     21+  119269.0            72215.0   41809.0   2.85            1.73
+      all  Appointment type               Permanent  344279.0           219626.0  143671.0   2.40            1.53
+      all  Appointment type        Term / temporary   45959.0            40046.0   29010.0   1.58            1.38
+      all  Appointment type Seasonal / intermittent   27989.0            24531.0   19433.0   1.44            1.26
+      all             Total                     All  418227.0           284203.0  192114.0   2.18            1.48
+
+--- tenure curve, permanent employees (rate % a year, selected years)
+ los_year  all_federal_wide  quits  retirements  voluntary
+        0             14.97  11.75         0.13      11.87
+        1              9.05   7.78         0.02       7.80
+        2              6.52   5.89         0.05       5.91
+        3              6.00   5.32         0.10       5.35
+        5              5.79   4.07         1.10       5.06
+       10              5.82   2.14         3.04       4.93
+       15              4.08   1.06         2.50       3.35
+       20              9.35   0.83         7.94       8.07
+       25              8.73   0.54         7.64       7.41
+       30             14.93   0.29        14.13      13.72
+       35             15.80   0.11        15.24      14.78
+       40             30.45   0.88        28.61      29.27
+
+--- leaver vs. workforce salary, Baseline (pay population)
+                   leavers  leaver_n  avg_leaver_salary  avg_workforce_salary  raw_gap  gap_within_grade_occ  gap_within_grade_occ_los
+         Voluntary leavers    458440              84526                 98259   -13733                 -3064                     -2226
+All leavers (federal-wide)    721468              72453                 98259   -25805                 -9402                     -6231

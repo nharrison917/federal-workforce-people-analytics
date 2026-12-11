@@ -10,6 +10,10 @@ data/interim/
 *.duckdb
 *.duckdb.wal
 
+# Fitted model objects (statsmodels pickles; ~10 MB, version-bound, rebuilt by src/06_model.py).
+# The models/*.json metadata (alpha, dispersion, AIC, convergence) is committed.
+models/*.pkl
+
 # Power BI local / cache files (PBIP)
 **/.pbi/localSettings.json
 **/.pbi/cache.abf

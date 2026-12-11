@@ -1,0 +1,30 @@
+{
+  "model": "nb_all_reshaping",
+  "formula": "sep_fw ~ C(los_band, Treatment('6-10')) + C(grade_band, Treatment('GS 09-12')) + C(occ_cat_code, Treatment('A')) + C(age_band, Treatment('40-49')) + C(appointment_type, Treatment('Permanent')) + C(agency, Treatment('VA'))",
+  "family": "NegativeBinomial (NB2), alpha by maximum likelihood",
+  "exposure": "person-years (sum of month-end headcount / 12)",
+  "cov_type": "cluster-robust by agency_code",
+  "n_clusters": 131,
+  "n_cells": 36077,
+  "events": 418227,
+  "person_years": 2881947.4,
+  "converged": true,
+  "alpha": 0.4327,
+  "poisson_pearson_dispersion": 6.04,
+  "cameron_trivedi_alpha": 0.1818,
+  "cameron_trivedi_t": 51.5,
+  "nb_pearson_dispersion": 1.73,
+  "aic_poisson": 225150,
+  "aic_nb": 136301,
+  "reference_levels": {
+    "los_band": "6-10",
+    "grade_band": "GS 09-12",
+    "occ_cat_code": "A",
+    "age_band": "40-49",
+    "appointment_type": "Permanent",
+    "agency": "VA"
+  },
+  "seconds": 6,
+  "outcome": "All separations, federal-wide (excl. transfers out)",
+  "period": "Reshaping"
+}
