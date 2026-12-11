@@ -95,3 +95,25 @@ def test_schedule_group(q, ws, grp):
 ])
 def test_fiscal_year(q, month, fy):
     assert q(f"fiscal_year(DATE '{month}')") == fy
+
+
+@pytest.mark.parametrize("code, out", [
+    ("P", "P"), ("B", "B"), ("*", "U"), ("NO DATA REPORTED", "U"), ("INVALID", "U"), (None, "U"),
+])
+def test_occ_cat_clean(q, code, out):
+    arg = "NULL" if code is None else f"'{code}'"
+    assert q(f"occ_cat_clean({arg})") == out
+
+
+@pytest.mark.parametrize("tenure, schedule, grade_band, out", [
+    ("Career", "Full-time", "GS 09-12", "Permanent"),
+    ("Career-conditional", "Part-time", "GS 01-08", "Permanent"),
+    ("Temporary / SES / other", "Full-time", "Senior (SES/SL/ST/EX)", "Permanent"),
+    ("Temporary / SES / other", "Full-time", "GS 09-12", "Term / temporary"),
+    ("Term / provisional", "Full-time", "Other pay plan", "Term / temporary"),
+    ("Career", "Seasonal", "GS 01-08", "Seasonal / intermittent"),
+    ("Term / provisional", "Intermittent", "GS 09-12", "Seasonal / intermittent"),
+    ("Unknown", "Full-time", "GS 09-12", "Unknown"),
+])
+def test_appointment_type(q, tenure, schedule, grade_band, out):
+    assert q(f"appointment_type('{tenure}', '{schedule}', '{grade_band}')") == out
