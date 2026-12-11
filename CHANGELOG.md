@@ -42,3 +42,11 @@ Project built with Claude Code (Anthropic) directing code and SQL, reviewed by N
 - Findings: 83% of large agency-month gaps traced to a mechanism, led by month-end effective dates; June 2026 duplicate submission (corrects a Stage 02 note); OPM headcount matches exactly; transfers out outnumber transfers in 1.62:1; excluding transfers reorders agency attrition rankings (rank correlation 0.79).
 - `docs/validation_log.md` written. Decisions D22 (June 2026 dedup) and D23 (symmetric federal-wide definition) approved 2026-12-11. External check E4 done: Table Builder matches headcount exactly and monthly events within 0.32%.
 
+## Stage 05: Aggregate for Power BI (2026-12-11)
+
+- `sql/05_01_fact_tables.sql`: three fact tables and nine dimensions at month grain; D22 duplicate removal applied by subtraction from the raw duplicate rows; salary restricted to the D16 pay population at build time.
+- `sql/05_02_fact_checks.sql`: 9 checks prove the facts reproduce the warehouse and Stage 04 exactly (all pass), plus an event-file duplicate check (cohort and redaction effects, no action needed).
+- `src/05_aggregate.py` builds and exports 12 Parquet files to `data/processed/` (38.6 MB) in ~30 s and writes 23 KPI reference values for the Stage 07 measure hand-checks.
+- New rule macros `appointment_type()` and `occ_cat_clean()` with tests (118 tests total). New seed `sql/seeds/duplicate_submissions.csv`.
+- `docs/kpi_definitions.md`: every KPI's definition, competing definitions reconciled with Stage 04 evidence, and reference values.
+- Decisions D24 (appointment-type grain) and D25 (no suppression in tables; rates hidden below an average headcount of 30 in the report) recorded.

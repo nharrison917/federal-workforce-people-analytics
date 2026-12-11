@@ -183,3 +183,25 @@ Full results, methods, and status for every check are in `docs/validation_log.md
 - **Transfers don't pair up:** 1.62 transfers out per transfer in, probably transfers to employers outside FWD coverage. Federal-wide rates exclude transfers on both sides (D23).
 - **OPM's published figures:** headcount matches our row count exactly (Oct 2026 headline and three Table Builder months). Table Builder counts separations and accessions by effective date (supports D18) and agrees with ours within 0.32%; the remainder is late reports in Sep/Oct 2026 files. OPM's "−259,397 since January 20, 2025" is a net-flow figure. The snapshot decline over the same period is ~284K.
 
+## Stage 05: Power BI tables (2026-12-11)
+
+Build: `python src/05_aggregate.py` (~30 s; needs the Stage 03 warehouse and Stage 04 tables). Output: 12 Parquet files in `data/processed/` (38.6 MB). Definitions: `docs/kpi_definitions.md`. Checks: `docs/validation_log.md`, Stage 05.
+
+**Star schema**
+
+| Table | Rows | Grain / content |
+|---|---|---|
+| `fact_headcount` | 9.8M | month × sub-agency × occupational category × grade band × length-of-service band × age band × appointment type → headcount, salary_sum, salary_n |
+| `fact_separations` | 1.1M | the same keys × separation category × DRP flag → separations, salary_sum, salary_n |
+| `fact_accessions` | 0.8M | the same keys × accession category → accessions, salary_sum, salary_n |
+| `dim_date` | 108 | month, calendar and fiscal year, fiscal month, period, provisional and lead-in flags |
+| `dim_agency` | 601 | sub-agency (key) → agency, department, names, pay-population flag |
+| 7 small dimensions | 4–8 each | occupational category, grade band, length-of-service band, age band, appointment type, separation category (voluntary / transfer / retirement / federal-wide flags), accession category (new hire / transfer in / federal-wide flags) |
+
+**Design choices**
+- **Grain (D24).** The plan's grain plus one *appointment type* attribute (Permanent / Term or temporary / Seasonal or intermittent). It collapses tenure group and work schedule, so attrition can be reported for the permanent workforce. Expired-appointment terminations (472K) are concentrated in temporary and seasonal staff. Adding both fields separately would have taken the headcount table from 25 MB to 44 MB; the combined attribute costs 7 MB.
+- **One-column agency key.** Sub-agency codes are unique across agencies (599 codes = 599 pairs), so facts carry `agency_subelement_code` alone and `dim_agency` supplies the agency. Two sub-agency codes appear only in event files (42 rows), so `dim_agency` is built from all three tables.
+- **Salary is restricted when the tables are built.** `salary_sum` and `salary_n` cover the D16 pay population only, so no report measure can average in a heavily redacted agency.
+- **Category flags live on the dimensions.** Voluntary, transfer, retirement, and new-hire flags are fully determined by the category, so they sit on the category dimensions and the facts stay narrow.
+- **D22 is applied without changing the warehouse.** The duplicate copies are identified in the raw rows (the same whole-row hash as Stage 04), converted to fact keys with the same rule macros, and subtracted from the aggregated cells. Stage 03–04 outputs stay exactly as validated.
+- **No small-cell suppression in the tables (D25).** The source is public at record level, and suppression would break totals. Small groups are handled in the report: rates are blank when average headcount is under 30.
