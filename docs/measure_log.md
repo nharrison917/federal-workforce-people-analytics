@@ -12,6 +12,7 @@ All measures live in the `_Measures` table. The formulas below are copied from t
 | Relationships | 23, all many-to-one, single direction, dimension filters fact | A filter on any shared dimension reaches all three fact tables; category dimensions filter only their own fact. |
 | Auto date/time | Off | No hidden date tables; measures use `dim_date` only. |
 | Time intelligence | Not used | `dim_date` is month grain with fiscal columns built in Stage 05, so measures use plain filters and `MAX(dim_date[month])`. |
+| Date-column filter behavior | Automatic | `dim_date` is not marked as a date table, but its relationships join on `month`, a dateTime column. DAX then treats it like one: a `CALCULATE` filter on `dim_date[month]` also removes every other `dim_date` filter, including the report's `is_lead_in` filter. A filter on another column (e.g. `month_label`) does not; `KEEPFILTERS` turns the behavior off. Verified with a DAX query 2026-12-13. Measures still write `REMOVEFILTERS ( dim_date )` where they depend on it, so the intent is visible. |
 
 ## Workforce size
 
@@ -26,7 +27,7 @@ RETURN
     CALCULATE ( SUM ( fact_headcount[headcount] ), dim_date[month] = LastMonth )
 ```
 
-**Why written this way:** headcount is a snapshot (semi-additive). Summing across months counts the same people once per month: a plain `SUM` gives 27,407,556 for FY2024, twelve times the true size. `MAX` finds the last month in the current filter context, and `CALCULATE` replaces the month filter with that one month. Other filters on `dim_date` (for example fiscal year) stay in place, which is harmless because the last month always lies inside them.
+**Why written this way:** headcount is a snapshot (semi-additive). Summing across months counts the same people once per month: a plain `SUM` gives 27,407,556 for FY2024, twelve times the true size. `MAX` finds the last month in the current filter context, and `CALCULATE` filters to that one month. Because `dim_date[month]` is the date column the relationships use, that filter also removes every other `dim_date` filter (fiscal year, `is_lead_in`; see model settings). That is harmless here, because the last month always lies inside them. *(Corrected 2026-12-13: an earlier version said the other date filters stay in place.)*
 
 **Format:** `#,0`
 
@@ -57,6 +58,40 @@ AVERAGEX ( VALUES ( dim_date[month] ), [Headcount] )
 | Whole window, Oct 2017 – Aug 2026 (107 months) | 2,167,183 (DuckDB) | 2,167,183 | Match; confirms the lead-in filter (108 months would give 2,166,448) |
 
 Checked 2026-12-11.
+
+### Headcount Change
+
+**Plain English:** headcount at the end of the selection minus headcount at the end of the month before it. For FY2025, Sep 2025 minus Sep 2024. Not the same as Net Change: see `kpi_definitions.md` and the FY2025/FY2026 rows below.
+
+```dax
+Headcount Change =
+VAR FirstMonth = MIN ( dim_date[month] )
+VAR PriorMonth = EDATE ( FirstMonth, -1 )
+VAR FirstMonthInModel = CALCULATE ( MIN ( dim_date[month] ), REMOVEFILTERS ( dim_date ) )
+VAR PriorHC =
+    CALCULATE ( SUM ( fact_headcount[headcount] ), REMOVEFILTERS ( dim_date ), dim_date[month] = PriorMonth )
+RETURN
+    IF ( FirstMonth > FirstMonthInModel, [Headcount] - PriorHC )
+```
+
+**Why written this way:**
+- **The prior month lies outside the selection.** For FY2018 it is the Sep 2017 lead-in month, which the report filter hides; this is the measure D2 loaded it for. `REMOVEFILTERS ( dim_date )` clears all date filters inside this one calculation; filters from other dimensions (agency, grade, …) still apply, so an agency's change compares that agency's two snapshots. The date-column behavior in model settings would clear them anyway (tested: the measure gives the same results without it), but the explicit version states the intent and does not depend on how the relationship is typed.
+- **Guard against a silent wrong answer.** If no earlier month exists (a selection starting at Sep 2017 itself), `PriorHC` is BLANK and `[Headcount] − BLANK` would return the full headcount, since BLANK acts as 0 in arithmetic. The `IF` returns BLANK instead. It tests whether the prior month exists in the model, not whether `PriorHC` is blank, so a segment with no one in the prior month correctly shows +N.
+- `EDATE ( date, -1 )` moves back one calendar month.
+- No D25 threshold: it is a count.
+
+**Format:** `+#,0;-#,0;0`
+
+| Hand-check | Reference | Power BI | Result |
+|---|---|---|---|
+| FY2018–FY2026, every fiscal year | DuckDB (e.g. FY2024 +52,200; FY2025 −122,997; FY2026, 11 months, −165,387) | Same | Match, all 9 years |
+| Oct 2017 (prior month is the hidden lead-in) | −2,298 | −2,298 | Match; confirms the measure reaches Sep 2017 |
+| Whole window, Oct 2017 – Aug 2026 | −62,915 (Aug 2026 − Sep 2017) | −62,915 | Match |
+| Selection starting Sep 2017 (no filter) | BLANK (no prior month) | BLANK | Match; confirms the guard |
+| FY2025, sum of per-agency changes | −122,997 | −122,997 | Match; adds across agencies |
+| FY2025 / FY2026 vs. Net Change | −122,997 vs. −216,322; −165,387 vs. −48,467 | Same | Expected: Sep 2025 DRP exits count in September separations but leave the October snapshot |
+
+Checked 2026-12-13.
 
 ## Attrition
 
@@ -242,6 +277,27 @@ RETURN
 
 **Format:** `0.00%`
 
+### Monthly Separation Rate (agency view)
+
+**Plain English:** separations per 100 employees per month, not annualized. For one month, that month's separations ÷ its headcount; for a longer selection, the average monthly rate.
+
+```dax
+Monthly Separation Rate (agency view) =
+VAR AvgHC = [Average Headcount]
+RETURN
+    IF (
+        AvgHC >= [Min Reliable Headcount],
+        DIVIDE ( [Separations], AvgHC ) / [Months in Period]
+    )
+```
+
+**Why written this way:**
+- Annualizing turns a spike month into an alarming figure (Sep 2025: 72.84%); the monthly rate shows it as 6.07% of the workforce in one month. It is also the scale JOLTS publishes, for the optional benchmark page.
+- Dividing by `[Months in Period]` makes it exactly the annual rate ÷ 12 for any selection, so the two measures cannot disagree.
+- D25 rule and "(agency view)" label as for every separation rate.
+
+**Format:** `0.00%`
+
 ### Hand-checks: separations and rates
 
 DuckDB values recomputed from `data/processed/` with the same definitions (2026-12-13).
@@ -265,8 +321,11 @@ DuckDB values recomputed from `data/processed/` with the same definitions (2026-
 | FY2018–FY2024 | Voluntary rate with vs. excl. DRP | Equal | Equal | Match |
 | Appalachian Regional Commission (avg headcount 5.5) | Both voluntary rates | BLANK; 6 voluntary separations shown | BLANK | Match; confirms D25 rule |
 | FY2024, `sep_group` = Quit | Retirements / Transfers Out | BLANK (filters intersect) | BLANK | Match |
+| Single months: Oct 2017, Sep 2024, Sep 2025, Aug 2026 | Monthly Separation Rate (agency view) | 0.99% / 0.87% / 6.07% / 0.52% | Same | Match |
+| FY2018–FY2026 | Monthly rate vs. agency-view annual rate ÷ 12 | Equal | Equal (e.g. FY2025 1.357%) | Match, all 9 years |
+| Appalachian Regional Commission (avg headcount 5.5) | Monthly Separation Rate (agency view) | BLANK | BLANK | Match; confirms D25 rule |
 
-Four measures above checked 2026-12-13 with DAX queries over the MCP connection (`is_lead_in = FALSE` applied in the query, since report filters don't reach DAX queries).
+Rows from Retirements onward checked 2026-12-13 with DAX queries over the MCP connection (`is_lead_in = FALSE` applied in the query, since report filters don't reach DAX queries).
 
 ## Hiring and net flow
 

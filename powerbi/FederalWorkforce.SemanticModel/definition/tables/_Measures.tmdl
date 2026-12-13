@@ -141,6 +141,29 @@ table _Measures
 		formatString: +#,0;-#,0;0
 		lineageTag: 01f7445a-68b8-4b77-9303-8c8a0fca68ab
 
+	measure 'Headcount Change' =
+			
+			VAR FirstMonth = MIN ( dim_date[month] )
+			VAR PriorMonth = EDATE ( FirstMonth, -1 )
+			VAR FirstMonthInModel = CALCULATE ( MIN ( dim_date[month] ), REMOVEFILTERS ( dim_date ) )
+			VAR PriorHC =
+			    CALCULATE ( SUM ( fact_headcount[headcount] ), REMOVEFILTERS ( dim_date ), dim_date[month] = PriorMonth )
+			RETURN
+			    IF ( FirstMonth > FirstMonthInModel, [Headcount] - PriorHC )
+		formatString: +#,0;-#,0;0
+		lineageTag: 90eece40-aeaa-45c0-a716-3bfa7413a246
+
+	measure 'Monthly Separation Rate (agency view)' =
+			
+			VAR AvgHC = [Average Headcount]
+			RETURN
+			    IF (
+			        AvgHC >= [Min Reliable Headcount],
+			        DIVIDE ( [Separations], AvgHC ) / [Months in Period]
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 9e939e4b-1d3e-4d4b-b696-046b4e2135e6
+
 	column Column1
 		dataType: string
 		isHidden
