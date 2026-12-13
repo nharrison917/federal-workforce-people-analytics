@@ -267,3 +267,114 @@ DuckDB values recomputed from `data/processed/` with the same definitions (2026-
 | FY2024, `sep_group` = Quit | Retirements / Transfers Out | BLANK (filters intersect) | BLANK | Match |
 
 Four measures above checked 2026-12-13 with DAX queries over the MCP connection (`is_lead_in = FALSE` applied in the query, since report filters don't reach DAX queries).
+
+## Hiring and net flow
+
+### Accessions
+
+**Plain English:** the number of accession actions (hires and transfers in) effective in the selected months (D18).
+
+```dax
+Accessions = SUM ( fact_accessions[accessions] )
+```
+
+**Why written this way:** the twin of Separations. Accessions are a flow, so a plain `SUM` is correct; shared dimensions reach `fact_accessions` through its own relationships.
+
+**Format:** `#,0`
+
+### New Hires
+
+**Plain English:** accessions excluding transfers in: people new to federal service.
+
+```dax
+New Hires =
+CALCULATE ( [Accessions], dim_accession_category[is_new_hire] = TRUE () )
+```
+
+**Why written this way:** the dimension-flag pattern. `is_new_hire` is TRUE for the three new-hire categories (competitive, excepted, SES). `counts_federal_wide` selects the same rows today, but the flag named after the measure states its meaning, as `is_transfer_out` does for Transfers Out.
+
+**Format:** `#,0`
+
+### Hire Rate (agency view)
+
+**Plain English:** all accessions, including transfers in, per 100 employees per year. Pairs with Separation Rate (agency view).
+
+```dax
+Hire Rate (agency view) =
+VAR AvgHC = [Average Headcount]
+RETURN
+    IF (
+        AvgHC >= [Min Reliable Headcount],
+        DIVIDE ( [Accessions], AvgHC ) * 12 / [Months in Period]
+    )
+```
+
+**Why written this way:** the separation-rate template with accessions as the numerator: D25 BLANK rule, totals divided, annualized. Named to match the separation rates, because D23 pairs agency view with agency view and federal-wide with federal-wide.
+
+**Format:** `0.00%`
+
+### Hire Rate (federal-wide)
+
+**Plain English:** new hires per 100 employees per year, excluding transfers in (D23). Pairs with Separation Rate (federal-wide).
+
+```dax
+Hire Rate (federal-wide) =
+VAR AvgHC = [Average Headcount]
+RETURN
+    IF (
+        AvgHC >= [Min Reliable Headcount],
+        DIVIDE ( [New Hires], AvgHC ) * 12 / [Months in Period]
+    )
+```
+
+**Why written this way:** identical to the agency view except the numerator. Transfers in are excluded for symmetry with the federal-wide separation rate; transfers out outnumber transfers in 1.62 to 1 (validation I16), so mixing views would overstate net hiring.
+
+**Format:** `0.00%`
+
+### Net Change
+
+**Plain English:** accessions minus separations in the selected months. Positive means the workforce gained people.
+
+```dax
+Net Change = [Accessions] - [Separations]
+```
+
+**Why written this way:**
+- **BLANK acts as 0 in arithmetic.** A segment with separations but no accessions returns a negative number, not BLANK; the result is BLANK only when both inputs are BLANK.
+- No D25 threshold: it is a count, not a rate.
+- All accessions minus all separations: the agency view. Because transfers out outnumber transfers in, it understates the government-wide gain; see Net Change (federal-wide).
+
+**Format:** `+#,0;-#,0;0` (sign shown on gains)
+
+### Net Change (federal-wide)
+
+**Plain English:** people entering federal service minus people leaving it. Moves between agencies are left out on both sides.
+
+```dax
+Net Change (federal-wide) = [New Hires] - [Separations (federal-wide)]
+```
+
+**Why written this way:**
+- Built only from existing measures, so each transfer rule stays in one place: `is_new_hire` on the accession side, `counts_federal_wide` on the separation side.
+- **Which one to use (D4, D23):** this version for government-wide trends; Net Change (agency view) for a single agency, where a transfer does change its workforce. Transfers out outnumber transfers in (validation I16), so the agency view understates the government-wide gain by 10,000–22,000 a year (FY2024: +60,328 vs. +77,784).
+- **FY2022 is the exception:** transfers in (55,398, about three times a normal year) exceeded transfers out (47,950), so the federal-wide figure is lower that year (+11,287 vs. +18,735).
+- Same BLANK arithmetic as Net Change.
+
+**Format:** `+#,0;-#,0;0`
+
+### Hand-checks: hiring and net flow
+
+DuckDB values recomputed from `data/processed/` with the same definitions. Power BI values from DAX queries over the MCP connection, with `is_lead_in = FALSE` applied in the query.
+
+| Check | Measure | Reference | Power BI | Result |
+|---|---|---|---|---|
+| FY2024 | Accessions / New Hires | 283,157 / 267,442 | 283,157 / 267,442 | Match |
+| FY2024 | Hire Rate agency view / federal-wide | 12.40% / 11.71% | 12.40% / 11.71% | Match |
+| FY2025 | Net Change | −216,322 | −216,322 | Match |
+| FY2018–FY2026 | All five measures, every fiscal year | DuckDB (e.g. FY2022 308,800 / 253,402 / 14.24% / 11.68% / +18,735) | Same | Match, all 45 values |
+| Whole window (107 months) | Accessions / Net Change | 2,292,660 / +22,485 (2,292,660 − 2,270,175) | Same | Match |
+| Appalachian Regional Commission (avg headcount 5.5) | Both hire rates; Net Change | BLANK; 8 accessions shown; −1 | BLANK; −1 | Match; confirms D25 rule and BLANK arithmetic |
+| FY2018–FY2026 | Net Change (federal-wide), every fiscal year | DuckDB (e.g. FY2024 +77,784; FY2025 −206,306; FY2022 +11,287) | Same | Match, all 9 years |
+| Whole window (107 months) | Net Change (federal-wide) | +126,846 (2,124,170 − 1,997,324; also the sum of the nine years) | +126,846 | Match |
+
+Checked 2026-12-13.

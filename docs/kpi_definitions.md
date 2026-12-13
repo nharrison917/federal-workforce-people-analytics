@@ -26,7 +26,8 @@ Where the choice of definition changes the answer, the alternatives and their si
 | **Headcount** | Employees in pay status at month end. For a multi-month selection, the last month in the selection. | Aug 2026: **2,024,832**; Sep 2024: **2,313,216** |
 | **Average headcount** | See conventions. | FY2024: **2,283,963** |
 | **Headcount change** | Headcount at the end of the period − headcount at the end of the prior period. | — |
-| **Net change** | Accessions − separations in the period. | FY2025: **−216,322** |
+| **Net change, agency view** | Accessions − separations in the period, transfers included. Default for agency views: a transfer changes the agency's workforce. | FY2025: **−216,322** |
+| **Net change, federal-wide** | New hires − separations excluding transfers out, in the period. Default for government-wide trends: a move between agencies is not a gain or loss to federal service (D4, D23). | FY2024: **+77,784** (agency view +60,328); FY2025: **−206,306** |
 
 **Headcount change is not net change.** OPM's dashboard headline "−259,397 since January 20, 2025" is a net-change figure. Headcount fell about 284K over the same span (E3). The difference is headcount movement without a personnel action: unpaid seasonal and school-year staff, cancelled actions, reporting artifacts (validation check 1). The report labels which one each visual shows.
 
@@ -81,5 +82,5 @@ Where the choice of definition changes the answer, the alternatives and their si
 
 - **Provisional months** (Jun – Aug 2026) are visibly marked on time-series visuals.
 - **Period shading** (Baseline, Reshaping, After) on trend visuals.
-- **Definition labels:** any separation or hire rate states agency view or federal-wide, and voluntary rates state whether DRP is included.
+- **Definition labels:** any separation rate, hire rate, or net change states agency view or federal-wide, and voluntary rates state whether DRP is included.
 - **Small groups (D25):** rate KPIs return blank when the average headcount in the current filter is under 30, because a rate on a handful of people swings wildly from one or two exits. Counts are always shown. Nothing is suppressed in the underlying tables: the source is public at record level, and suppression would stop totals adding up to the validated figures. The Data Notes page states this rule.

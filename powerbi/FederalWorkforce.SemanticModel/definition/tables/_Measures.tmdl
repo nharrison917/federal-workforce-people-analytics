@@ -101,6 +101,46 @@ table _Measures
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 04c6d1e0-bb4a-4001-b873-d53f3ef0978f
 
+	measure Accessions = SUM ( fact_accessions[accessions] )
+		formatString: #,0
+		lineageTag: 4ac3252c-2385-49f1-859a-3f936378f993
+
+	measure 'New Hires' =
+			
+			CALCULATE ( [Accessions], dim_accession_category[is_new_hire] = TRUE () )
+		formatString: #,0
+		lineageTag: b078b995-140b-490e-9c12-c51c563e0ab4
+
+	measure 'Hire Rate (agency view)' =
+			
+			VAR AvgHC = [Average Headcount]
+			RETURN
+			    IF (
+			        AvgHC >= [Min Reliable Headcount],
+			        DIVIDE ( [Accessions], AvgHC ) * 12 / [Months in Period]
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 38650e32-fbca-4d42-b013-758dd5188f1d
+
+	measure 'Hire Rate (federal-wide)' =
+			
+			VAR AvgHC = [Average Headcount]
+			RETURN
+			    IF (
+			        AvgHC >= [Min Reliable Headcount],
+			        DIVIDE ( [New Hires], AvgHC ) * 12 / [Months in Period]
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f5429028-23d8-4e36-8c54-e4c3e05bef01
+
+	measure 'Net Change' = [Accessions] - [Separations]
+		formatString: +#,0;-#,0;0
+		lineageTag: 4df1a28e-2384-4d78-80f8-647a8d0eadb2
+
+	measure 'Net Change (federal-wide)' = [New Hires] - [Separations (federal-wide)]
+		formatString: +#,0;-#,0;0
+		lineageTag: 01f7445a-68b8-4b77-9303-8c8a0fca68ab
+
 	column Column1
 		dataType: string
 		isHidden
