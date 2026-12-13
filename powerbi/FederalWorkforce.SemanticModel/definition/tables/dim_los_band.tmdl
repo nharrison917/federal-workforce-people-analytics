@@ -1,0 +1,35 @@
+table dim_los_band
+	lineageTag: 648dc4f6-d561-40b3-a65a-f6b2d0b0a8d2
+
+	column los_band
+		dataType: string
+		lineageTag: a273de4f-688e-46c5-a1e0-ebe895cfb669
+		summarizeBy: none
+		sourceColumn: los_band
+		sortByColumn: sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort
+		dataType: int64
+		formatString: 0
+		lineageTag: 8084fbdd-40e0-4eae-91bb-0bf9a0ef3702
+		summarizeBy: sum
+		sourceColumn: sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_los_band = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_los_band.parquet"))
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

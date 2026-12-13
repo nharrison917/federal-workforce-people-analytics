@@ -1,0 +1,64 @@
+table dim_accession_category
+	lineageTag: 9fbb044a-0509-4f30-8069-b059feba9388
+
+	column acc_group
+		dataType: string
+		lineageTag: 8e04b6a4-d7db-42b2-83cf-c5202f48d5af
+		summarizeBy: none
+		sourceColumn: acc_group
+		sortByColumn: sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_new_hire
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f6c68354-bf5e-49d1-ad09-95f7b17ff874
+		summarizeBy: none
+		sourceColumn: is_new_hire
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_transfer_in
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f2e0db17-38ca-464b-8f68-4acb4dc58dc8
+		summarizeBy: none
+		sourceColumn: is_transfer_in
+
+		annotation SummarizationSetBy = Automatic
+
+	column counts_federal_wide
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 79f9bb13-205a-4aba-bb14-a5e21fa420a8
+		summarizeBy: none
+		sourceColumn: counts_federal_wide
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b877622-8fde-4cee-a457-90a6dfe7ad49
+		summarizeBy: none
+		sourceColumn: sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_accession_category = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_accession_category.parquet"))
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

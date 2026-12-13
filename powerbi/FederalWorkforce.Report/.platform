@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "FederalWorkforce"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8de8f38c-cfb2-485a-b4ce-a4b9aa140af3"
+  }
+}

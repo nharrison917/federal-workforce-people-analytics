@@ -1,0 +1,35 @@
+table dim_grade_band
+	lineageTag: 4d6ba64b-0694-4698-a56d-ec46e0b36e46
+
+	column grade_band
+		dataType: string
+		lineageTag: 91816c16-81d7-4a09-9ca0-cc39e47b0baf
+		summarizeBy: none
+		sourceColumn: grade_band
+		sortByColumn: sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort
+		dataType: int64
+		formatString: 0
+		lineageTag: c07d37e0-4bf7-4b73-b61f-92bddf994a47
+		summarizeBy: sum
+		sourceColumn: sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_grade_band = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_grade_band.parquet"))
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

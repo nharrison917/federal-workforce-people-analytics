@@ -1,0 +1,46 @@
+table dim_occupation_category
+	lineageTag: 50fccbbc-2aea-4b61-a2dc-05ad837110be
+
+	column occ_cat_code
+		dataType: string
+		lineageTag: 75483cb5-5380-4d2f-967d-091a867396ee
+		summarizeBy: none
+		sourceColumn: occ_cat_code
+		sortByColumn: sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column occ_cat
+		dataType: string
+		lineageTag: bfbe850b-cdd5-44cb-bd93-04ac33cc8eeb
+		summarizeBy: none
+		sourceColumn: occ_cat
+		sortByColumn: sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort
+		dataType: int64
+		formatString: 0
+		lineageTag: 11f706cf-b86b-42ce-a600-2ca876dc94d2
+		summarizeBy: sum
+		sourceColumn: sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_occupation_category = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_occupation_category.parquet"))
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

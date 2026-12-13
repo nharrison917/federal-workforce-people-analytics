@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "FederalWorkforce"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "14e85b5d-bc05-4c94-877b-0582932928d9"
+  }
+}

@@ -1,0 +1,7 @@
+expression DataFolder = "C:\Projects\federal_workforce_people_analytics\data\processed\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 7f0baa10-a628-4710-adb1-44e9123ad020
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

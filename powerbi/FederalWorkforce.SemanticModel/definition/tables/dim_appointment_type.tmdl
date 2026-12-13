@@ -1,0 +1,35 @@
+table dim_appointment_type
+	lineageTag: 67650a72-c4d2-4c02-862d-74bf33ce5465
+
+	column appointment_type
+		dataType: string
+		lineageTag: 94bef467-6722-4659-985b-f1c533491f09
+		summarizeBy: none
+		sourceColumn: appointment_type
+		sortByColumn: sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e99ff1c-7ac9-4f09-a1b1-7d8ecdc4eaf4
+		summarizeBy: sum
+		sourceColumn: sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_appointment_type = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_appointment_type.parquet"))
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

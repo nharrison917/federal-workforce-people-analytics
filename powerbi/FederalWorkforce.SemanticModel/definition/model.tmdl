@@ -1,0 +1,31 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["DataFolder","dim_date","dim_accession_category","dim_age_band","dim_appointment_type","dim_grade_band","dim_los_band","dim_occupation_category","dim_separation_category","fact_accessions","fact_headcount","fact_separations","dim_agency","_Measures"]
+
+ref table dim_date
+ref table dim_accession_category
+ref table dim_age_band
+ref table dim_appointment_type
+ref table dim_grade_band
+ref table dim_los_band
+ref table dim_occupation_category
+ref table dim_separation_category
+ref table fact_accessions
+ref table fact_headcount
+ref table fact_separations
+ref table dim_agency
+ref table _Measures
+
+ref cultureInfo en-US
+

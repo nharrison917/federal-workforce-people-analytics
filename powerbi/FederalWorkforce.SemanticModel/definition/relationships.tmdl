@@ -1,0 +1,92 @@
+relationship AutoDetected_12158176-1887-4a62-853e-bc64bf39abc7
+	fromColumn: fact_accessions.acc_group
+	toColumn: dim_accession_category.acc_group
+
+relationship AutoDetected_9c65554a-da93-4acd-8804-f99120ccab81
+	fromColumn: fact_accessions.age_band
+	toColumn: dim_age_band.age_band
+
+relationship AutoDetected_03b0da46-d55e-4b44-81d3-b10cf2b6d0a9
+	fromColumn: fact_headcount.age_band
+	toColumn: dim_age_band.age_band
+
+relationship AutoDetected_b3a7f7e6-1872-41f9-8608-740c8e7d037d
+	fromColumn: fact_separations.age_band
+	toColumn: dim_age_band.age_band
+
+relationship AutoDetected_d879133d-68a6-454e-92fb-07ac068246f6
+	fromColumn: fact_accessions.appointment_type
+	toColumn: dim_appointment_type.appointment_type
+
+relationship AutoDetected_ecbe2e25-0c7f-4a3b-b3db-fa651c6b58b5
+	fromColumn: fact_headcount.appointment_type
+	toColumn: dim_appointment_type.appointment_type
+
+relationship AutoDetected_920770c6-3214-4173-8154-88ba99e35cf1
+	fromColumn: fact_separations.appointment_type
+	toColumn: dim_appointment_type.appointment_type
+
+relationship AutoDetected_8f486aa2-0135-4477-beba-e0612892b19d
+	fromColumn: fact_accessions.grade_band
+	toColumn: dim_grade_band.grade_band
+
+relationship AutoDetected_d53a1c36-c2a1-4e97-a3ea-83ff947ee581
+	fromColumn: fact_headcount.grade_band
+	toColumn: dim_grade_band.grade_band
+
+relationship AutoDetected_8d714f07-a76d-4c74-9fab-7c38f590eb92
+	fromColumn: fact_separations.grade_band
+	toColumn: dim_grade_band.grade_band
+
+relationship AutoDetected_fdc957cc-4d45-452b-8fb9-e879bbd3dc50
+	fromColumn: fact_accessions.los_band
+	toColumn: dim_los_band.los_band
+
+relationship AutoDetected_171b6d9c-c8d8-4250-a873-b6dd583cd5d5
+	fromColumn: fact_headcount.los_band
+	toColumn: dim_los_band.los_band
+
+relationship AutoDetected_1e44af19-4baa-4270-9e7b-9055950d1b7d
+	fromColumn: fact_separations.los_band
+	toColumn: dim_los_band.los_band
+
+relationship AutoDetected_3519d747-f96f-40d7-829d-7c4016dd69d1
+	fromColumn: fact_accessions.occ_cat_code
+	toColumn: dim_occupation_category.occ_cat_code
+
+relationship AutoDetected_038e3968-1e12-4a4a-a13b-a902b27f8337
+	fromColumn: fact_headcount.occ_cat_code
+	toColumn: dim_occupation_category.occ_cat_code
+
+relationship AutoDetected_a7421ebf-b957-4d40-9bd7-35eb36755c8a
+	fromColumn: fact_separations.occ_cat_code
+	toColumn: dim_occupation_category.occ_cat_code
+
+relationship AutoDetected_af5f6523-facf-4e44-929a-57510021cc6e
+	fromColumn: fact_separations.sep_group
+	toColumn: dim_separation_category.sep_group
+
+relationship eb008aa7-74bd-0721-f828-f432233bde69
+	fromColumn: fact_headcount.month
+	toColumn: dim_date.month
+
+relationship d0d3f721-f632-016b-8461-3e86a9dffc92
+	fromColumn: fact_headcount.agency_subelement_code
+	toColumn: dim_agency.agency_subelement_code
+
+relationship fcb5be75-446f-e299-4e2f-eebe01ec2b23
+	fromColumn: fact_separations.agency_subelement_code
+	toColumn: dim_agency.agency_subelement_code
+
+relationship 249d9ef9-049b-6a56-8816-59d1755efe42
+	fromColumn: fact_separations.month
+	toColumn: dim_date.month
+
+relationship db5316dd-b333-6835-6175-ba403b09575a
+	fromColumn: fact_accessions.month
+	toColumn: dim_date.month
+
+relationship 9305c545-48d9-3675-95f4-c2f4c82d0cfc
+	fromColumn: fact_accessions.agency_subelement_code
+	toColumn: dim_agency.agency_subelement_code
+

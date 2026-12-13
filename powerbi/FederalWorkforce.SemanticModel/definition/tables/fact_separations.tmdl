@@ -1,0 +1,119 @@
+table fact_separations
+	lineageTag: 29f3da8b-9442-4d25-9a6b-c84d207c733f
+
+	column month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f01d9e9f-eb1a-45fc-8594-427f54a9e64f
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column agency_subelement_code
+		dataType: string
+		lineageTag: cd7c99b9-40c7-42b1-a2a1-e9e48d41002b
+		summarizeBy: none
+		sourceColumn: agency_subelement_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column occ_cat_code
+		dataType: string
+		lineageTag: daa61789-6e8a-4acf-a73e-86e2f6432cce
+		summarizeBy: none
+		sourceColumn: occ_cat_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column grade_band
+		dataType: string
+		lineageTag: 599009fe-770f-41ca-aef2-a0e659876072
+		summarizeBy: none
+		sourceColumn: grade_band
+
+		annotation SummarizationSetBy = Automatic
+
+	column los_band
+		dataType: string
+		lineageTag: 400ad856-0687-4495-a9f1-3c3ff099c582
+		summarizeBy: none
+		sourceColumn: los_band
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_band
+		dataType: string
+		lineageTag: 262abd3b-7c78-491d-b151-3bd32a7b058b
+		summarizeBy: none
+		sourceColumn: age_band
+
+		annotation SummarizationSetBy = Automatic
+
+	column appointment_type
+		dataType: string
+		lineageTag: f7978fe4-a6c5-4a2f-b124-594bb565ab25
+		summarizeBy: none
+		sourceColumn: appointment_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column sep_group
+		dataType: string
+		lineageTag: 8d77f5dc-763b-43f3-9a7f-7d4c99fc27f8
+		summarizeBy: none
+		sourceColumn: sep_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_drp
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7bcafe54-cfec-4ceb-9d90-63f80b569cc2
+		summarizeBy: none
+		sourceColumn: is_drp
+
+		annotation SummarizationSetBy = Automatic
+
+	column separations
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e0b3cc1-22b9-4d8c-b5c5-deab221f80d8
+		summarizeBy: sum
+		sourceColumn: separations
+
+		annotation SummarizationSetBy = Automatic
+
+	column salary_sum
+		dataType: double
+		lineageTag: 4bf0fc5a-f3b2-4d32-bb99-ffed88820ec0
+		summarizeBy: sum
+		sourceColumn: salary_sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column salary_n
+		dataType: int64
+		formatString: 0
+		lineageTag: 66f1d3cc-e5e4-47ef-b9a8-a3ccacc3299f
+		summarizeBy: sum
+		sourceColumn: salary_n
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_separations = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "fact_separations.parquet"))
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

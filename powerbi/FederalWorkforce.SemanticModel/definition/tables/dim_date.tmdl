@@ -1,0 +1,122 @@
+table dim_date
+	lineageTag: e7e9aa07-7650-4c7b-b41c-4ba35cf35c04
+
+	column month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c02cec9c-63f4-4d1e-905e-304da25ebcbb
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 7fc60680-87d4-42f7-8157-a7e46f499fbf
+		summarizeBy: sum
+		sourceColumn: year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_num
+		dataType: int64
+		formatString: 0
+		lineageTag: d71b27fd-2323-45a4-abf6-b6bcf599772f
+		summarizeBy: sum
+		sourceColumn: month_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_label
+		dataType: string
+		lineageTag: e6afcba9-c16c-4a3c-bda9-608f175faf34
+		summarizeBy: none
+		sourceColumn: month_label
+		sortByColumn: month
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 99d2901d-e6c2-4c8c-ad85-321324151476
+		summarizeBy: sum
+		sourceColumn: fiscal_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_year_label
+		dataType: string
+		lineageTag: f203493b-5952-4c04-bd19-d2ce1e276199
+		summarizeBy: none
+		sourceColumn: fiscal_year_label
+		sortByColumn: fiscal_year
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_month
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a61b711-c322-4520-aba6-22d7033dcc3f
+		summarizeBy: sum
+		sourceColumn: fiscal_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column period
+		dataType: string
+		lineageTag: 3387921d-6efd-4124-9de5-83eb65b9b08b
+		summarizeBy: none
+		sourceColumn: period
+		sortByColumn: period_sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column period_sort
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e2d673e-3d09-42ee-95c3-68fa74338773
+		summarizeBy: sum
+		sourceColumn: period_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_provisional
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9a54d53f-0d3f-4fed-9c54-090e0ecb257e
+		summarizeBy: none
+		sourceColumn: is_provisional
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_lead_in
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: eb3c1ba3-1284-4954-9551-e8d8351ae9cc
+		summarizeBy: none
+		sourceColumn: is_lead_in
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_date.parquet"))
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

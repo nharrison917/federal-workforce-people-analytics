@@ -1,0 +1,150 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "7767c2b3735b024fa200",
+  "position": {
+    "x": 10.393700787401574,
+    "y": 0,
+    "z": 0,
+    "height": 411.96850393700788,
+    "width": 1398.4251968503936,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Headcount"
+                }
+              },
+              "queryRef": "_Measures.Headcount",
+              "nativeQueryRef": "Headcount"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Average Headcount"
+                }
+              },
+              "queryRef": "_Measures.Average Headcount",
+              "nativeQueryRef": "Average Headcount"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_date"
+                    }
+                  },
+                  "Property": "fiscal_year_label"
+                }
+              },
+              "queryRef": "dim_date.fiscal_year_label",
+              "nativeQueryRef": "fiscal_year_label"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Separations"
+                }
+              },
+              "queryRef": "_Measures.Separations",
+              "nativeQueryRef": "Separations"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Separation Rate (agency view)"
+                }
+              },
+              "queryRef": "_Measures.Separation Rate (agency view)",
+              "nativeQueryRef": "Separation Rate (agency view)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Separation Rate (federal-wide)"
+                }
+              },
+              "queryRef": "_Measures.Separation Rate (federal-wide)",
+              "nativeQueryRef": "Separation Rate (federal-wide)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Separations (federal-wide)"
+                }
+              },
+              "queryRef": "_Measures.Separations (federal-wide)",
+              "nativeQueryRef": "Separations (federal-wide)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Voluntary Separations"
+                }
+              },
+              "queryRef": "_Measures.Voluntary Separations",
+              "nativeQueryRef": "Voluntary Separations"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Voluntary Separations (excl. DRP)"
+                }
+              },
+              "queryRef": "_Measures.Voluntary Separations (excl. DRP)",
+              "nativeQueryRef": "Voluntary Separations (excl. DRP)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

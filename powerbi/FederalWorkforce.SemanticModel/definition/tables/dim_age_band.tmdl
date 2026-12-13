@@ -1,0 +1,35 @@
+table dim_age_band
+	lineageTag: 265ff14f-acb1-46b8-8f63-0b882b9e6028
+
+	column age_band
+		dataType: string
+		lineageTag: cb315f75-b784-41d5-98a5-eab670f1288a
+		summarizeBy: none
+		sourceColumn: age_band
+		sortByColumn: sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort
+		dataType: int64
+		formatString: 0
+		lineageTag: 8ff396c5-19c0-41e3-bebf-6d76b98e8511
+		summarizeBy: sum
+		sourceColumn: sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_age_band = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_age_band.parquet"))
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

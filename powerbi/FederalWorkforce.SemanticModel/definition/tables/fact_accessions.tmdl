@@ -1,0 +1,110 @@
+table fact_accessions
+	lineageTag: 69ffae90-9292-4f4d-8a44-3f207103c84b
+
+	column month
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 44bf04cd-3c7e-45fa-a00f-ecf286ffa414
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column agency_subelement_code
+		dataType: string
+		lineageTag: e1c61c08-3dae-48c7-a6f2-4645c85d0231
+		summarizeBy: none
+		sourceColumn: agency_subelement_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column occ_cat_code
+		dataType: string
+		lineageTag: ce842618-e412-437e-9b89-43eed50ae228
+		summarizeBy: none
+		sourceColumn: occ_cat_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column grade_band
+		dataType: string
+		lineageTag: 57be0264-1228-428c-9f43-0e6b9e7f484a
+		summarizeBy: none
+		sourceColumn: grade_band
+
+		annotation SummarizationSetBy = Automatic
+
+	column los_band
+		dataType: string
+		lineageTag: 19dcb869-6957-469e-8a75-a865a860a6ba
+		summarizeBy: none
+		sourceColumn: los_band
+
+		annotation SummarizationSetBy = Automatic
+
+	column age_band
+		dataType: string
+		lineageTag: 886f11a3-690b-49fa-8acd-de7faef56429
+		summarizeBy: none
+		sourceColumn: age_band
+
+		annotation SummarizationSetBy = Automatic
+
+	column appointment_type
+		dataType: string
+		lineageTag: 8a1548ef-d68a-425f-9812-62e37c2588dc
+		summarizeBy: none
+		sourceColumn: appointment_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column acc_group
+		dataType: string
+		lineageTag: 2b55b953-4099-459c-b1aa-7ccf94405813
+		summarizeBy: none
+		sourceColumn: acc_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column accessions
+		dataType: int64
+		formatString: 0
+		lineageTag: ba2b235b-bf5b-4818-85af-34549e6428f6
+		summarizeBy: sum
+		sourceColumn: accessions
+
+		annotation SummarizationSetBy = Automatic
+
+	column salary_sum
+		dataType: double
+		lineageTag: 46bcbb94-c5f0-45b6-bb83-28d1694ea74e
+		summarizeBy: sum
+		sourceColumn: salary_sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column salary_n
+		dataType: int64
+		formatString: 0
+		lineageTag: 727865f0-3624-4968-83a6-2e717d3207f3
+		summarizeBy: sum
+		sourceColumn: salary_n
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_accessions = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "fact_accessions.parquet"))
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

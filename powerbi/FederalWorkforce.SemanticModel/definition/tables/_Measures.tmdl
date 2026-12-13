@@ -1,0 +1,91 @@
+table _Measures
+	lineageTag: b66a14b8-0ad4-4d52-8089-9c4e2bc87688
+
+	measure Headcount =
+			
+			VAR LastMonth = MAX ( dim_date[month] )
+			RETURN
+			    CALCULATE ( SUM ( fact_headcount[headcount] ), dim_date[month] = LastMonth )
+		formatString: #,0
+		lineageTag: 9cbc4395-9639-461b-9311-f2aaddbfe1a7
+
+	measure 'Average Headcount' =
+			
+			AVERAGEX ( VALUES ( dim_date[month] ), [Headcount] )
+		formatString: #,0
+		lineageTag: e7bc702e-9373-4ddb-8790-920616531e4c
+
+	measure Separations = SUM ( fact_separations[separations] )
+		formatString: #,0
+		lineageTag: 486bbc18-0973-4eba-b545-de220eb2374e
+
+	measure 'Separations (federal-wide)' =
+			
+			CALCULATE ( [Separations], dim_separation_category[counts_federal_wide] = TRUE () )
+		formatString: #,0
+		lineageTag: cc75b1c1-ff5c-4163-abc1-b0bc62d3d746
+
+	measure 'Months in Period' = COUNTROWS ( VALUES ( dim_date[month] ) )
+		formatString: 0
+		lineageTag: ae69fdae-94e7-4756-9367-4c89127832b2
+
+	measure 'Min Reliable Headcount' = 30
+		formatString: 0
+		lineageTag: 105c4b4d-0daa-463a-bf05-dce96cea8d75
+
+	measure 'Separation Rate (agency view)' =
+			
+			VAR AvgHC = [Average Headcount]
+			RETURN
+			    IF (
+			        AvgHC >= [Min Reliable Headcount],
+			        DIVIDE ( [Separations], AvgHC ) * 12 / [Months in Period]
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: fb61906a-bbec-4aac-8112-65494fcc854b
+
+	measure 'Separation Rate (federal-wide)' =
+			
+			VAR AvgHC = [Average Headcount]
+			RETURN
+			    IF (
+			        AvgHC >= [Min Reliable Headcount],
+			        DIVIDE ( [Separations (federal-wide)], AvgHC ) * 12 / [Months in Period]
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 74e6d0d3-5e66-444b-820d-d612994cff2e
+
+	measure 'Voluntary Separations' =
+			
+			CALCULATE ( [Separations], dim_separation_category[is_voluntary] = TRUE () )
+		formatString: #,0
+		lineageTag: bf3c17b1-c25c-44e5-8742-e920f042c546
+
+	measure 'Voluntary Separations (excl. DRP)' =
+			
+			CALCULATE ( [Voluntary Separations], fact_separations[is_drp] = FALSE () )
+		formatString: #,0
+		lineageTag: b5d22d16-c784-451a-a502-01d37383169e
+
+	column Column1
+		dataType: string
+		isHidden
+		lineageTag: 46b417c4-4586-4c09-9e6f-330b4cefdb5c
+		summarizeBy: none
+		sourceColumn: Column1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

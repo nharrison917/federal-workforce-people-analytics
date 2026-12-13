@@ -1,0 +1,74 @@
+table dim_agency
+	lineageTag: 7688abdb-62bb-4368-86ae-1906976561a8
+
+	column agency_subelement_code
+		dataType: string
+		lineageTag: cbb3698c-7a35-41d4-8576-be093b98d645
+		summarizeBy: none
+		sourceColumn: agency_subelement_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column agency_code
+		dataType: string
+		lineageTag: 2b1fb4e3-4396-497c-bc52-38513f5a4197
+		summarizeBy: none
+		sourceColumn: agency_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column department
+		dataType: string
+		lineageTag: 1bc1dd88-19e2-40ae-aabd-bbcce42e0490
+		summarizeBy: none
+		sourceColumn: department
+
+		annotation SummarizationSetBy = Automatic
+
+	column agency
+		dataType: string
+		lineageTag: 7b3a25fa-e972-4b3e-8284-ae95f2a909b1
+		summarizeBy: none
+		sourceColumn: agency
+
+		annotation SummarizationSetBy = Automatic
+
+	column agency_subelement
+		dataType: string
+		lineageTag: bde3668d-9e5d-4be8-8a24-5b7a90a1e26f
+		summarizeBy: none
+		sourceColumn: agency_subelement
+
+		annotation SummarizationSetBy = Automatic
+
+	column in_pay_population
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: dc49a1bd-9fc3-4398-bfcf-d15eb8f67dcc
+		summarizeBy: none
+		sourceColumn: in_pay_population
+
+		annotation SummarizationSetBy = Automatic
+
+	column agency_salary_redaction_share
+		dataType: double
+		lineageTag: 5cec349a-6f54-4d08-ba06-5e16fdd5205c
+		summarizeBy: sum
+		sourceColumn: agency_salary_redaction_share
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition dim_agency = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_agency.parquet"))
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

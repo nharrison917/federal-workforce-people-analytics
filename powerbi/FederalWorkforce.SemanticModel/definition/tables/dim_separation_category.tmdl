@@ -1,0 +1,71 @@
+table dim_separation_category
+	lineageTag: 467e64dd-59db-449e-b056-b6e412d7c663
+
+	column sep_group
+		dataType: string
+		lineageTag: e7d9926c-9aa5-40d5-a0de-3e93c736b732
+		summarizeBy: none
+		sourceColumn: sep_group
+		sortByColumn: sort
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_voluntary
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6bdcdd54-9722-4b5d-8bbe-c30b80583096
+		summarizeBy: none
+		sourceColumn: is_voluntary
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_transfer_out
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5dafcaa7-4788-4524-a963-f5e117df5e04
+		summarizeBy: none
+		sourceColumn: is_transfer_out
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_retirement
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 258dae94-e09c-49f8-af54-f93b01f0992f
+		summarizeBy: none
+		sourceColumn: is_retirement
+
+		annotation SummarizationSetBy = Automatic
+
+	column counts_federal_wide
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1b181f08-63d5-4b09-ae13-efadc19e4498
+		summarizeBy: none
+		sourceColumn: counts_federal_wide
+
+		annotation SummarizationSetBy = Automatic
+
+	column sort
+		dataType: int64
+		formatString: 0
+		lineageTag: 8ef8abe5-d49d-4a11-963a-63dbd891901b
+		summarizeBy: none
+		sourceColumn: sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_separation_category = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "dim_separation_category.parquet"))
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
