@@ -175,6 +175,73 @@ CALCULATE ( [Voluntary Separations], fact_separations[is_drp] = FALSE () )
 
 **Format:** `#,0`
 
+### Retirements
+
+**Plain English:** voluntary, early-out, and other retirements in the selected months.
+
+```dax
+Retirements =
+CALCULATE ( [Separations], dim_separation_category[is_retirement] = TRUE () )
+```
+
+**Why written this way:**
+- Same dimension-flag pattern as Voluntary Separations. `is_retirement` is TRUE for "Retirement - voluntary" and "Retirement - early out / other", so no category names are hard-coded.
+- **Not a subset of voluntary.** Voluntary retirements count in both measures; early-out and other retirements count only here.
+- **Filters on different columns intersect.** With a `sep_group` slicer set to Quit, the measure returns BLANK: "Quit AND a retirement" matches no rows. This is correct, but a page with a category slicer will show it.
+
+**Format:** `#,0`
+
+### Transfers Out
+
+**Plain English:** moves to another federal agency: a loss to the agency, not to federal service (D4).
+
+```dax
+Transfers Out =
+CALCULATE ( [Separations], dim_separation_category[is_transfer_out] = TRUE () )
+```
+
+**Why written this way:** equals `[Separations] − [Separations (federal-wide)]` today, but the explicit `is_transfer_out` flag states the meaning directly and stays correct if `counts_federal_wide` ever excludes another category. It is the gap between the two separation rates, and the reason agency rankings change with the definition.
+
+**Format:** `#,0`
+
+### Voluntary Separation Rate
+
+**Plain English:** quits plus voluntary retirements per 100 employees per year, including DRP exits.
+
+```dax
+Voluntary Separation Rate =
+VAR AvgHC = [Average Headcount]
+RETURN
+    IF (
+        AvgHC >= [Min Reliable Headcount],
+        DIVIDE ( [Voluntary Separations], AvgHC ) * 12 / [Months in Period]
+    )
+```
+
+**Why written this way:** the separation-rate template with a different numerator: D25 BLANK rule, totals divided rather than rates averaged, annualized by `12 / [Months in Period]`. No agency-view / federal-wide label is needed, because no voluntary category is a transfer out. The label that matters is DRP included or not (`kpi_definitions.md`, definition labels).
+
+**Format:** `0.00%`
+
+### Voluntary Separation Rate (excl. DRP)
+
+**Plain English:** the voluntary rate without DRP exits: the underlying quit and retirement rate during the reshaping.
+
+```dax
+Voluntary Separation Rate (excl. DRP) =
+VAR AvgHC = [Average Headcount]
+RETURN
+    IF (
+        AvgHC >= [Min Reliable Headcount],
+        DIVIDE ( [Voluntary Separations (excl. DRP)], AvgHC ) * 12 / [Months in Period]
+    )
+```
+
+**Why written this way:**
+- The DRP exclusion lives in the count measure, so the rate references it instead of repeating the `is_drp` filter: one place to change the rule.
+- The denominator stays all employees. DRP participants were in headcount until they left; removing them from the numerator only, as the KPI definition does, keeps the denominator identical to the rate with DRP, so the two rates differ only by the DRP exits.
+
+**Format:** `0.00%`
+
 ### Hand-checks: separations and rates
 
 DuckDB values recomputed from `data/processed/` with the same definitions (2026-12-13).
@@ -192,3 +259,11 @@ DuckDB values recomputed from `data/processed/` with the same definitions (2026-
 | FY2025 | Voluntary Separations (excl. DRP) | 164,732 | 164,732 | Match |
 | FY2018–FY2024 | Voluntary with vs. excl. DRP | Equal (DRP starts Jan 2025) | Equal | Match |
 | Whole window | Voluntary minus voluntary excl. DRP | 121,134 voluntary DRP exits (Stage 03: 67,904 quits + 53,230 voluntary retirements) | 1,441,903 − 1,320,769 = 121,134 | Match |
+| FY2024 | Retirements / Transfers Out | 59,417 / 33,171 | 59,417 / 33,171 | Match |
+| FY2025 | Voluntary Separation Rate / (excl. DRP) | 11.55% / 7.27% | 11.55% / 7.27% | Match |
+| FY2018–FY2026 | All four measures, every fiscal year | DuckDB (e.g. FY2022 74,063 / 47,950 / 8.47% / 8.47%; FY2026, 11 months, 76,830 / 9,830 / 7.46% / 6.18%) | Same | Match, all 36 values |
+| FY2018–FY2024 | Voluntary rate with vs. excl. DRP | Equal | Equal | Match |
+| Appalachian Regional Commission (avg headcount 5.5) | Both voluntary rates | BLANK; 6 voluntary separations shown | BLANK | Match; confirms D25 rule |
+| FY2024, `sep_group` = Quit | Retirements / Transfers Out | BLANK (filters intersect) | BLANK | Match |
+
+Four measures above checked 2026-12-13 with DAX queries over the MCP connection (`is_lead_in = FALSE` applied in the query, since report filters don't reach DAX queries).

@@ -67,6 +67,40 @@ table _Measures
 		formatString: #,0
 		lineageTag: b5d22d16-c784-451a-a502-01d37383169e
 
+	measure Retirements =
+			
+			CALCULATE ( [Separations], dim_separation_category[is_retirement] = TRUE () )
+		formatString: #,0
+		lineageTag: 800777e6-8018-4432-bef0-65cd3c987bd4
+
+	measure 'Transfers Out' =
+			
+			CALCULATE ( [Separations], dim_separation_category[is_transfer_out] = TRUE () )
+		formatString: #,0
+		lineageTag: 9bf2d2e0-eab9-4f1c-8305-cb34452f70a4
+
+	measure 'Voluntary Separation Rate' =
+			
+			VAR AvgHC = [Average Headcount]
+			RETURN
+			    IF (
+			        AvgHC >= [Min Reliable Headcount],
+			        DIVIDE ( [Voluntary Separations], AvgHC ) * 12 / [Months in Period]
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: ce0c1153-b547-4ab2-946c-07ce994203f1
+
+	measure 'Voluntary Separation Rate (excl. DRP)' =
+			
+			VAR AvgHC = [Average Headcount]
+			RETURN
+			    IF (
+			        AvgHC >= [Min Reliable Headcount],
+			        DIVIDE ( [Voluntary Separations (excl. DRP)], AvgHC ) * 12 / [Months in Period]
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 04c6d1e0-bb4a-4001-b873-d53f3ef0978f
+
 	column Column1
 		dataType: string
 		isHidden

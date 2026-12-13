@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_ProTooling = ["DevMode"]
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
 
 annotation PBI_QueryOrder = ["DataFolder","dim_date","dim_accession_category","dim_age_band","dim_appointment_type","dim_grade_band","dim_los_band","dim_occupation_category","dim_separation_category","fact_accessions","fact_headcount","fact_separations","dim_agency","_Measures"]
 
