@@ -246,8 +246,8 @@ Build a star schema at month grain so the Power BI file stays small.
 **Report pages**
 1. **Workforce Overview:** KPI cards, headcount trend with period shading, composition by occupation category, grade, tenure, and age.
 2. **Attrition:** separation rate trend by category, tenure curve, voluntary vs. all, agency ranking, drill-through to an agency detail page.
-3. **Hiring and Net Flow:** accessions vs. separations, hire rate, accession mix, net change by agency.
-4. **Pay and Retention:** salary by grade band, leaver vs. headcount salary, model rate ratios as a forest-style chart from Stage 06 output.
+3. **Hiring and Net Flow:** accessions vs. separations, hire rate, accession mix, net change by agency. *Before building: settle the FY2022 transfers-in open item below.*
+4. **Pay and Retention:** salary by grade band, leaver vs. headcount salary, model rate ratios as a forest-style chart from Stage 06 output. *Before building: settle the salary small-group open item below.*
 5. **Data Notes:** definitions, period definitions, known caveats, source and refresh date. Shows validation discipline inside the report.
 - **Optional:** a JOLTS benchmark page.
 
