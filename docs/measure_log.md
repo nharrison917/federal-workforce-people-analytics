@@ -437,3 +437,87 @@ DuckDB values recomputed from `data/processed/` with the same definitions. Power
 | Whole window (107 months) | Net Change (federal-wide) | +126,846 (2,124,170 − 1,997,324; also the sum of the nine years) | +126,846 | Match |
 
 Checked 2026-12-13.
+
+## Pay
+
+The fact tables hold no individual salaries. Each row carries `salary_sum` (total annualized adjusted basic pay of the people in the row) and `salary_n` (how many of them have a valid salary). Both cover the D16 pay population only (agencies under 5% salary redaction, values inside the D15 bounds), set when the tables are built (`sql/05_01_fact_tables.sql`). The pay population is decided per agency: no agency has some sub-agencies in and others out. In Aug 2026 it covers 879,226 employees with a valid salary, out of 2,024,832.
+
+### Average Salary
+
+**Plain English:** total pay divided by the number of employees with a valid salary, in the pay population. Over several months, the average per employee-month: every month's workforce counts.
+
+```dax
+Average Salary =
+DIVIDE (
+    SUM ( fact_headcount[salary_sum] ),
+    SUM ( fact_headcount[salary_n] )
+)
+```
+
+**Why written this way:**
+- **Ratio of sums, not average of averages.** Rows are segments of very different sizes. Averaging each row's average would give a 3-person row the same weight as a 3,000-person row: $113,596 for FY2024 instead of $110,301.
+- **`DIVIDE`, not `/`.** Agencies outside the pay population have `salary_n = 0`. `DIVIDE` returns BLANK there, so the visual shows "not measured" rather than an error or $0.
+- **Not a snapshot, unlike Headcount.** Summing over months does not double-count here, because it is a weighted average: each month's people enter both the top and the bottom. Using every month keeps the workforce on the same window as the leavers it is compared with (leavers exit throughout the year). The September-only alternative would give $112,171 for FY2024: pay rises during the year.
+- No `CALCULATE`: slicers reach `fact_headcount` through the relationships.
+- No D25 threshold: that rule covers rates (`kpi_definitions.md`). See the open item in `PLAN.md` (Stage 07).
+
+**Format:** `$#,0`
+
+### Average Leaver Salary
+
+**Plain English:** the same average for people who separated in the selected months.
+
+```dax
+Average Leaver Salary =
+DIVIDE (
+    SUM ( fact_separations[salary_sum] ),
+    SUM ( fact_separations[salary_n] )
+)
+```
+
+**Why written this way:**
+- Same formula on `fact_separations`. All separations, transfers out included, per the KPI definition.
+- **`dim_separation_category` filters only this side.** Slicing to "Quit" gives the average quitter's salary while Average Salary stays the whole workforce: "quitters vs. everyone", the comparison the gap needs. Shared dimensions (date, agency, grade, occupation) filter both sides, so the comparison is always on the same slice.
+
+**Format:** `$#,0`
+
+### Leaver vs. Workforce Salary Gap
+
+**Plain English:** average leaver salary minus average workforce salary, same period and filters. Negative means leavers were paid less. Read it with care: the raw gap mostly reflects *who* leaves (short-tenure, lower-grade, temporary staff), not pay driving exits (`kpi_definitions.md`, Pay).
+
+```dax
+Leaver vs. Workforce Salary Gap =
+VAR LeaverAvg = [Average Leaver Salary]
+VAR WorkforceAvg = [Average Salary]
+RETURN
+    IF (
+        NOT ISBLANK ( LeaverAvg ) && NOT ISBLANK ( WorkforceAvg ),
+        LeaverAvg - WorkforceAvg
+    )
+```
+
+**Why written this way:**
+- **The BLANK guard is the point.** DAX treats BLANK as 0 in arithmetic. For Net Change that is right (no separations means zero separations). Here it is wrong: a missing average is not a $0 average. Bureau of Economic Analysis, Mar 2024 (474 employees, no separations): the plain subtraction returns −$146,681, the entire workforce salary presented as a gap. The guarded measure returns BLANK. With no else branch, `IF` returns BLANK.
+- **`VAR`:** each average is computed once and reused in both the test and the subtraction.
+- Built from the two measures above, so the gap cannot drift from their definitions.
+
+**Format:** `+$#,0;-$#,0;$0`
+
+### Hand-checks: pay
+
+DuckDB values recomputed from `data/processed/` with the same definitions. Power BI values from DAX queries over the MCP connection; fiscal-year filters already exclude the lead-in month, and the whole-window check applies `is_lead_in = FALSE` in the query.
+
+| Check | Measure | Reference | Power BI | Result |
+|---|---|---|---|---|
+| Aug 2026 | Average Salary | $118,090 | $118,090 | Match |
+| FY2024 | Average Salary / Average Leaver Salary / Gap | $110,301 / $86,744 / −$23,557 | $110,301 / $86,744 / −$23,557 | Match |
+| Sep 2024 | Average Salary (the snapshot alternative, for contrast) | $112,172 (DuckDB) | $112,172 | Match; confirms FY2024 uses all 12 months |
+| FY2025 | Average Salary / Average Leaver Salary / Gap | $115,357 / $108,794 / −$6,563 (DuckDB) | Same | Match |
+| Whole window (107 months) | Average Salary | $101,749 (DuckDB) | $101,749 | Match |
+| FY2024, Quit only | Average Salary / Average Leaver Salary / Gap | $110,301 / $80,121 / −$30,180 (DuckDB) | Same | Match; separation category filters the leaver side only |
+| FY2024, retirements | Average Leaver Salary | $126,788 (DuckDB) | $126,788 | Match |
+| FY2024, Veterans Affairs | Average Salary / Average Leaver Salary / Gap | $105,031 / $89,754 / −$15,277 (DuckDB) | Same | Match |
+| FY2024, Department of the Army (outside pay population) | All three | BLANK | BLANK | Match |
+| Mar 2024, Bureau of Economic Analysis (no separations) | Average Salary / Gap | $146,681 / BLANK | $146,681 / BLANK | Match; an unguarded subtraction returns −$146,681 |
+
+All Power BI values agree with DuckDB to full floating-point precision. Checked 2026-12-14.

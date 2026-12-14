@@ -164,6 +164,42 @@ table _Measures
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 9e939e4b-1d3e-4d4b-b696-046b4e2135e6
 
+	measure 'Average Salary' =
+			
+			DIVIDE(
+			    SUM(fact_headcount[salary_sum]),
+			    SUM(fact_headcount[salary_n])
+			)
+		formatString: $#,0
+		lineageTag: 1eb019fa-9985-4b9b-bcfd-cd489cec8da9
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Average Leaver Salary' =
+			
+			DIVIDE(
+			    SUM(fact_separations[salary_sum]),
+			    SUM(fact_separations[salary_n])
+			)
+		formatString: $#,0
+		lineageTag: 090bf226-0f15-4801-a69f-3e88201d440b
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Leaver vs. Workforce Salary Gap' =
+			
+			VAR LeaverAvg = [Average Leaver Salary]
+			VAR WorkforceAvg = [Average Salary]
+			RETURN
+			    IF (
+			        NOT ISBLANK(LeaverAvg) && NOT ISBLANK(WorkforceAvg),
+			        LeaverAvg - WorkforceAvg
+			    )
+		formatString: +$#,0;-$#,0;$0
+		lineageTag: cb17f79d-c483-4d1a-a814-8919b27bd984
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
 	column Column1
 		dataType: string
 		isHidden
