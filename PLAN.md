@@ -251,6 +251,12 @@ Build a star schema at month grain so the Power BI file stays small.
 5. **Data Notes:** definitions, period definitions, known caveats, source and refresh date. Shows validation discipline inside the report.
 - **Optional:** a JOLTS benchmark page.
 
+**Open items** (to settle before the page named; a resolved item becomes a decision in section 3 or is struck through with the date)
+- **Before Hiring and Net Flow:** FY2022 transfers in spiked to 55,398, about three times a normal year. Investigate whether it is real (a reorganization) or a coding artifact before the page shows it (raised 2026-12-13).
+- **Before Pay and Retention:** should salary averages get a small-group rule like D25? A mean over a handful of employees is noisy too, but D25 covers only rates, so the measures follow the spec for now: no threshold. Decide when the page shows salary by agency or segment, where small groups appear (raised 2026-12-14).
+- **Design, not urgent:** the lead-in exclusion (`is_lead_in = False`) lives only in the report-level filter. Measures referenced outside the report (e.g. a DAX query) would include Sep 2017 unless the query adds the filter (raised 2026-12-13).
+- **Tooling:** the Power BI Modeling MCP server runs `@latest`; a release on 2026-12-13 forced a new EULA acceptance. Consider pinning a version (raised 2026-12-13).
+
 ### Stage 08 — Deliverables
 - One screenshot per page in `reports/screenshots/`, embedded in the README.
 - PDF export of the report.
